@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disruption Watch | Issue #170 | 6 November 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a class="logo" href="index.html">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+<div class="nav-links">
+<a href="foresight-engine.html">Foresight Engine</a>
+<a href="disruption-radar.html">Radar</a>
+<a href="search.html">Search</a>
+<a href="spotlights.html">Joining the Dots</a></div>
+<span class="edition">6 November 2026 (Issue #170)</span>
+</div>
+</nav>
+<header>
+<div class="header-date">Friday 6 November 2026</div>
+<h1 class="header-title">Disruption Watch</h1>
+<p class="header-subtitle">Strategic Daily Briefing</p>
+<span class="run-flag">Standard Run, coverage 2026-11-05T10:18:50Z to 2026-11-06T09:31:39Z</span>
+</header>
+<!-- Three Things link convention, changed 5 August 2026 at Issue #110 on
+      operator approval. The href is the DATED file, three-things-[DATE].html,
+      not three-things-latest.html. An archived issue must point at its own
+      Three Things; under the -latest convention, opening an archived issue
+      served whatever Three Things was current that day. Flagged at Issue
+      #109 final verification, where the dated form was used as a deliberate
+      deviation and found to be more correct. The build substitutes [DATE]
+      with the issue date in ISO form. -->
+<div class="three-things-callout">
+<a href="three-things-2026-11-06.html">
+<div class="tt-icon">3</div>
+<div class="tt-text">
+<div class="tt-label">Short of time? Read the three things you need to know today</div>
+<div class="tt-sub">The 60-second version of this briefing</div>
+</div>
+<div class="tt-arrow">→</div>
+</a>
+</div>
+<div class="ticker-container">
+<div class="ticker-wrapper" data-strip-track=""><span class="ticker-item quantum">£129m ($173.8m) IonQ third-quarter revenue, up 336 per cent including SkyWater</span><span class="ticker-item quantum">£375m to £383m ($505m to $515m) IonQ raised forecast for 2026 revenue</span><span class="ticker-item quantum">£892m ($1.2bn) IonQ remaining performance obligations, more than doubled</span><span class="ticker-item quantum">£6.8m ($9.1m) Quantinuum third-quarter revenue, up 233 per cent</span><span class="ticker-item business-finance">4 per cent Bank Rate after an 8 to 1 vote, up from 3.75 per cent</span><span class="ticker-item business-finance">5 per cent Bank of England projected inflation for the second quarter of 2027</span><span class="ticker-item geopolitical">5.52 per cent Nasdaq Composite one-day fall, to 24,315.00</span><span class="ticker-item geopolitical">8.52 per cent Kospi fall that tripped a circuit breaker, to 4,924.61</span><span class="ticker-item quantum">£129m ($173.8m) IonQ third-quarter revenue, up 336 per cent including SkyWater</span><span class="ticker-item quantum">£375m to £383m ($505m to $515m) IonQ raised forecast for 2026 revenue</span><span class="ticker-item quantum">£892m ($1.2bn) IonQ remaining performance obligations, more than doubled</span><span class="ticker-item quantum">£6.8m ($9.1m) Quantinuum third-quarter revenue, up 233 per cent</span><span class="ticker-item business-finance">4 per cent Bank Rate after an 8 to 1 vote, up from 3.75 per cent</span><span class="ticker-item business-finance">5 per cent Bank of England projected inflation for the second quarter of 2027</span><span class="ticker-item geopolitical">5.52 per cent Nasdaq Composite one-day fall, to 24,315.00</span><span class="ticker-item geopolitical">8.52 per cent Kospi fall that tripped a circuit breaker, to 4,924.61</span></div>
+</div>
+<main>
+<section class="lead-signal" id="lead-signal">
+<div class="lead-kicker">Lead Signal</div>
+<h2 class="lead-headline">IonQ Raises Its Forecast as a Chip Foundry Lifts Revenue</h2>
+<p class="lead-text">IonQ more than quadrupled its quarterly revenue to £129m ($173.8m) and raised its forecast for the year, though a chip plant it bought supplied almost half the total. Quantinuum, another listed quantum company, lifted its outlook too. American technology shares had their worst day since April 2025 on fears of a Democratic backlash against data centres, and Seoul's market tripped a circuit breaker at the open. The Bank of England raised Bank Rate to 4 per cent. An independent evaluator found that AI is speeding up Anthropic's own research. HSBC, JPMorgan and three other big banks took over a tokenisation project from Singapore's central bank. Six of twelve areas are heating, led by the market rout and quantum earnings.</p>
+</section>
+<section>
+<h2 class="section-title">12 Strategic Lenses</h2>
+<div class="lens-section" id="lens-ai-agents">
+<div class="lens-header">
+<span class="lens-tag ai-agents">AI &amp; Agents</span>
+<span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Inflection because AI is now speeding up the work of building AI, by an outside evaluator's estimate.</div>
+<h3 class="lens-headline">Evaluator Finds Anthropic Improving Its Models Twice as Fast</h3>
+<div class="lens-body"><p class="">METR, an independent evaluator, was given about 11 weeks of Anthropic's internal data. It estimates that Anthropic is now improving its models on well-defined tasks about twice as fast as it did between March 2024 and October 2025, within a plausible range of 1.3 to 3 times. Its benchmark trend has sped up 1.9 times since October 2025. METR guesses that about 80 per cent of the speed-up comes from AI itself, and rules out extra training compute as the cause. Anthropic redacted most of the evidence that METR found most telling.</p><p class="">Visa tested 22 AI models from 12 labs on 15 shopping tasks, such as buying a television or a laptop, in the first round of its Agentic Commerce Benchmark. The models failed 42.8 per cent of runs. The best model passed 82.2 per cent of its runs and the worst 28.9 per cent. Only 34.2 per cent of tasks were passed on all three attempts, and about 54 per cent of failed runs still ended in a purchase. Visa will test checkout next.</p><p class="">Q2, a supplier of digital banking software, says its Q2 Assistant is the first AI agent from a digital banking provider to earn AIUC-1, an independent certification for AI agents. The award rests on adversarial testing and an outside audit of controls in six areas, repeated every quarter. A Grant Thornton survey cited by Q2 found that only 18 per cent of banking executives are confident their AI controls would pass an independent audit.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> If AI is speeding up Anthropic's own research, the models banks approve this year may be superseded before their review cycles finish.</div>
+<div class="also-know" style="border-left-color:#4F46E5;">
+<strong>Also know:</strong>
+<ul><li class="">Thinking Machines released Inkling 2 Small, a sparse model with 594 billion parameters, of which 17 billion work on each token. It is available first as closed weights on the company's Tinker service; open weights are promised for next week.</li><li class="">Felicis and a technology newsletter published Emergent, a list of 29 seed-stage start-ups nominated by established AI founders. The biggest group builds tools to run and police agents, among them Agentcard, which handles payments for AI agents, and Mnemom, which keeps signed records of what agents do.</li><li class="">Commentators expect the AI industry to press the new Democratic Congress for a federal law that overrides state AI rules. One forecaster expects a bill on frontier models early in 2027.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> METR, "Independent Assessment of AI R&amp;D Acceleration at Anthropic in October 2026", 5 November 2026 at about 18:00Z; discovered via Platformer email, 6 November 2026 at 01:02:26Z. CONFIRMED (METR's estimates; staff uplift polls not used). <a href="https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/">metr.org</a></div><div class="footnote"><span class="fn-num">2.</span> Visa press release, Business Wire, 5 November 2026. Time not recovered; placed inside coverage by time-zone inference (earliest trace 17:01Z), medium confidence; discovered via Connecting the Dots in FinTech (LinkedIn), 6 November 2026 at 07:19:07Z. CONFIRMED. <a href="https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.22936.html">usa.visa.com</a></div><div class="footnote"><span class="fn-num">3.</span> Q2 Holdings release, Business Wire, 5 November 2026 at 15:00Z, via StockTitan; discovered via Connecting the Dots in FinTech (LinkedIn), 6 November 2026 at 07:19:07Z. CONFIRMED (certification); "first" is Q2's claim; Grant Thornton survey REPORTED. <a href="https://www.stocktitan.net/news/QTWO/q2-becomes-first-digital-banking-provider-with-aiuc-1-certified-ai-din0kczzwsho.html">www.stocktitan.net</a></div><div class="footnote"><span class="fn-num">4.</span> Thinking Machines Lab, Inkling 2 Small, via Unite.AI; Hacker News front page (180 points); first dated secondary 6 November 2026 at 00:44:05Z. REPORTED, parameter counts corrected in Phase 3B, medium confidence on timing. ; Felicis, "Emergent", Newcomer email, 5 November 2026 at 19:55:10Z. COMMENTARY. ; Platformer email, 6 November 2026 at 01:02:26Z, and Decoded by POLITICO email, 5 November 2026 at 11:56:27Z. COMMENTARY. <a href="https://www.unite.ai/thinking-machines-lab-launches-inkling-2-small-with-open-weights-pending/">www.unite.ai</a> <a href="https://www.newcomer.co/p/emergent-2026">www.newcomer.co</a> <a href="https://www.platformer.news/">www.platformer.news</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span><span class="archetype-tag impact-watch">Wealth (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-quantum">
+<div class="lens-header">
+<span class="lens-tag quantum">Quantum &amp; Compute</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar active" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">7</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because a quantum company's record quarter rests on a chip foundry it bought and an accounting gain on its warrants.</div>
+<h3 class="lens-headline">IonQ Raises Its Forecast as a Chip Foundry Lifts Revenue</h3>
+<div class="lens-body"><p class="">IonQ's third-quarter revenue rose 336 per cent to £129m ($173.8m). Almost half, £62.0m ($83.5m), came from Foundry Services, the chip plant IonQ gained when it bought SkyWater. IonQ raised its forecast for 2026 revenue to £375m to £383m ($505m to $515m). Its remaining performance obligations, contracted work it has yet to deliver, more than doubled to £892m ($1.2bn). Net income of £419m ($564.0m) came entirely from a non-cash gain of £666m ($896.2m) on the value of its warrants; adjusted EBITDA, a measure of operating profit, was a loss of £99.3m ($133.6m). Issue #169 covered IonQ's purchase of Elisity.</p><p class="">Quantinuum, in its first full quarter as a listed company, reported revenue of £6.8m ($9.1m), up 233 per cent, and a net loss of £87.7m ($118m). It raised its 2026 revenue outlook to £23.0m to £25.3m ($31m to $34m), from £20.8m to £23.8m ($28m to $32m), and cited its largest cloud contract so far without a value. It claims 99.9995 per cent logical fidelity on its Helios machine, a measure of how rarely its error-corrected qubits go wrong.</p><p class="">The FCA announced a Quantum Experimentation Group shortly before this issue's coverage period opened. It calls it the first regulator-led group of its kind. Financial firms will join quantum suppliers and national laboratories to test whether quantum machine learning can spot money laundering and fraud in an FCA synthetic dataset. The group starts in the first quarter of 2027.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Half of IonQ's growth came from a chip plant it bought, so its results tell bank buyers little about demand for quantum computers themselves.</div>
+<div class="also-know" style="border-left-color:#7C3AED;">
+<strong>Also know:</strong>
+<ul><li class="">IonQ says DARPA has moved it to Stage C of its Quantum Benchmarking Initiative, and that NVIDIA will install one of its 256-qubit Superion machines at its quantum research centre. IonQ held £2.75bn ($3.7bn) of cash and investments counting a share sale completed after the quarter.</li><li class="">IBM, Oak Ridge National Laboratory and AMD have put IBM's 120-qubit Nighthawk processor beside an Oak Ridge supercomputer to work on error correction. IBM has shown up to 70 logical qubits so far, against a US government goal of 100 by late 2028.</li><li class="">Quantinuum set out a timeline for its Nexus software up to its Apollo machine in 2029, and is linking Nexus to Oracle Cloud for customers who run Helios machines on their own sites. Nexus serves more than 200 organisations, up 45 per cent this year.</li><li class="">Horizon Quantum has signed a non-binding letter of intent to buy Entropica Labs, a quantum software firm, for shares worth about £20.1m ($27m).</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> IonQ press release, Form 8-K Exhibit 99.1, accession 0001193125-26-449779, filed 5 November 2026 at 21:07:04Z. CONFIRMED (revenue, segment revenue, net income and warrant gain, adjusted EBITDA, remaining performance obligations, guidance, cash); DARPA and NVIDIA items stated by IonQ. <a href="https://www.sec.gov/Archives/edgar/data/0001824920/000119312526449779/ionq-ex99_1.htm">www.sec.gov</a></div><div class="footnote"><span class="fn-num">2.</span> Quantinuum third-quarter 2026 earnings release, Form 8-K exhibit, 5 November 2026 at about 21:00Z. CONFIRMED (financials and outlook); logical fidelity REPORTED (company claim). ; IBM, Oak Ridge National Laboratory Quantum Science Center and AMD joint release via The Quantum Insider, 5 November 2026 at 13:02:38Z. REPORTED. <a href="https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm">www.sec.gov</a> <a href="https://thequantuminsider.com/2026/11/05/oak-ridge-national-laboratory-ibm-and-amd-launch-new-co-design-platform-for-quantum-error-correction/">thequantuminsider.com</a></div><div class="footnote"><span class="fn-num">3.</span> FCA press release, "FCA to explore quantum computing to tackle financial crime", 5 November 2026, page last modified 09:03:06Z; earliest relay 10:47:24Z. DECLARED CATCH-UP: published before this issue's coverage opened at 10:18:50Z and not carried by Issue #169. CONFIRMED. <a href="https://www.fca.org.uk/news/press-releases/fca-explore-quantum-computing-tackle-financial-crime">www.fca.org.uk</a></div><div class="footnote"><span class="fn-num">4.</span> Quantinuum Nexus roadmap via The Quantum Insider, 5 November 2026 at 13:01:05Z. REPORTED. ; Horizon Quantum release via The Quantum Insider, 5 November 2026 at 13:52:43Z. REPORTED. <a href="https://thequantuminsider.com/2026/11/05/quantinuum-maps-nexus-expansion-ahead-of-planned-2029-fault-tolerant-computer/">thequantuminsider.com</a> <a href="https://thequantuminsider.com/2026/11/05/horizon-quantum-acquire-entropica-labs-27-million/">thequantuminsider.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-digital-markets">
+<div class="lens-header">
+<span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because banks are taking the job of writing shared tokenisation rules from a regulator into their own hands.</div>
+<h3 class="lens-headline">Big Banks Take Over Singapore's Tokenisation Project</h3>
+<div class="lens-body"><p class="">HSBC, Kinexys by JPMorgan, MUFG, Société Générale's FORGE and Standard Chartered have set up the Global Layer One Organisation, a non-profit that will write common rules for tokenised financial markets. It takes over GL1, which the Monetary Authority of Singapore started three years ago under Project Guardian. The founders have dropped the original aim of a single shared ledger. The project produced two toolkits last year.</p><p class="">Amundi has added a tokenised share class to its Core STOXX Europe 600 fund, which holds £19.0bn (€22.8bn) and backs one of Europe's most widely held equity ETFs. The tokens sit on public Ethereum, with CACEIS as transfer and tokenisation agent. One trade publication calls it the first large European equity index fund to add a blockchain share class. The tokenised amount was not given.</p><p class="">Samsung Wallet has switched on USDC accounts for eligible Galaxy users in America outside New York, according to one report citing Samsung. Users can buy, hold and send the stablecoin on Solana inside the wallet. Samsung announced the plan last month and says it will look at stablecoin payments online and in shops. Beth Hammack, president of the Cleveland Fed, said stablecoins could let AI agents pay on a user's behalf. She added that current US regulation does not directly address smart contracts or agentic AI for payments, a gap that could slow adoption by institutions.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Five of the world's biggest banks now run the project that sets common tokenisation rules, so smaller banks will adopt standards they had no hand in.</div>
+<div class="also-know" style="border-left-color:#059669;">
+<strong>Also know:</strong>
+<ul><li class="">Bitcoin fell 6 per cent to about £56,200 ($75,700) and ether more than 7 per cent to about £1,670 ($2,247) as the sell-off in technology shares spread to crypto. About £817m ($1.1bn) of leveraged bets were liquidated in a day, according to CoinGlass data. Issue #169 covered the rise after the election.</li><li class="">Anchorage Digital has applied to register a swap dealer with the CFTC so that it can sell European-style options on bitcoin and ether lasting up to a year. It says demand comes from public companies that hold those coins.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Ledger Insights, 5 November 2026 at about 20:05Z. REPORTED. <a href="https://www.ledgerinsights.com/hsbc-jpm-3-other-g-sibs-set-up-gl1-non-profit-to-further-tokenization-standards/">www.ledgerinsights.com</a></div><div class="footnote"><span class="fn-num">2.</span> Ledger Insights (Amundi announcement), 5 November 2026 at 17:31:37Z. REPORTED (fund size is the sub-fund's assets; "first" is the outlet's description). <a href="https://www.ledgerinsights.com/amundi-adds-tokenized-share-class-to-e22-8bn-european-equity-index-fund/">www.ledgerinsights.com</a></div><div class="footnote"><span class="fn-num">3.</span> Samsung statement via The Block, 5 November 2026 at 14:18:49Z. REPORTED, single source for the go-live; the October announcement is prior coverage. ; Cleveland Fed, "Reserve Currencies and Stablecoins", speech at the SNB and Its Watchers Conference, 5 November 2026 at 13:50Z. CONFIRMED. <a href="https://www.theblock.co/news/business/2026-11-05-samsung-wallet-launches-usdc-accounts-solana-us-galaxy-users-434523">www.theblock.co</a> <a href="https://www.clevelandfed.org/collections/speeches/2026/sp-20261105-reserve-currencies-and-stablecoins">www.clevelandfed.org</a></div><div class="footnote"><span class="fn-num">4.</span> The Block citing CoinGlass, 5 November 2026 at 20:11Z. REPORTED. ; The Block exclusive, 5 November 2026 at 15:55Z, and Anchorage Digital press room. CONFIRMED. <a href="https://www.theblock.co/news/markets/2026-11-05-bitcoin-erases-post-election-gains-wall-street-selloff-liquidations-435434">www.theblock.co</a> <a href="https://www.theblock.co/news/business/2026-11-05-anchorage-digital-seeks-cftc-swap-dealer-registration-for-crypto-options-business-434437">www.theblock.co</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span><span class="archetype-tag impact-opportunity">Wealth (Opportunity)</span></div>
+</div>
+<div class="lens-section" id="lens-digital-trust">
+<div class="lens-header">
+<span class="lens-tag digital-trust">Digital Trust</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because a lender is building live call verification into its app as a default defence against impersonation.</div>
+<h3 class="lens-headline">Klarna Takes Its Scam Call Check to Every Market</h3>
+<div class="lens-body"><p class="">Klarna has made Call Status Detection available in all 26 of its markets. During a phone call, the Klarna app shows a green banner if Klarna really is on the line and an amber one if it is not, so customers can catch fraudsters posing as the company. It is on by default for iPhone users; Android users have to switch it on. Klarna first offered it in the Nordics.</p><p class="">One venture firm argues that AI agents have cut the time needed to turn a software flaw into a working attack from weeks to hours, while patching has not sped up. The median time to fix a flaw already under attack rose to 43 days from 32, according to Verizon's latest breach report, and only 26 per cent are fixed within the year. The essay expects the damage to fall on slow patchers such as schools, small hospitals and water utilities, and on a few high-value targets. It sets a public test: more than 2,000 exploited flaws in 2027 would confirm that attacks have become cheap, against about 880 in 2025 by VulnCheck's count.</p><p class="">Ships linked to Iran have been loitering over subsea telecoms cables in the Gulf of Oman, according to one newspaper citing Windward data. Four vessels, three of them under US sanctions, were seen over cable routes in recent weeks, after Tehran threatened to attack digital infrastructure if America and Israel resumed bombing. Iran has made such threats before; the ships' behaviour is new.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Klarna's banner tells customers on screen whether a caller is genuine, a cheap check against the impersonation fraud that UK banks now reimburse.</div>
+<div class="also-know" style="border-left-color:#dc2626;">
+<strong>Also know:</strong>
+<ul><li class="">Klarna cites a Nasdaq Verafin estimate that scams and bank fraud cost £430bn ($579bn) worldwide in 2025.</li><li class="">The price paid for access to a breached corporate network fell from about £1,060 ($1,427) to £326 ($439) between early 2023 and early 2026, according to Chainalysis data cited in the same essay.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Klarna release, Business Wire, 5 November 2026 at 10:52Z, via StockTitan; discovered via Connecting the Dots in FinTech (LinkedIn), 6 November 2026 at 07:19:07Z. CONFIRMED (rollout); Nasdaq Verafin estimate REPORTED. <a href="https://www.stocktitan.net/news/KLAR/klarna-goes-global-with-anti-scam-call-f65f93362ad9.html">www.stocktitan.net</a></div><div class="footnote"><span class="fn-num">2.</span> a16z email, "The Exploit Was the Bottleneck", 5 November 2026 at 15:01:00Z. COMMENTARY from an interested party; cited Verizon, VulnCheck and Chainalysis figures REPORTED. <a href="https://www.a16z.news/p/the-exploit-was-the-bottleneck">www.a16z.news</a></div><div class="footnote"><span class="fn-num">3.</span> Financial Times report via FirstFT email, 6 November 2026 at 05:32:33Z; earliest dated relay 05:34Z (breakingthenews.net). REPORTED, medium confidence on timing (Phase 3B). <a href="https://breakingthenews.net/Article/Iran-linked-vessels-said-to-hover-over-Gulf-sea-cables/67501556">breakingthenews.net</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span><span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-interface-spatial">
+<div class="lens-header">
+<span class="lens-tag interface">Interface &amp; Spatial</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-dormant">DORMANT</span>
+<div class="lens-score-badge">
+<div class="signal-bar dormant">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar" style="height:12px"></div>
+<div class="bar" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">3</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because a high-street optician will sell smart glasses through its own shops.</div>
+<h3 class="lens-headline">Warby Parker Opens Orders for Its Android Eyewear</h3>
+<div class="lens-body"><p class="">Quiet day for headsets and glasses, with one exception. Warby Parker will open pre-orders next week for its first smart glasses, built with Samsung and Google on Android XR. They will be sold online and in more than 350 American shops, with deliveries in time for the holidays. The price is still undisclosed.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Customers will be able to try smart glasses on at an optician, which is how such devices may reach people who never queue for a gadget.</div>
+<div class="also-know" style="border-left-color:#0891B2;">
+<strong>Also know:</strong>
+<ul><li class="">Warby Parker's third-quarter revenue rose 10.4 per cent to £182m ($244.7m), and free cash flow of minus £1.49m ($2.0m) reflected spending on the glasses.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Warby Parker third-quarter 2026 earnings release, Form 8-K, 5 November 2026 at 11:46:04Z. CONFIRMED (pre-order date, revenue, free cash flow); store count and delivery timing REPORTED (Tech Times, 5 November 2026 at 22:32 EST). <a href="https://www.sec.gov/Archives/edgar/data/0001504776/000150477626000022/warbyparkerincearningsrele.htm">www.sec.gov</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Mass Retail (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-bio-human">
+<div class="lens-header">
+<span class="lens-tag bio-human">Bio-Human</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because a state fund is paying a start-up in supercomputer time as well as cash.</div>
+<h3 class="lens-headline">Britain's Sovereign AI Fund Pays a Start-Up in Compute</h3>
+<div class="lens-body"><p class="">The UK's Sovereign AI fund has invested in Potential Sciences, a British start-up that uses AI to design medicines and chemicals, as part of an eight-figure fundraise. The fund will also give it compute through the AI Research Resource, including the Isambard-AI supercomputer. Potential Sciences claims its method could make AI chemistry calculations 100 times cheaper. Patrick Collison is among its angel investors. The Budget gave Sovereign AI a further £140m, with £60m for investments and £80m for research procurement.</p><p class="">The FDA has granted accelerated approval to Rybrevant Faspro, an injectable form of Johnson &amp; Johnson's amivantamab, for adults whose head and neck cancer has returned or spread after platinum chemotherapy and immunotherapy. The approval rests on 102 patients in an early trial: 42 per cent responded, and 15 per cent saw their tumours disappear. One oncology publication calls it the first new option for these patients in a decade.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Sovereign AI now pays start-ups in compute as well as cash, which gives the British state a direct stake in which AI chemistry firms grow.</div>
+<div class="also-know" style="border-left-color:#DB2777;">
+<strong>Also know:</strong>
+<ul><li class="">Issue #169 covered Anthropic's use of Claude to find new protein shells.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> gov.uk news release, 5 November 2026 at 13:00:03Z. CONFIRMED (investment, compute, Budget sums); fundraise size and cost claim REPORTED (company). <a href="https://www.gov.uk/government/news/sovereign-ai-puts-cash-and-compute-behind-uk-startup-using-ai-to-redefine-chemistry">www.gov.uk</a></div><div class="footnote"><span class="fn-num">2.</span> OncLive, FDA approval report, 5 November 2026 (date only). REPORTED. <a href="https://www.onclive.com/view/fda-approves-amivantamab-and-hyaluronidase-for-metastatic-hnscc">www.onclive.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-business-finance">
+<div class="lens-header">
+<span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar active" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">7</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because the Bank of England raised rates while one of its own members said this is no hiking cycle.</div>
+<h3 class="lens-headline">Bank of England Raises Rates as Energy Prices Climb</h3>
+<div class="lens-body"><p class="">The Bank of England raised Bank Rate by a quarter of a point to 4 per cent. Eight of the nine members of the Monetary Policy Committee voted for the rise; Catherine Mann wanted half a point. Inflation stands at 3.5 per cent. The Bank of England now expects it to reach about 4.5 per cent in the first quarter of 2027, some 1.25 points above its July forecast, and about 5 per cent in the second quarter. Energy drives the change: the projections assume Brent crude futures at about £80 ($108) a barrel and gas at 216p a therm, 38 and 81 per cent above the July forecast. Two-year mortgage rates have risen by nearly half a point in two months. Alan Taylor, a committee member, said the rise is not the start of a hiking cycle.</p><p class="">Credit markets now price neoclouds, firms that rent out AI chips, as far riskier than the cloud giants. The cost of insuring CoreWeave's debt against default rose 127 basis points to 1,289, about 12.9 per cent of the debt a year. SpaceX's five-year default swaps rose more than 20 points to a record 287. Contracts on Microsoft, Amazon and Google barely moved. Issue #169 covered the forecast that lenders would split the two groups.</p><p class="">Global Payments raised its target for annual cost savings from absorbing Worldpay to £483m ($650m). Its third-quarter adjusted net revenue rose about 31 per cent to £2.36bn ($3.18bn), mostly because Worldpay is now included, and adjusted earnings per share rose 10 per cent to £2.66 ($3.58). It kept its outlook for 2026.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Mortgage borrowers face higher payments, and the Bank of England expects inflation to keep rising until the middle of 2027.</div>
+<div class="also-know" style="border-left-color:#EA580C;">
+<strong>Also know:</strong>
+<ul><li class="">Blackstone is doubling lock-ups for some Asian investors in BXPE, its retail private equity fund, to avoid redemption waves like those at its property and credit funds, according to one report.</li><li class="">Apple sold £5.57bn ($7.5bn) of bonds in seven parts, its first bond sale in more than a year, with orders of about £23.0bn ($31bn), according to reports.</li><li class="">Agility Robotics opened at £8.37 ($11.26) on its first day on Nasdaq, according to reports, and fell nearly 10 per cent in early trading, staying above its £7.43 ($10) merger reference price. Issue #169 covered the completion of its merger.</li><li class="">Humble Robotics raised a £37.9m ($51m) Series A led by Obvious Ventures for the Humble Hauler, an electric lorry with no cab that moves freight between ports, railheads and warehouses without a driver.</li><li class="">The UK and Switzerland held the first Joint Committee under their Berne Financial Services Agreement. They discussed stablecoins and tokenised gilts among other subjects and took no decisions.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Bank of England, Monetary Policy Summary and Minutes, November 2026, 5 November 2026 at 12:00:00Z (RSS). CONFIRMED. <a href="https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026">www.bankofengland.co.uk</a></div><div class="footnote"><span class="fn-num">2.</span> FT Unhedged email, 6 November 2026 at 06:30:09Z (market data). REPORTED. <a href="https://www.ft.com/unhedged">www.ft.com</a></div><div class="footnote"><span class="fn-num">3.</span> Global Payments Form 8-K Exhibit 99.1, filed 5 November 2026 at 12:02:57Z; discovered via Connecting the Dots in FinTech (LinkedIn), 6 November 2026 at 07:19:07Z. CONFIRMED (synergy target, adjusted net revenue, adjusted EPS, outlook). <a href="https://www.sec.gov/Archives/edgar/data/0001123360/000112336026000091/exhibit99120260930.htm">www.sec.gov</a></div><div class="footnote"><span class="fn-num">4.</span> Financial Times exclusive via FirstFT email, 6 November 2026 at 05:32:33Z (Blackstone; lock-up lengths not given). REPORTED. ; MacDailyNews, 5 November 2026 at 15:15:20Z, citing Bloomberg, with final size per BigGo Finance; discovered via Howard Lindzon email, 6 November 2026 at 01:06:16Z. REPORTED. ; Agility Robotics GlobeNewswire release and TipRanks, 5 November 2026 at about 14:30Z. REPORTED (no close recovered). ; Humble Robotics via Unite.AI, 5 November 2026 at 16:45:04Z. REPORTED. ; HM Treasury, UK-Switzerland Financial Dialogue 2026 joint statement, gov.uk, 5 November 2026 at 13:00:03Z. CONFIRMED. <a href="https://www.ft.com/firstft">www.ft.com</a> <a href="https://macdailynews.com/2026/11/05/apple-seeks-about-7-billion-in-high-grade-debt-sale/">macdailynews.com</a> <a href="https://manilatimes.net/2026/11/05/tmt-newswire/globenewswire/agility-becomes-first-us-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt/2462782">manilatimes.net</a> <a href="https://unite.ai/humble-robotics-raises-51m-series-a-to-advance-autonomous-freight">unite.ai</a> <a href="https://www.gov.uk/government/publications/uk-switzerland-financial-dialogue-2026-joint-statement">www.gov.uk</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-disrupted">Mass Retail (Disrupted)</span><span class="archetype-tag impact-watch">SME (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-consumer">
+<div class="lens-header">
+<span class="lens-tag consumer">Consumer</span>
+<span class="cipher-tag"><span class="cipher-icon">H</span> Hack</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Hack because the FCA reached an unregulated buyer of old loans through the authorised collector working for it.</div>
+<h3 class="lens-headline">FCA Curbs a Debt Collector Over Disguised Remuneration Loans</h3>
+<div class="lens-body"><p class="">The FCA has stepped in against Ethica Resolve, an authorised debt collector working for West 28th Street, an unregulated firm that bought loans linked to disguised remuneration schemes. Such schemes paid workers through loans to cut their tax bills. Ethica has agreed to tell affected borrowers that they have no enforceable obligation to pay at this stage, and to make no further demands in the current court claim. Neither firm will seek default judgments, and vulnerable borrowers get extra protection. The FCA gave no count of the people affected.</p><p class="">Amazon and Uber have given American Prime members free delivery on Uber Eats restaurant orders of £18.58 ($25) or more, in nearly ten thousand cities and towns. New users get £14.86 ($20) off each of their first two orders for 14 days. Amazon is lending its membership to another company's delivery network to keep Prime subscribers paying.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> The FCA can reach an unregulated buyer of consumer debt through the authorised firm that collects for it, which matters to every lender that sells old loan books.</div>
+<div class="also-know" style="border-left-color:#0D9488;">
+<strong>Also know:</strong>
+<ul><li class="">Singapore Airlines will spend £1.19bn ($1.6bn) on new long-haul cabins and other perks, including what it calls the largest double bed in the sky.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> FCA statement, "FCA acts to protect consumers from demands for disguised remuneration scheme loan repayments", 5 November 2026 at 12:18:55Z. CONFIRMED. <a href="https://www.fca.org.uk/news/statements/fca-acts-protect-consumers-demands-disguised-remuneration-scheme-loan-repayments">www.fca.org.uk</a></div><div class="footnote"><span class="fn-num">2.</span> Amazon and Uber joint release, Business Wire, 5 November 2026 at 11:00Z; discovered via The Diff email, 5 November 2026 at 15:15:12Z. CONFIRMED. <a href="https://press.aboutamazon.com/2026/11/amazon-launches-partnership-with-uber-eats-featuring-0-delivery-fee-for-prime-members">press.aboutamazon.com</a></div><div class="footnote"><span class="fn-num">3.</span> Singapore Airlines unveiling via Reuters and Business Today Malaysia, 6 November 2026 at about 02:00Z; discovered via FirstFT email, 6 November 2026 at 05:32:33Z. CONFIRMED (US$1.6bn); wider local estimate not used. <a href="https://www.businesstoday.com.my/2026/11/06/singapore-airlines-to-spend-us1-6-billion-on-new-luxury-long-haul-cabins/">www.businesstoday.com.my</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span><span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-left-field">
+<div class="lens-header">
+<span class="lens-tag left-field">Left Field</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-dormant">DORMANT</span>
+<div class="lens-score-badge">
+<div class="signal-bar dormant">
+<div class="bar active" style="height:6px"></div>
+<div class="bar" style="height:8px"></div>
+<div class="bar" style="height:10px"></div>
+<div class="bar" style="height:12px"></div>
+<div class="bar" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">1</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because nothing odd enough to classify arrived, so the absence is the finding.</div>
+<h3 class="lens-headline">Wild Cards Stay Quiet</h3>
+<div class="lens-body"><p class="">Quiet day for wild cards. Nothing strange enough to report turned up.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Nothing changed for anyone pricing unusual risks.</div>
+<div class="also-know" style="border-left-color:#D97706;">
+<strong>Also know:</strong>
+<ul><li class="">Issue #169 covered the fall of NASA's Swift telescope after a failed rescue mission.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> No qualifying source. The weird-tech search returned one FDA approval, carried in Bio-Human, and one undated launch delay, not used.</div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-climate">
+<div class="lens-header">
+<span class="lens-tag climate">Climate &amp; Energy Transition</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because AI companies are answering voters' anger by offering to carry the grid costs themselves.</div>
+<h3 class="lens-headline">Data Centre Builders Promise to Pay Their Own Power Bills</h3>
+<div class="lens-body"><p class="">OpenAI has published a National Community Compact for the data centre campuses it owns and runs. It promises to pay the full cost of the electricity and grid upgrades they need, and to give financial guarantees if projects are cut or cancelled. It will publish site-level water and power data, prefer cooling that uses little water and stop using non-disclosure agreements with public officials, with exceptions for security and trade secrets. It wants state utility regulators to make all large users pay their grid costs. Critics note that most of OpenAI's capacity is leased from Oracle and SB Energy, so the compact covers few sites.</p><p class="">Google has confirmed it may invest up to £12.6bn ($17bn) in computing centres in Laramie County, Wyoming, its first in the state. The first site, of 702 MW, will run on natural gas fuel cells with carbon capture. Google says it will pay for all the power it uses and for the grid work its growth requires.</p><p class="">One newsletter argues that many of the votes against data centres were symbolic, held in places with no planned builds, and that AI came last of five concerns in exit polls. With Congress and the White House split, it expects the fights over AI to move to local planning and power bills.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Utilities gain big customers who promise to pay their own grid costs, which lowers the chance that households end up paying for AI's power.</div>
+<div class="also-know" style="border-left-color:#16A34A;">
+<strong>Also know:</strong>
+<ul><li class="">OpenAI is paying £3.57m ($4.8m) for free school meals for 14,000 pupils in Effingham County, Georgia, where Georgia Power may cut its campus's supply by up to 1,000 MW at peak demand. With SB Energy it has also committed £4.46m ($6m) to childcare in Pike County, Ohio.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> OpenAI, "Setting a new standard for responsible AI infrastructure", 5 November 2026 at about 13:00Z; discovered via The Diff email, 5 November 2026 at 15:15:12Z, and Platformer email, 6 November 2026 at 01:02:26Z. CONFIRMED (commitments, Effingham grant); Georgia Power curtailment and Pike County sum REPORTED. <a href="https://openai.com/index/setting-new-standard-responsible-ai-infrastructure/">openai.com</a></div><div class="footnote"><span class="fn-num">2.</span> WyoFile with Google statement, 5 November 2026 at about 20:00Z; discovered via Platformer email, 6 November 2026 at 01:02:26Z. CONFIRMED. <a href="https://wyofile.com/google-commits-to-spending-17b-on-ai-data-centers-in-wyoming/">wyofile.com</a></div><div class="footnote"><span class="fn-num">3.</span> The Diff email, "There are at Least Fifty Datacenter Debates", 5 November 2026 at 15:15:12Z. COMMENTARY. <a href="https://www.thediff.co/">www.thediff.co</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span><span class="archetype-tag impact-watch">Mass Retail (Watch)</span></div>
+</div>
+<div class="lens-section heat-8" id="lens-geopolitical">
+<div class="lens-header">
+<span class="lens-tag geopolitical">Geopolitical Realignment</span>
+<span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+<span class="zeitgeist-status status-hot">HOT</span>
+<div class="lens-score-badge">
+<div class="signal-bar hot">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar active" style="height:18px"></div>
+<div class="bar active" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">8</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Inflection because selling that began over American politics spread to Asian markets and crypto within hours.</div>
+<h3 class="lens-headline">Tech Shares Crash on Fears of a Data Centre Backlash</h3>
+<div class="lens-body"><p class="">The Nasdaq Composite fell 1,421.52 points, or 5.52 per cent, to 24,315.00, undoing the rally that Issue #169 covered. The S&amp;P 500 fell 4.36 per cent to 7,353.73 and the Dow 1,833.06 points, or 3.44 per cent, to 51,523.06. The Philadelphia Semiconductor Index fell more than 12 per cent and Nvidia 9.26 per cent. Investors were weighing Democratic plans for data centre moratoria and AI regulation. The VIX, a gauge of expected volatility, closed at 28.18. American shares lost more than £2.2tn ($3tn) of value, by one newspaper's count of the whole US market.</p><p class="">Asian markets followed. Seoul's Kospi fell 8.52 per cent to 4,924.61 within three minutes of the open, tripping a circuit breaker, and Samsung Electronics and SK hynix fell by up to about 10 and 11.7 per cent. Japan's Nikkei 225 was 6.21 per cent lower at 57,284 by early afternoon in Tokyo. US share futures steadied in Asian trading.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Political selling hit chipmakers hardest, which shows how much of the market's value now rests on data centres getting built.</div>
+<div class="also-know" style="border-left-color:#7C3AED;">
+<strong>Also know:</strong>
+<ul><li class="">Henna Virkkunen, the EU's technology commissioner, met Kanishka Narayan, the UK's AI minister, in London. The EU hopes to agree a partnership on AI and online safety at this month's EU-UK summit, according to a draft text.</li><li class="">California's Proposition 42, which would bar future wealth taxes, led with 54 per cent of the vote with nearly 60 per cent counted. Billionaires put about £118m ($159m) behind it. Issue #169 covered the billionaire tax trailing; neither measure has been called.</li><li class="">Hundreds of thousands of people marched across France against the cost of living, the largest such protests in about two months.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Fox Business markets close report and Yahoo Finance/AP closing table, 5 November 2026 at about 21:00Z; discovered via Howard Lindzon email, 6 November 2026 at 01:06:16Z. CONFIRMED (index closes, semiconductor index, Nvidia, VIX). ; Financial Times via FirstFT email, 6 November 2026 at 05:32:33Z ("more than $3tn" of US equity value; the $2.5tn Nasdaq figure in other reports measures something narrower and is not used). REPORTED. <a href="https://foxbusiness.com/markets/stocks-nov-5-2026">foxbusiness.com</a> <a href="https://www.ft.com/firstft">www.ft.com</a></div><div class="footnote"><span class="fn-num">2.</span> Korea JoongAng Daily, 6 November 2026 (circuit breaker at 00:03Z); Nikkei level from the FirstFT markets table at 05:32 GMT. REPORTED, single source for the Kospi move. <a href="https://www.koreajoongangdaily.com/business/korean-market-hit-by-black-friday-as-kospi-plunges-below-5000-after-us-midterms/12959264">www.koreajoongangdaily.com</a></div><div class="footnote"><span class="fn-num">3.</span> Decoded by POLITICO email, 5 November 2026 at 11:56:27Z (draft summit text). REPORTED. ; CalMatters, 5 November 2026 at about 13:00Z, via Decoded by POLITICO and Noahpinion. REPORTED (not called). ; Financial Times via FirstFT email, 6 November 2026 at 05:32:33Z. REPORTED. <a href="https://www.politico.eu/">www.politico.eu</a> <a href="https://calmatters.org/politics/2026/11/billionaire-tax-prop-42-result/">calmatters.org</a> <a href="https://www.ft.com/firstft">www.ft.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-disrupted">Wealth (Disrupted)</span><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-workforce">
+<div class="lens-header">
+<span class="lens-tag workforce">Workforce &amp; Talent</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because the state is making pay openness, which most employers had left optional, a legal duty.</div>
+<h3 class="lens-headline">Britain Will Require Salaries in Job Adverts</h3>
+<div class="lens-body"><p class="">The government will legislate to make employers publish salary information in job adverts, the Prime Minister's Office said. Details of scope and enforcement will follow, and businesses are asked to publish pay now. Only 41 per cent of employers always publish salary ranges, and 18 per cent always publish exact salaries, according to CIPD figures cited by the government. Early analysis of the summer consultation found 94 per cent of respondents, and 93 per cent of businesses, in favour.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Banks hiring in Britain will soon have to post pay for every role, which narrows the room to negotiate offers one candidate at a time.</div>
+<div class="also-know" style="border-left-color:#BE185D;">
+<strong>Also know:</strong>
+<ul><li class="">One economist argues that Democrats, holding Congress without the White House, can use the next two years to test ways of protecting workers from AI.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Prime Minister's Office, 10 Downing Street, gov.uk, "New 'say what you pay' law to help young people into work", 5 November 2026 at 22:30:04Z; discovered via Hacker News front page (Reuters link). CONFIRMED (announcement, consultation figures); CIPD figures REPORTED. <a href="https://www.gov.uk/government/news/new-say-what-you-pay-law-to-help-young-people-into-work">www.gov.uk</a></div><div class="footnote"><span class="fn-num">2.</span> Noahpinion email, 6 November 2026 at 06:46:24Z. COMMENTARY. <a href="https://www.noahpinion.blog/p/for-the-democrats-now-comes-the-hard">www.noahpinion.blog</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+</section>
+<section>
+<h2 class="section-title">15 Key Data Points</h2>
+<div class="data-points-grid"><div class="data-point"><div class="data-point-value">£129m ($173.8m)</div><div class="data-point-label">IonQ third-quarter revenue, up 336 per cent including SkyWater</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£375m to £383m ($505m to $515m)</div><div class="data-point-label">IonQ raised forecast for 2026 revenue</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£892m ($1.2bn)</div><div class="data-point-label">IonQ remaining performance obligations, more than doubled</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£6.8m ($9.1m)</div><div class="data-point-label">Quantinuum third-quarter revenue, up 233 per cent</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">4 per cent</div><div class="data-point-label">Bank Rate after an 8 to 1 vote, up from 3.75 per cent</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">5 per cent</div><div class="data-point-label">Bank of England projected inflation for the second quarter of 2027</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">5.52 per cent</div><div class="data-point-label">Nasdaq Composite one-day fall, to 24,315.00</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">8.52 per cent</div><div class="data-point-label">Kospi fall that tripped a circuit breaker, to 4,924.61</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">1,289bp</div><div class="data-point-label">CoreWeave default swap spread after a 127bp rise in a day</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">42.8 per cent</div><div class="data-point-label">Share of shopping runs failed by AI models in Visa's benchmark</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">1.9 times</div><div class="data-point-label">Speed-up in Anthropic's benchmark trend since October 2025, per METR</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£12.6bn ($17bn)</div><div class="data-point-label">Potential Google investment in Wyoming computing centres</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£483m ($650m)</div><div class="data-point-label">Global Payments raised Worldpay annual cost savings target</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£19.0bn (€22.8bn)</div><div class="data-point-label">Amundi STOXX Europe 600 fund adding a tokenised share class</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">94 per cent</div><div class="data-point-label">Consultation respondents backing salaries in UK job adverts</div><span class="confidence-badge">CONFIRMED</span></div></div>
+</section>
+<section class="keep-eye-section">
+<h2 class="section-title">Keep An Eye On</h2>
+<ul class="keep-eye-list"><li class="keep-eye-item">Third-quarter results from D-Wave and Rigetti next Tuesday, which will show whether other quantum makers can match IonQ's and Quantinuum's raised forecasts.</li><li class="keep-eye-item">Whether Anthropic keeps to its listing plans after the sell-off in technology shares.</li><li class="keep-eye-item">The EU-UK summit later this month, and whether it produces the AI partnership in the draft text.</li><li class="keep-eye-item">Thinking Machines' promised open release of Inkling 2 Small weights next week, after outside safety tests.</li><li class="keep-eye-item">Expressions of interest in the FCA's Quantum Experimentation Group, which close at the end of the year.</li></ul>
+</section>
+<section class="trend-radar-section">
+<h2 class="section-title">Trend Radar</h2>
+<div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact: 11 Strengthened, 2 Challenged, 0 Weakened, 10 Unchanged among 23 non-retired trends. T-019 is retired. T-005 and T-012 remain Dormant; T-015 and T-023 remain Cooling. Friday issue: status, VIM and graduation decisions fall to this week's review, with T-005, T-012 and T-024 carried forward as recommendations only.</strong></div>
+
+
+
+
+
+<div class="trend-block"><div class="trend-block-title">Part A: Strengthened</div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW, H1)</h3><div class="trend-criteria"><p>Strong. HSBC, Kinexys by JPMorgan, MUFG, Société Générale FORGE and Standard Chartered founded the GL1 non-profit for tokenisation standards, Amundi added a tokenised share class to a £19.0bn (€22.8bn) index fund, and Anchorage Digital applied to become a CFTC swap dealer; three independent items in one issue.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-002: Stablecoin Payment Rails (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. Samsung Wallet switched on USDC accounts for US Galaxy users (single source), and the Cleveland Fed's Beth Hammack said stablecoins could carry payments made by AI agents.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. Q2 says its Q2 Assistant is the first digital banking AI agent with AIUC-1 certification.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-014: Enterprise AI Agent Procurement (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. AIUC-1 gives buyers an outside audit with quarterly retesting, and a Grant Thornton survey cited by Q2 finds only 18 per cent of banking executives confident their AI controls would pass an audit.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-016: AI Agent Security Attack Surface (ACT NOW, H2)</h3><div class="trend-criteria"><p>Incremental. A venture firm's essay argues AI agents have cut the time to weaponise a flaw from weeks to hours while median fix times rose to 43 days; commentary from an interested party.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. CoreWeave default swaps widened 127bp to 1,289bp while Microsoft, Amazon and Google barely moved, and METR reports that Anthropic redacted most of the evidence it found most telling.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-007: Private Credit Liquidity Crisis (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. Blackstone is doubling lock-ups for some Asian investors in its retail private equity fund to prevent redemption waves (single report).</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-017: UK Regulatory Structural Reform (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. The FCA restricted Ethica Resolve's demands for an unregulated loan buyer, the UK and Switzerland held the first Berne agreement Joint Committee, and the FCA's Quantum Experimentation Group, a declared catch-up, starts in 2027.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-020: AI-Biology Convergence (ACT NOW, H2)</h3><div class="trend-criteria"><p>Incremental. Sovereign AI backed Potential Sciences with cash and Isambard-AI compute, and the Budget added £140m to the fund.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-003: Post-Quantum Cryptographic Migration (ACT NOW, H3)</h3><div class="trend-criteria"><p>Incremental. IBM, Oak Ridge and AMD opened an error-correction platform against a 100 logical qubit target for late 2028, and Quantinuum claims 99.9995 per cent logical fidelity, both progress towards the machines the migration guards against.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-008: AI Ethics as Commercial Differentiator (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>Incremental. OpenAI's community compact and Google's Wyoming pledge compete on paying full power costs and publishing site data.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part A: Challenged</div><div class="trend-item"><span class="trend-status status-challenged">CHALLENGED</span><h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW, H2)</h3><div class="trend-criteria"><p>The Nasdaq fell 5.52 per cent and the semiconductor index more than 12 per cent on fears of data centre moratoria, and CoreWeave's default swaps reached 1,289bp, so investors now price political limits on where AI money can go; OpenAI and Google answered by promising to pay their own power costs.</p></div></div><div class="trend-item"><span class="trend-status status-challenged">CHALLENGED</span><h3 class="trend-title">T-011: Agentic Commerce Infrastructure (ACT NOW, H2)</h3><div class="trend-criteria"><p>Visa's benchmark found AI models failed 42.8 per cent of shopping runs, and about 54 per cent of failed runs still ended in a purchase, though agent payment start-ups such as Agentcard keep drawing founder backing.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part A: Weakened</div><div class="trend-unchanged-list">None this issue.</div></div><div class="trend-block"><div class="trend-block-title">Part A: Unchanged</div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-004: Embedded Finance 2.0 (ACT NOW, H1)</h3><div class="trend-criteria"><p>No new embedded product beyond the stablecoin wallet counted under T-002.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-005: Climate Risk Repricing (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>The Bank of England's higher energy assumptions reflect war risk with no repricing of climate risk. Remains Dormant.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-006: AI-Powered Military Operations (ACT NOW, H1)</h3><div class="trend-criteria"><p>Iran-linked ships over subsea cables carry no AI element.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-012: Materials Bottleneck (Copper/Rare Earth Supply Gap) (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>No supply news. Remains Dormant.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-013: AI Coding Tool Vertical Integration (ACT NOW, H2)</h3><div class="trend-criteria"><p>No coding tool deal.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-015: AI-Powered Consumer Health Services (MONITOR, H3)</h3><div class="trend-criteria"><p>No consumer health launch. Remains Cooling.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-018: AI-Driven Workforce Restructuring (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>Commentary on AI labour policy adds no restructuring evidence.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-022: Platform-Native Financial-Services Co-Brands at Scale (ACT NOW, H2)</h3><div class="trend-criteria"><p>Amazon's Uber Eats deal carries no financial product.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-023: Bank-Domain Foundation Models as Competitive IP (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>No bank-built model news. Remains Cooling.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-024: Public-DeFi Run Risk for Institutional Rails (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>Crypto liquidations of about £817m ($1.1bn) came from leveraged bets, with no DeFi run.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part B: Graduation candidates</div><div class="trend-item"><span class="trend-status">CANDIDATE</span><h3 class="trend-title">Voter Limits on Data Centre Siting (proposed ID to be assigned at the weekly review)</h3><div class="trend-criteria"><p>Parent trend: T-009 AI Capital Reallocation. Criteria met: persistence (data centre siting carried in Issues #165 to #170 across several independent sources), breadth (energy, local politics, equity and credit markets; archetypes Corporate "Priya" and Mass Retail "Sarah"), institutional traction (OpenAI and Google now promise to pay full power and grid costs in response), structural implication (equity and credit markets repriced neoclouds and chipmakers on moratorium fears). Criteria not yet met: behavioural evidence beyond the ballot results, since no state or federal moratorium has been enacted. Sources: OpenAI's National Community Compact; Google's Wyoming statement; FT Unhedged on CoreWeave default swaps. Reassess in: four weeks.</p></div></div></div></section>
+</main>
+<footer>
+<p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+<p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+<p>FX rate: GBP/USD 1.3459, GBP/EUR 1.1991, ECB euro reference rates dated 5 November 2026 (set about 13:10 to 13:15Z), as served (Pound Sterling Live unreachable: redirected to an unrelated domain), read 2026-11-06T09:12Z.</p>
+<p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #170 (Disruption Watch), 6 November 2026. Run type: STANDARD (gap 1 day). Coverage 2026-11-05T10:18:50Z to 2026-11-06T09:31:39Z.</p>
+</footer>
+<script src="share-widget.js"></script>
+</body>
+</html>

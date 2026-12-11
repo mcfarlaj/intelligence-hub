@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<!-- Generated from briefing-scaffold-canonical.html (Issue #77 snapshot). Content substituted section-by-section for Issue #89, 25 June 2026. CSS, nav, three-things-callout, ticker structure, lens IDs, archetype tags and share-widget.js preserved from the canonical scaffold. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #89 - 25 June 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight Engine</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+    <a href="spotlights.html">Joining the Dots</a>
+   </div>
+   <span class="edition">25 June 2026 (Issue #89)</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">Thursday 25 June 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing</p>
+  <span class="run-flag">Normal Run (gap 1 day), primary window 2026-06-24T07:33:11Z to 2026-06-25T10:04:09Z</span>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-latest.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper" data-strip-track>
+   <span class="ticker-item business-finance">The FCA puts AI adoption across financial-services firms at more than 80% and pivots to a post-legislative model</span>
+   <span class="ticker-item digital-trust">UK payment-fraud losses cited at &pound;1.3bn last year as the case for machine-speed defences sharpens</span>
+   <span class="ticker-item digital-trust">Experian and Resistant AI claim a 90% cut in manual document review with AI onboarding forensics</span>
+   <span class="ticker-item digital-markets">Baillie Gifford and BNY launch BAGEY, the first UK fund issued natively on-chain, targeting ~7% yield</span>
+   <span class="ticker-item quantum">OpenAI and Broadcom co-design Jalapeno in ~9 months, targeting first deployment by end of 2026</span>
+   <span class="ticker-item business-finance">Taktile raises ~&pound;83.5m ($110m) led by Goldman Sachs to expand AI-driven decisioning</span>
+   <span class="ticker-item digital-markets">Allium raises ~&pound;30.4m ($40m) to operationalise institutional blockchain data</span>
+   <span class="ticker-item digital-markets">Pix Automatico reaches 28% of a provider's Brazilian payment volume about six months after launch</span>
+   <span class="ticker-item left-field">AoFrio cites 3.2m connected beverage coolers as the data substrate for enterprise agentic AI</span>
+   <span class="ticker-item digital-markets">The Bank of England's systemic-stablecoin regime sets a &pound;40bn aggregate issuance guardrail</span>
+   <span class="ticker-item business-finance">The FCA puts AI adoption across financial-services firms at more than 80% and pivots to a post-legislative model</span>
+   <span class="ticker-item digital-trust">UK payment-fraud losses cited at &pound;1.3bn last year as the case for machine-speed defences sharpens</span>
+   <span class="ticker-item digital-trust">Experian and Resistant AI claim a 90% cut in manual document review with AI onboarding forensics</span>
+   <span class="ticker-item digital-markets">Baillie Gifford and BNY launch BAGEY, the first UK fund issued natively on-chain, targeting ~7% yield</span>
+   <span class="ticker-item quantum">OpenAI and Broadcom co-design Jalapeno in ~9 months, targeting first deployment by end of 2026</span>
+   <span class="ticker-item business-finance">Taktile raises ~&pound;83.5m ($110m) led by Goldman Sachs to expand AI-driven decisioning</span>
+   <span class="ticker-item digital-markets">Allium raises ~&pound;30.4m ($40m) to operationalise institutional blockchain data</span>
+   <span class="ticker-item digital-markets">Pix Automatico reaches 28% of a provider's Brazilian payment volume about six months after launch</span>
+   <span class="ticker-item left-field">AoFrio cites 3.2m connected beverage coolers as the data substrate for enterprise agentic AI</span>
+   <span class="ticker-item digital-markets">The Bank of England's systemic-stablecoin regime sets a &pound;40bn aggregate issuance guardrail</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">The FCA Adopts a Post-Legislative Model for Regulating AI</h2>
+   <p class="lead-text">The Financial Conduct Authority used a public address to argue that legislation will never keep pace with AI and to set out a shift toward competition, collaboration and system-wide risk, including a trial of agentic AI as a market-abuse first responder, Google's entry to its Supercharged Sandbox alongside Nvidia, and an Agentic Academy. Baillie Gifford and BNY brought the first UK-authorised fund issued natively on-chain to market, with the blockchain itself as the legal register. OpenAI and Broadcom unveiled Jalapeno, OpenAI's first custom inference chip, while a legal-technology firm filed the first court challenge to the export-control suspension of a frontier model. One lens is hot, policy, with four more heating across AI, digital assets, trust and geopolitics.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+   <div id="lens-ai-agents" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because a buyer arguing in court that a valid commercial licence cannot be revoked on national-security grounds challenges the working assumption that enterprise access to a frontier model is a stable, contractually secured input.</div>
+    <h3 class="lens-headline">A First Court Test of Government Power Over AI Access</h3>
+    <div class="lens-body">
+     <p>A legal-technology firm, Legion, filed a complaint in a Washington federal court arguing that the US Commerce Department exceeded its authority under export-control law when it suspended access to Anthropic's Fable 5 model, on which Legion says it holds a valid commercial licence integral to its platform.<sup>1a</sup> It is described as the first legal test of whether the government can revoke enterprise access to an AI model on national-security grounds. The underlying suspension, an export-control order covering Anthropic's Fable 5 and Mythos 5 that Issue #88 carried as context, takes a regulatory tool built for physical goods and applies it to a running software dependency. The lawsuit converts an abstract sovereignty question into a concrete one: an enterprise that built a product on a licensed model found that access can be withdrawn by a third party with no commercial relationship to it, and is now contesting whether that is lawful.</p>
+     <p>The read-across for any regulated firm running third-party AI is direct. A model accessed under licence has tended to be treated as a procurement line with the usual continuity assurances, yet an export-control suspension behaves more like a kill switch operated outside the contract, by a government rather than the vendor. The same window carried a commentary drawing a parallel between laboratories keeping models centralised and the mainframe makers who dismissed the personal computer, arguing that locked-down strategies get routed around through local deployment and small-scale experimentation.<sup>1b</sup> Developer sentiment ran the same way, with in-window forum threads skewing toward AI trust, control and local deployment rather than raw capability, including a heavily upvoted guide to running a capable model locally.<sup>1c</sup> Wikipedia's co-founder, separately, said agents can usefully surface overlooked material for human editors but hallucinate too much to be trusted to edit directly, a working boundary between agent suggestion and agent action.<sup>1d</sup></p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Enterprise access to a frontier model is looking less like a settled procurement line and more like a dependency that a government can interrupt, which sits naturally on a concentration and counterparty-stability watchlist for any institution building on third-party AI.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The commercial-licence argument turns on whether export-control statute reaches software access an enterprise already holds; the case is at the complaint stage, a first test rather than a ruling, and the suspension it contests predates this window.<sup>1a</sup></li>
+      <li>A high-volume technology commentary cast centralised model control as a rerun of mainframe-era lock-in, with local deployment performing the routing-around role the personal computer once did.<sup>1b</sup></li>
+      <li>AoFrio argues that the practical route into agentic AI is to connect physical equipment first, citing 3.2 million connected beverage coolers streaming temperature, location, fault and stock data for predictive maintenance, an industrial template for grounding agents in live operational data.<sup>1e</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1a.</span> POLITICO Digital Future Daily, 24 June 2026 (the Legion lawsuit is single-source and REPORTED; the underlying Commerce export-control order on Fable 5 and Mythos 5 is 12 June, prior-issue context, CONFIRMED via CSIS, Nextgov, Lawfare, Just Security).</div>
+     <div class="footnote"><span class="fn-num">1b.</span> Brian Roemmele (Substack), 24 June 2026 (commentary; the thesis is the author's).</div>
+     <div class="footnote"><span class="fn-num">1c.</span> Hacker News, in-window threads, 24 to 25 June 2026 (sentiment signal; GLM-5.2 local-deployment guide and age-verification-as-surveillance discussion).</div>
+     <div class="footnote"><span class="fn-num">1d.</span> AI Secret (TL;DR roundup), 24 June 2026 (Jimmy Wales is the subject; REPORTED).</div>
+     <div class="footnote"><span class="fn-num">1e.</span> AI Secret (TL;DR roundup), 24 June 2026 (AoFrio; REPORTED).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-quantum" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">R</span> Rarity</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Rarity because a frontier laboratory taping out its own bespoke inference silicon, rather than buying merchant accelerators, is a novel vertical move with little precedent at this scale and speed.</div>
+    <h3 class="lens-headline">OpenAI Co-Designs Its Own Inference Chip to Loosen Nvidia's Grip</h3>
+    <div class="lens-body">
+     <p>OpenAI and Broadcom unveiled Jalapeno, described as OpenAI's first custom inference accelerator, an application-specific chip built for running large language models rather than training them, co-developed from design to tape-out in around nine months and targeted for initial deployment by the end of 2026.<sup>2a</sup> It is positioned as a multi-generation platform using Broadcom silicon and Celestica systems, aimed at cutting the cost of inference and reducing dependence on Nvidia, with early testing said to deliver performance-per-watt substantially better than current merchant parts. No genuinely quantum or alternative chip-architecture signal landed in the window, so the lens leads on this AI-silicon development; the nearest quantum item, an independent national-laboratory validation of a trapped-ion machine, sits outside the window and is prior-issue context.</p>
+     <p>The strategic point is who controls the cost curve for running models, not training them. Inference, the act of serving a model in production, is the recurring bill for anyone operating AI at scale, and a frontier lab designing its own accelerator to attack that bill signals that custom silicon is becoming a competitive lever rather than a hyperscaler curiosity. That makes large-scale compute capacity look more like a chip-allocation and supply-chain question than a per-token subscription one. A paywalled research note framed the wider blind spot in the AI-infrastructure trade as the inputs nobody is bidding for: not chips, which are crowded, but senior human attention as the scarcest resource, alongside specialist glass, transformers, concrete, memory and photonic interconnects.<sup>2b</sup> Read together, the bespoke-chip move and the physical-inputs argument point at the same shift, where the binding constraints on AI move from headline model capability toward the unglamorous supply chain underneath it.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A frontier lab building its own inference chip reframes serving cost as a silicon and supply-chain question rather than a subscription one, and the implied bottlenecks are moving from model capability toward power, specialist components and scarce senior attention.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Jalapeno targets inference, the cost of running a model in production, not training; the deployment ambition is end of 2026 and the performance-per-watt advantage is an early-testing claim rather than an independently measured one.<sup>2a</sup></li>
+      <li>The scarcest input in the AI build-out is framed as senior human attention, an attention tax, with specialist glass, transformers, concrete, memory and photonic interconnects named as physical inputs in short supply.<sup>2b</sup></li>
+      <li>Quantum hardware produced no in-window primary print; the most recent independent validation of a trapped-ion system is prior-issue context and carries no in-window date.<sup>2c</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">2a.</span> OpenAI and Broadcom announcement, 24 June 2026, surfaced via AI roundups; corroborated by Broadcom investor relations, TechCrunch, CNBC, CNN, VentureBeat and Neowin (all 24 June 2026).</div>
+     <div class="footnote"><span class="fn-num">2b.</span> Citrini Research, 24 June 2026 (paywalled commentary; framing only).</div>
+     <div class="footnote"><span class="fn-num">2c.</span> Quantum Computing Report, breadth scan, 25 June 2026 (ZERO_IN_WINDOW; Quantinuum Helios Sandia validation 18 June is prior-issue context).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-markets" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because moving from tokenised wrappers around off-chain funds to a fund whose on-chain register is the legal record of ownership marks the point tokenisation crosses from representation into native issuance.</div>
+    <h3 class="lens-headline">The First UK Fund Issued Natively On-Chain</h3>
+    <div class="lens-body">
+     <p>Baillie Gifford and BNY brought the Baillie Gifford Enhanced Yield Fund, ticker BAGEY, to market as the first UK-authorised fund issued natively on-chain, with the blockchain serving as the legal register of record rather than a mirror of an off-chain ledger.<sup>3a</sup> It runs on two public blockchains, Ethereum and Solana, is structured as a UK open-ended investment company, and targets a yield of around 7% from a short-duration corporate-bond portfolio denominated in US dollars. BNY provides the tokenisation and wallet infrastructure. The distinction from earlier tokenised money-market products is legal, not cosmetic: the token is the fund holding, so an investor's claim is recorded and transferred on-chain, giving direct on-chain recourse rather than a tokenised receipt sitting above a conventional register.</p>
+     <p>That makes this a different category of event from a fund manager issuing a blockchain-based wrapper for distribution convenience. When the chain is the register of record, custody, settlement and transfer of a regulated fund move onto public infrastructure, and the operational, legal and resilience questions that follow, around finality, key management, and what happens to investor claims if a chain is disrupted, become live for a mainstream asset manager rather than a crypto-native one. The same curation window carried Allium raising around &pound;30.4 million ($40m) to help institutions operationalise blockchain data as stablecoins and on-chain payments scale, evidence that the supporting data layer is attracting institutional capital in parallel.<sup>3b</sup> The Bank of England's recently published systemic-stablecoin policy statement, with its &pound;40 billion aggregate issuance guardrail, is the prior-issue regulatory backdrop against which native on-chain issuance now has to be read.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A UK-authorised fund whose legal register is a public blockchain moves tokenisation from distribution convenience to core market infrastructure, which puts finality, custody and chain-resilience questions on the table for mainstream asset managers rather than crypto specialists alone.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>BAGEY's defining feature is legal, not technical: the on-chain token is the holding and the register of record, so investor recourse is native to the chain rather than mediated by a conventional ledger; the roughly 7% yield target is a reported figure.<sup>3a</sup></li>
+      <li>Allium's raise of around &pound;30.4 million ($40m) backs institutional blockchain-data infrastructure, the operational layer institutions need as on-chain settlement scales.<sup>3b</sup></li>
+      <li>The same deal curation noted Pix Automatico, the recurring-payment layer on Brazil's instant-payment system, reaching 28% of a provider's Brazilian volume roughly six months after launch, a marker of how fast account-to-account rails can take share once recurring debits arrive.<sup>3b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">3a.</span> CoinDesk; Disruption Banking; CityAM; The Defiant; Cryptopolitan; Genfinity (22 to 24 June 2026); FCA public confirmation 24 June 2026. CONFIRMED.</div>
+     <div class="footnote"><span class="fn-num">3b.</span> Marcel van Oost (Connecting the Dots), deal curation, 25 June 2026 (Allium Series B and Pix Automatico figures REPORTED; USD converted at GBP/USD 1.3168).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Wealth (Disrupted)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-trust" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because deploying AI specifically to detect AI-generated and tampered identity documents at the point of onboarding marks fraud defence shifting from rules and manual review toward model-versus-model contest as a standard control.</div>
+    <h3 class="lens-headline">AI Document Forensics Reach the Onboarding Front Line</h3>
+    <div class="lens-body">
+     <p>Experian and Resistant AI launched AI-powered document forensics inside Experian's Ascend platform, targeting tampered, fake and generatively produced documents during digital onboarding, with a claimed 90% reduction in manual document review.<sup>4a</sup> The launch is scoped to Australia and New Zealand initially, but the capability it productises, machine detection of machine-made forgeries, addresses a problem that is global and accelerating: as generative tools make convincing fake passports, payslips and bank statements cheap to produce, the onboarding step that lets a new customer through becomes the softest point in the chain. Embedding forensic detection at that step reframes document checking from a human review queue into an automated, model-driven control that scales with the threat rather than against it.</p>
+     <p>The wider context for trust this window came from the regulator's own numbers. The Financial Conduct Authority's address cited UK payment-fraud losses of &pound;1.3 billion in the prior year, a figure drawn from industry data, as part of the case for treating fraud and market abuse as system-wide problems that machine-speed defences may be needed to meet.<sup>4b</sup> The same address floated agentic AI as a first responder for spotting market abuse, which is the wholesale-market counterpart to document forensics at the retail onboarding gate: in both, the defensive side is being automated because the offensive side already is. The strategic question this raises is symmetry. If fraudsters operate at model speed and defenders rely on human review, the gap compounds; deploying detection models at the point of entry is one way the defensive side keeps pace, though it imports its own risks of false positives and opaque decisioning that a regulated firm has to be able to explain.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Embedding AI forensics at the onboarding gate signals fraud control becoming a model-versus-model contest, where the defensive side has to automate to keep pace with synthetic document generation, while owning the explainability and false-positive risks that automated rejection brings.</div>
+    <div class="also-know" style="border-left-color:#dc2626;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The 90% reduction in manual document review is a vendor-reported figure tied to an initial Australia and New Zealand deployment, not an independently audited global benchmark.<sup>4a</sup></li>
+      <li>UK payment-fraud losses were put at &pound;1.3 billion for the prior year in the regulator's address, cited from industry data, framing the scale that automated defences are being asked to meet.<sup>4b</sup></li>
+      <li>The regulator's own horizon work has flagged AI-enabled synthetic identity and deepfake-driven authorised-push-payment fraud as a growing threat class, the policy backdrop against which detection-side automation is being productised.<sup>4b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">4a.</span> FF News / Fintech Finance, 24 June 2026 (Experian and Resistant AI; the 90% figure is vendor-reported, REPORTED).</div>
+     <div class="footnote"><span class="fn-num">4b.</span> FCA, "Re-thinking regulation for the age of AI" (Nikhil Rathi speech, techUK Agents of Change), 24 June 2026, <a href="https://www.fca.org.uk/news/speeches">fca.org.uk</a>; the &pound;1.3 billion UK Finance payment-fraud figure is carried from the speech, REPORTED.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-interface-spatial" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag interface">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the only in-field movement is product cadence around already-announced devices, an established commercialisation rhythm advancing rather than a new capability or category.</div>
+    <h3 class="lens-headline">A Quiet Window for Spatial Hardware</h3>
+    <div class="lens-body">
+     <p>No clean in-window primary signal landed in this lens. The breadth scan across device and spatial hardware returned only items sitting outside the window: Snap's SPECS augmented-reality glasses, unveiled earlier in June at around &pound;1,667 ($2,195) with a standalone form factor and consumer delivery later in 2026, and the wider eyewear field forming behind it. The nearest fresh marker is a calendar one, with Samsung's Galaxy Glasses, an audio-first device expected at around &pound;304 ($400), anticipated at a launch event next month, and Google and Samsung intelligent-eyewear designs expected later in the year. None of these carries an in-window event, so the honest entry is that the spatial-hardware field produced cadence rather than a datable development this window.</p>
+     <p>For financial services the relevance is anticipatory rather than immediate. A multi-vendor consumer market for face-worn computing, if it forms, eventually reshapes how customers authenticate, view balances and consume advice without a phone in hand, but that is a horizon question, and a quiet window is itself the signal: the category is still pre-formation, with the contest playing out through launch calendars rather than shipped behaviour.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Spatial computing remains a horizon watch rather than a near-term variable, with the field defined this window by an upcoming launch calendar rather than any shipped capability that would change how customers interact with a service.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Snap's SPECS, the wider eyewear field, and Samsung's expected Galaxy Glasses are all out-of-window or anticipated rather than in-window events, logged as cadence and context; the price points are GBP conversions of published USD figures.<sup>5a</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">5a.</span> CNBC, breadth scan, 25 June 2026 (ZERO_IN_WINDOW primary; Snap SPECS 16 June and Samsung Galaxy Glasses expected 22 July are out-of-window context; USD converted at GBP/USD 1.3168).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-bio-human" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the only field activity is the continued clinical progression of in-body gene editing, an established practice advancing through known gates rather than a new pattern.</div>
+    <h3 class="lens-headline">No In-Window Print as Gene-Editing Progress Continues Off-Calendar</h3>
+    <div class="lens-body">
+     <p>No primary signal landed in this lens within the window. The breadth scan across genetic-medicine and human-biology verticals returned only out-of-window items: a second milestone in a CRISPR collaboration on in-body editing for neurological disease, with a lead candidate moving toward the clinic, and earlier fusion and gene-editing developments that carry no precise in-window date. These advance the same direction of travel, precision editing moving from procedures performed outside the body toward delivery inside it, but none counts as fresh signal this issue. The field continued its steady progression without producing a new, datable event inside the window.</p>
+     <p>For health-adjacent and human-facing services, the watch remains the pace at which in-body genetic medicine clears clinical and regulatory hurdles, because that pace governs when these therapies start to bear on long-term protection, underwriting and the data around them. A quiet window is a pause in cadence, not a change in trajectory.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> In-body gene editing keeps progressing through clinical gates without a fresh in-window event, so the long-run trajectory toward underwriting and protection relevance holds while this window's cadence is silent.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A second CRISPR collaboration milestone on in-body editing for neurological disease, with a candidate entering the clinic, advances the field but falls outside the window and is logged as context rather than fresh signal.<sup>6a</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">6a.</span> Breadth scan, weird-tech and genetic-medicine verticals, 25 June 2026 (ZERO_IN_WINDOW; Scribe Therapeutics and Eli Lilly in-vivo milestone is prior-issue context).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-business-finance" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because a national conduct regulator declaring that legislation cannot keep pace with AI and pivoting to live experimentation, sandboxes and agentic supervision marks a structural change in how financial regulation is conceived, spreading from rule-writing into system design.</div>
+    <h3 class="lens-headline">The FCA Adopts a Post-Legislative Model for Regulating AI</h3>
+    <div class="lens-body">
+     <p>The Financial Conduct Authority used a public address to argue that legislation will never keep up with AI and to set out a shift in posture toward competition, collaboration and system-wide risk rather than prescriptive rule-by-rule control.<sup>7a</sup> The concrete commitments matter as much as the framing. The regulator said it is exploring agentic AI as a first responder to monitor wholesale markets for abuse alongside human supervisors, added Google to its Supercharged Sandbox, which already includes Nvidia, and is adding an Agentic Academy to its AI Lab, with a review of AI in retail financial services due shortly. The address put the share of financial-services firms already using AI at more than 80%, citing industry studies, framing AI not as an emerging question but as the prevailing operating reality the regulator now has to supervise.</p>
+     <p>The significance is that a conduct regulator is conceding the pace problem openly and reorganising around it rather than promising to legislate its way to control. A post-legislative posture, where the regulator builds shared infrastructure, runs sandboxes, and deploys its own agents to watch markets, changes the relationship between supervisor and supervised: the regulator becomes a co-developer and an operator of AI, not only a writer of rules about it. For firms, that reframes engagement from interpreting a rulebook toward participating in sandboxes and shared tooling, and it raises the question of what supervision looks like when both sides run agents. A commentary in the same window sharpened the counterpoint from the US, arguing that federal deregulation there is risk transfer rather than risk reduction, pushing compliance judgement down onto operators and sideways onto state attorneys general and plaintiffs, with core statutes unchanged and a five-year enforcement look-back still live.<sup>7b</sup> Set against the UK regulator's build-and-collaborate stance, the two illustrate divergent routes through the same problem: one absorbing AI into the supervisory machinery, the other devolving the judgement and the liability outward.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A national conduct regulator declaring legislation cannot keep pace and reorganising around sandboxes, shared infrastructure and its own supervisory agents reframes regulatory engagement from rulebook interpretation toward co-development, and raises the prospect of supervision conducted agent-to-agent.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The regulator is exploring agentic AI as a market-abuse first responder for wholesale markets alongside human supervisors, added Google to a Supercharged Sandbox that already includes Nvidia, and is adding an Agentic Academy to its AI Lab.<sup>7a</sup></li>
+      <li>Taktile raised around &pound;83.5 million ($110m) led by Goldman Sachs to expand AI-driven decisioning for credit, fraud and risk across banks and insurers, positioning as infrastructure that automates decisions while letting institutions keep control of the underlying models.<sup>7c</sup></li>
+      <li>A US policy commentary framed federal deregulation as risk transfer, not reduction, with the underlying Bank Secrecy Act unchanged and a five-year enforcement look-back still applying, so the compliance burden shifts onto operators and state-level enforcers rather than disappearing.<sup>7b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">7a.</span> FCA, "Re-thinking regulation for the age of AI" (Nikhil Rathi speech, techUK Agents of Change conference), 24 June 2026, <a href="https://www.fca.org.uk/news/speeches">fca.org.uk</a>; corroborated by MLex, PYMNTS, Mortgage Strategy and Corporate Adviser (24 June 2026). The 80%+ AI-adoption figure is cited from industry studies, REPORTED.</div>
+     <div class="footnote"><span class="fn-num">7b.</span> Fintech Takes (Alex Johnson), 24 June 2026 (commentary).</div>
+     <div class="footnote"><span class="fn-num">7c.</span> Marcel van Oost (Connecting the Dots), 25 June 2026 (Taktile Series C REPORTED; USD converted at GBP/USD 1.3168; Goldman Sachs named as lead investor).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-consumer" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because a large advertiser feeding its own product database directly into a generative model, rather than optimising for how the model already describes it, is an emerging behaviour for controlling brand presence inside AI answers.</div>
+    <h3 class="lens-headline">A Global Brand Writes Its Product Data Straight Into ChatGPT</h3>
+    <div class="lens-body">
+     <p>L'Oreal agreed to feed up-to-date product data directly to OpenAI so that ChatGPT's answers about its brands draw on L'Oreal's own database, embedding Maybelline virtual try-on inside ChatGPT and bringing OpenAI's image model into L'Oreal's creative tooling.<sup>8a</sup> The move is framed as large brands bypassing third-party generative-engine optimisation, the emerging practice of tuning content so an AI describes a product favourably, by writing the authoritative data into the model directly instead. It is a single-source, reported development and the precise terms are unconfirmed, but the direction is the notable part: as consumers increasingly ask a chatbot rather than a search engine what to buy, the brand that supplies the model's source data shapes the answer at its root.</p>
+     <p>For consumer-facing financial services the parallel is close. If customers begin asking generative assistants which account, card or policy suits them, the institutions whose accurate product data is wired into those models stand to be represented correctly, while those relying on the model's training data risk being described from stale or third-party sources. A separate forecast in the window pointed the same way, anticipating agentic commerce, bank-backed wallets and Click to Pay reshaping how consumers transact, with the buying decision and the payment step both moving toward automated, assistant-mediated journeys.<sup>8b</sup> The common thread is disintermediation of the discovery layer: the interface where a customer forms a purchase intention is shifting toward AI, and presence inside that interface is becoming a distribution question rather than a marketing one.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> As product discovery moves into generative assistants, the institutions whose accurate product data is wired into the models stand to be represented correctly at the point of intent, turning model presence into a distribution question rather than a marketing one.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The L'Oreal arrangement embeds Maybelline virtual try-on in ChatGPT and brings OpenAI's image model into L'Oreal's creative tooling; it is single-source and reported, with terms unconfirmed.<sup>8a</sup></li>
+      <li>A consumer-payments forecast anticipates agentic commerce, bank-backed wallets and Click to Pay shaping how purchases are made, with both the buying decision and the payment increasingly assistant-mediated.<sup>8b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">8a.</span> AI Secret (TL;DR roundup), 24 June 2026 (L'Oreal and OpenAI; single-source, REPORTED, terms unconfirmed).</div>
+     <div class="footnote"><span class="fn-num">8b.</span> AI Secret (TL;DR roundup), 24 June 2026 (Juniper agentic-commerce forecast; REPORTED).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-left-field" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Extreme because casting a fleet of internet-connected drinks fridges as the on-ramp to enterprise agentic AI is an outlier framing that reaches past software into mundane physical infrastructure as the data substrate.</div>
+    <h3 class="lens-headline">Three Million Coolers as a Template for Grounding Agents</h3>
+    <div class="lens-body">
+     <p>A connected-equipment operator, AoFrio, argued that the practical entry point for agentic AI is the physical estate rather than software, citing 3.2 million beverage coolers streaming temperature, location, fault and shelf-stock data so that AI can predict failures and optimise replenishment in real time.<sup>9a</sup> The framing is the interesting part: rather than treating agents as a chat layer bolted onto knowledge work, it positions the unglamorous installed base of connected machines as the substrate that gives agents something real to act on. It is a vendor argument and is best read as a sentiment and positioning signal, but the underlying point, that agents are only as useful as the live operational data they can sense and affect, generalises well beyond refrigeration.</p>
+     <p>The same window's developer-sentiment thread sat alongside it as a second weak signal. In-window forum discussion skewed toward AI trust, control and local deployment, with age verification framed as mass surveillance drawing heavy engagement and a guide to running a capable model locally near the top of the boards, evidence of a builder community preoccupied with governance and control rather than raw capability.<sup>9b</sup> The two sit together as a reminder that the agentic-AI story is being driven as much by where the data and the control live, in physical estates and on local machines, as by the headline model releases that dominate attention.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The practical bottleneck for enterprise agents is looking less like model access and more like connected, trustworthy operational data, which reframes physical-asset telemetry and data control as the under-priced inputs to any agentic deployment.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>AoFrio's 3.2 million connected coolers are presented as the data substrate for predictive maintenance and stock optimisation, a vendor-reported framing of physical estate as the agentic-AI on-ramp.<sup>9a</sup></li>
+      <li>In-window developer discussion ran heavily on AI trust and control, with age-verification-as-surveillance and a local-model deployment guide among the most-engaged threads, a builder-community sentiment marker.<sup>9b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">9a.</span> AI Secret (TL;DR roundup), 24 June 2026 (AoFrio; vendor framing, REPORTED).</div>
+     <div class="footnote"><span class="fn-num">9b.</span> Hacker News, in-window threads, 24 to 25 June 2026 (sentiment signal; age-verification discussion and GLM-5.2 local-deployment guide).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-climate" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag climate">Climate &amp; Energy</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because arguing that the climate-consistent response to AI's energy demand is a carbon tax on data centres cuts against the prevailing framing of AI build-out as an unalloyed strategic good to be accelerated.</div>
+    <h3 class="lens-headline">AI's Power Bill Revives the Case for Pricing Data-Centre Carbon</h3>
+    <div class="lens-body">
+     <p>Commentary in the window made the case for a carbon tax on data centres to internalise the energy and climate costs of AI infrastructure, framed as the logically consistent policy response to the tension between surging AI electricity demand and decarbonisation commitments, while acknowledging it is not imminent under the current US administration.<sup>10a</sup> After several near-silent windows for this lens, the signal is commentary rather than a physical-asset or policy event, but it sharpens a question that the AI build-out keeps deferring: who pays for the externalities of the energy that AI inference and training consume, and whether the cost lands on operators, ratepayers or the public balance sheet. A second commentary argued that China has mastered the defining technologies of the coming era, electric vehicles, batteries, solar and grid, contrasting that industrial mobilisation with a US failure to build comparable capacity.<sup>10b</sup></p>
+     <p>For financial institutions the read-across is to the financing and risk side. If carbon pricing on compute moves from commentary toward policy, the economics of AI-data-centre financing, power-purchase agreements and the energy mix behind them shift, and the clean-energy industrial race the second commentary describes reshapes where the assets and supply chains that back green-transition lending actually sit. Neither is an in-window event, and the lens stays modest, but the pairing marks a small uptick from recent silence: the energy cost of AI and the geography of clean-energy capacity are returning to the conversation as commentary even before they return as datable developments.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The unpriced energy cost of AI compute is re-entering the policy conversation as commentary, and if carbon pricing on data centres moves toward reality it would reshape the economics of AI-infrastructure financing and the power agreements behind it.</div>
+    <div class="also-know" style="border-left-color:#16A34A;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The carbon-tax argument is commentary, not policy, and explicitly notes it is not imminent under the current US administration; the lens carries no in-window physical-asset or regulatory event.<sup>10a</sup></li>
+      <li>A separate commentary argued China leads the electric-vehicle, battery, solar and grid technology race, framing clean-energy industrial capacity as a strategic contest with read-across to where transition-finance assets sit.<sup>10b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">10a.</span> Slow Boring, 24 June 2026 (commentary).</div>
+     <div class="footnote"><span class="fn-num">10b.</span> Noahpinion, 24 June 2026 (commentary; used as colour, not as a watchlist source).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-geopolitical" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because a government using export-control machinery to switch off access to a commercial AI model, now being litigated, marks technology governance spreading from trade in goods into control over software services across borders.</div>
+    <h3 class="lens-headline">Export Controls on AI Models Harden Into a Fault Line</h3>
+    <div class="lens-body">
+     <p>The geopolitics of AI moved from chips toward models in the window. The first court challenge to the US export-control suspension of access to a frontier model, filed by a firm arguing its commercial licence was wrongly overridden, turns an abstract sovereignty debate into a live legal contest over whether a government can reach across borders and switch off a software service on national-security grounds.<sup>11a</sup> The substantive home for the firm-level counterparty risk this creates is the AI and Agents lens; the geopolitical point here is the precedent. Export controls built for physical goods are being applied to running AI services, and the move signals that model access is becoming an instrument of state power in the same way chip access already is, with the boundary of a government's reach over foreign and domestic users of a model now an open question.</p>
+     <p>A second thread sharpened the domestic politics around large technology firms. Reporting on a US state attorney-general contest indicated that aggressive use of consumer-protection and privacy law against Big Tech would continue regardless of which party prevails, with a named technology billionaire cited as a target and a separate candidate vowing not to take cues from AI firms on protecting children and jobs.<sup>11b</sup> The signal is the durability of bipartisan hostility toward concentrated technology power, which sits underneath both the export-control story and the wider regulatory mood. The clean-energy industrial race, where one commentary argues China now leads on the defining transition technologies, is the third realignment thread, carried in the Climate lens. Together they sketch a landscape where technology, energy and enforcement are increasingly fused into geopolitical strategy.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Model access joining chip access as an instrument of state power, now tested in court, widens the band of cross-border policy uncertainty for any institution dependent on a foreign-controlled AI service, which sits naturally on a policy-risk watchlist alongside other sources of fragmentation.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The export-control suspension being litigated extends trade-control tools from physical goods to running AI services; the firm-level counterparty exposure it creates is analysed in the AI and Agents lens, with the geopolitical read being the precedent.<sup>11a</sup></li>
+      <li>A US state attorney-general contest pointed to durable bipartisan use of consumer-protection and privacy law against large technology firms, with a named billionaire cited as a target and a candidate pledging independence from AI firms on child-safety and jobs questions.<sup>11b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">11a.</span> POLITICO Digital Future Daily, 24 June 2026 (Legion lawsuit REPORTED; underlying 12 June Commerce export-control order on Fable 5 and Mythos 5 is prior-issue context, CONFIRMED).</div>
+     <div class="footnote"><span class="fn-num">11b.</span> POLITICO Digital Future Daily, 24 June 2026 (US state attorney-general race; reported political colour).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-workforce" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag workforce">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because arguing that the binding constraint on AI is not compute or capital but senior human attention cuts against the prevailing story that the workforce question is mainly about agents displacing junior labour.</div>
+    <h3 class="lens-headline">Senior Human Attention as the Scarcest AI Input</h3>
+    <div class="lens-body">
+     <p>In-window primary signal for this lens was thin, with the substantive talent development of the period, a reshuffle of senior AI researchers between leading laboratories, sitting in the prior window and cross-referenced rather than treated as fresh. What the window did offer was a reframing. A research note argued that marginal attention has crowded into the main AI-infrastructure trade, leaving a blind spot: the scarcest input is not chips or capital but senior human attention, an attention tax, the bandwidth of the small number of people who can actually design, approve and integrate these systems.<sup>12a</sup> It is commentary rather than a labour-market event, but it inverts the usual workforce framing. The dominant narrative casts agents as a force subtracting junior roles; this argument says the binding constraint sits at the top, in the scarce senior judgement needed to deploy AI well.</p>
+     <p>For workforce planning across the sector the two readings are complementary rather than contradictory. Agents may compress some entry-level task volume while the genuinely scarce resource becomes the experienced people who can specify, supervise and take responsibility for agentic systems, which shifts the talent question from headcount toward the concentration and development of senior capability. The window produced no fresh hiring, restructuring or displacement print to anchor that beyond the commentary, so the lens stays modest, with the attention-tax framing logged as the period's one genuinely new workforce idea.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> If senior human attention rather than headcount is the binding constraint on deploying AI, the talent question shifts from how many junior roles agents subtract toward how scarce senior judgement is concentrated, developed and retained.</div>
+    <div class="also-know" style="border-left-color:#BE185D;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The attention-tax framing names senior human bandwidth, the people who can design, approve and integrate AI systems, as the scarcest input in the build-out, inverting the agents-subtract-junior-labour narrative.<sup>12a</sup></li>
+      <li>The period's substantive senior-talent movement, a reshuffle of AI researchers between leading laboratories, sits in the prior window and is cross-referenced context here rather than a fresh in-window signal.<sup>12b</sup></li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">12a.</span> Citrini Research, 24 June 2026 (paywalled commentary; framing only).</div>
+     <div class="footnote"><span class="fn-num">12b.</span> Prior-issue context (senior AI-researcher moves 18 to 19 June, carried in Issues #85 and #88); no in-window primary.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">80%+</div>
+     <div class="data-point-label">Financial-services firms already using AI, cited in the FCA address</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;1.3bn</div>
+     <div class="data-point-label">UK payment-fraud losses last year, cited in the FCA address</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">90%</div>
+     <div class="data-point-label">Reduction in manual document review claimed for Experian and Resistant AI forensics</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">around 7%</div>
+     <div class="data-point-label">BAGEY target yield from short-duration corporate bonds</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">around 9 months</div>
+     <div class="data-point-label">Time from design to tape-out for OpenAI and Broadcom's Jalapeno chip</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">end of 2026</div>
+     <div class="data-point-label">Jalapeno targeted initial deployment</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;83.5m ($110m)</div>
+     <div class="data-point-label">Taktile Series C led by Goldman Sachs</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;30.4m ($40m)</div>
+     <div class="data-point-label">Allium Series B for institutional blockchain data</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">28%</div>
+     <div class="data-point-label">Pix Automatico share of a provider's Brazil payment volume after six months</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">3.2m</div>
+     <div class="data-point-label">AoFrio connected beverage coolers streaming live data</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">5 years</div>
+     <div class="data-point-label">US enforcement look-back period still applying despite deregulation</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;40bn</div>
+     <div class="data-point-label">Bank of England aggregate stablecoin issuance guardrail (prior-issue context)</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>Whether the court challenge to the export-control suspension of a frontier model proceeds,</strong> and whether it sets a precedent on a government's power to revoke commercial AI-model access on national-security grounds.</li>
+    <li class="keep-eye-item"><strong>The conclusions of the regulator's forthcoming review of AI in retail financial services,</strong> and how the agentic market-abuse first-responder trial and the expanded sandbox develop in practice.</li>
+    <li class="keep-eye-item"><strong>Samsung's Galaxy Glasses launch expected next month,</strong> and whether a multi-vendor consumer market for face-worn computing begins to form around it.</li>
+    <li class="keep-eye-item"><strong>HM Treasury and Bank of England follow-through on payments and stablecoin reform,</strong> including the resilience debate prompted by the recent Worldpay outage whose delayed settlement landed in this window.</li>
+    <li class="keep-eye-item"><strong>Whether other large advertisers follow L'Oreal in writing product data directly into generative models,</strong> turning model presence into a distribution channel.</li>
+   </ul>
+  </section>
+
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact (5 Strengthened, 1 Challenged, 0 Weakened, 5 Unchanged with in-window signal; 0 new graduation candidates)</strong></div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Strengthened</div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-017: UK Regulatory Structural Reform (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>A national conduct regulator declaring legislation cannot keep pace with AI and reorganising around sandboxes, shared infrastructure, an Agentic Academy and its own supervisory agents is the most concrete in-window evidence this trend has carried of structural, not incremental, regulatory change.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>The first UK-authorised fund issued natively on-chain with the blockchain as legal register, plus institutional capital into blockchain-data infrastructure, moves tokenisation from wrapper to core market plumbing.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-002: Stablecoin Payment Rails (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Native on-chain fund issuance and a fresh institutional blockchain-data raise, read against the UK central bank's systemic-stablecoin guardrail, reinforce the rails thesis with a concrete UK-first issuance event.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>The first court challenge to an export-control suspension of a frontier model makes the kill-switch scenario concrete: enterprise model access can be interrupted by a government outside the commercial contract, the precise counterparty exposure this trend anticipates.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-008: AI Ethics as Commercial Differentiator (ACT NOW)</h3>
+     <div class="trend-criteria"><p>AI document forensics moving to the onboarding front line, paired with a regulator floating agentic market-abuse supervision, make trustworthy, explainable AI a competitive and supervisory variable rather than an afterthought.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Challenged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>A frontier lab co-designing its own inference chip and a research note arguing the scarcest inputs are senior attention and physical components, not chips or capital, complicate the clean story that AI advantage flows simply from outspending rivals on compute.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Weakened</div>
+    <div class="trend-unchanged-list">
+     None this issue.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Unchanged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-unchanged">UNCHANGED</span>
+     <h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The regulator's agentic first-responder trial is exploratory rather than a deployed in-window capability; the direction reinforces the trend but the print is intent, not operation.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-unchanged">UNCHANGED</span>
+     <h3 class="trend-title">T-016: AI Agent Security Attack Surface (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Developer sentiment on AI trust, control and local deployment restates the run-time-control concern without a fresh structural breach or event.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-unchanged">UNCHANGED</span>
+     <h3 class="trend-title">T-011: Agentic Commerce Infrastructure (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>A brand wiring product data into a model and an agentic-commerce forecast point at the discovery layer but bring no new cross-rail payment protocol in the window.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-unchanged">UNCHANGED</span>
+     <h3 class="trend-title">T-023: Bank-Domain Foundation Models as Competitive IP (ACT NOW)</h3>
+     <div class="trend-criteria"><p>AI-decisioning infrastructure that lets institutions keep model control touches the owned-model thesis but adds no in-window bank-built-model print.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-unchanged">UNCHANGED</span>
+     <h3 class="trend-title">T-005: Climate Risk Repricing (Cooling, ACT NOW)</h3>
+     <div class="trend-criteria"><p>The data-centre carbon-tax argument is commentary rather than a repricing event; posture holds at Cooling.</p></div>
+    </div>
+
+    <div class="trend-unchanged-list">
+     Unchanged trends with no in-window signal: T-003 Post-Quantum Cryptographic Migration; T-004 Embedded Finance 2.0; T-006 AI-Powered Military Operations; T-007 Private Credit Liquidity Crisis; T-012 Materials Bottleneck (Copper/Rare Earth Supply Gap); T-013 AI Coding Tool Vertical Integration; T-014 Enterprise AI Agent Procurement; T-015 AI-Powered Consumer Health Services; T-018 AI-Driven Workforce Restructuring; T-019 Branch Networks as AI Distribution Infrastructure; T-020 AI-Biology Convergence; T-022 Platform-Native Financial-Services Co-Brands at Scale; T-024 Public-DeFi Run Risk for Institutional Rails.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part B: Graduation candidates</div>
+
+    <div style="font-size:14px; color:#374151; line-height:1.6; margin-bottom:12px;">No new trend candidate met the 3-plus graduation threshold this issue. Today's signals reinforce existing trends, particularly the UK regulatory-reform, tokenisation and AI-supplier-counterparty clusters, rather than introducing a novel cross-domain pattern. The closest sub-theme worth watching is government interruption of commercial AI-model access as a distinct counterparty risk (currently within T-021 AI Supplier Counterparty Risk): the in-window lawsuit gives it a concrete legal anchor and it meets structural implication and breadth across technology, financial services and policy, but persistence across independent sources over 7-plus days and institutional traction beyond a single first filing are not yet established. Reassess in 4 weeks.</div>
+   </div>
+
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: GBP/USD 1.3168 (2026-06-25 10:10 UTC).</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #89 (Disruption Watch), 25 June 2026. Run type: NORMAL (gap 1 day). Primary window 2026-06-24T07:33:11Z to 2026-06-25T10:04:09Z.</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

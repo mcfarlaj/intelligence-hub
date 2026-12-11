@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Things to Know Today - Disruption Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* === HEADER === */
+  .page-header {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header .kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--indigo);
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .page-header .date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .page-header .read-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* === ITEMS === */
+  .items {
+    padding: 40px 0 48px;
+  }
+
+  .item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item:first-child {
+    padding-top: 0;
+  }
+
+  .item:last-child {
+    border-bottom: none;
+  }
+
+  .item-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--indigo);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .item h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .item .body-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .item .why-matters {
+    background: var(--surface-alt);
+    border-left: 3px solid var(--indigo);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .item .why-matters strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--indigo);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .item .why-matters p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* === FOOTER === */
+  .page-footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .page-footer .full-briefing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--text);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+
+  .page-footer .full-briefing-link:hover {
+    background: var(--indigo);
+  }
+
+  .page-footer .disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .page-header h1 { font-size: 1.6rem; }
+    .item h2 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+    <div class="nav-links">
+      <a href="foresight-engine.html">Foresight Engine</a>
+      <a href="disruption-radar.html">Radar</a>
+      <a href="search.html">Search</a>
+      <span class="edition">Three Things to Know</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <div class="kicker">The 60-Second Brief</div>
+    <h1>Three Things to Know Today</h1>
+    <div class="date" id="tt-date">Thursday 3 September 2026 &middot; Issue #130</div>
+    <div class="read-time">1 min read</div>
+  </div>
+
+  <div class="items" id="tt-items">
+
+    <div class="item">
+      <div class="item-number">1</div>
+      <h2>Google Sells an Offensive Security Model by Invitation Only</h2>
+      <p class="body-text">Google released Gemini 3.8 Flash and, beside it, Gemini 3.8 Flash Cyber, a variant with fewer guardrails around finding and patching software flaws. Anyone can buy the standard model. The cyber version runs only through Google's new Fairwind Program, which the company says already holds more than 650 organisations, among them government agencies, Palo Alto Networks, CrowdStrike, Snowflake, Wiz and Datadog. Gemini 3.8 Flash starts at &pound;0.56 ($0.75) per million input tokens, and those introductory rates double at the start of next year.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>Offensive-grade security capability is now sold by invitation. What a security team can run turns on a vendor's approval list rather than its budget, and the vendor can withdraw it. Attackers face no such gate.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-number">2</div>
+      <h2>A Supplier to 7,200 Banks Was Breached by Telephone</h2>
+      <p class="body-text">Jack Henry, which supplies core banking technology to more than 7,200 financial institutions, confirmed it was breached. The extortion group ShinyHunters claimed it as a victim after a voice-phishing call. Jack Henry says the intrusion stayed inside a limited, non-production part of its internal corporate environment, that no client-facing system, core banking platform or processing service was accessed, and that fewer than ten of the clients it notified had any personal data affected. It has brought in independent forensic investigators and says it will not pay.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>Nobody broke the perimeter. Somebody rang a person and was believed, and controls designed around software do not catch that. The control that failed sits with staff at a third party, outside the security programme of every institution that depends on it.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-number">3</div>
+      <h2>Guggenheim's Own Auditor Queried Its Revenue Before Prosecutors Did</h2>
+      <p class="body-text">KPMG found shortcomings in how a subsidiary of Guggenheim Partners' &pound;272bn ($367bn) asset manager recognised hundreds of millions of dollars of revenue, after a whistleblower raised concerns. The assessment came months before a US federal investigation into Mark Walter's insurance holdings became public. Walter runs Guggenheim and controls TWG Global, and prosecutors are examining billions of dollars of loans from his insurance businesses to other parts of that empire. Guggenheim Partners Investment Management's second-quarter results dropped 77 per cent on one earnings measure after an advisory fee accrual was left out, to be booked in the following quarter.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>Guggenheim is a large credit manager and counterparty to insurers, pension schemes and banks, and its own auditor has questioned how it books revenue. Sports franchises, an insurance group and a private credit book sit across overlapping balance sheets at the same owner, and concentration of that shape shows up in no single exposure line.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <a href="strategic-daily-briefing-2026-09-03.html" class="full-briefing-link">Read the full Daily Briefing &#8594;</a>
+    <div class="disclaimer">This content is for internal use only.</div>
+  </div>
+
+</div>
+
+<script src="share-widget.js"></script>
+<script>DWShare.init();</script>
+</body>
+</html>
