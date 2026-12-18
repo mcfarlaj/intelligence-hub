@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #67 - 26 May 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight Engine</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+   </div>
+   <span class="edition">Issue #67</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">Tuesday 26 May 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing</p>
+  <span class="run-flag">Standard Run (1 day), primary window 2026-05-25T13:16:36Z to 2026-05-26T07:04:28Z</span>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-2026-05-26.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper" data-strip-track>
+   <span class="ticker-item business-finance">Mercury Series D: $200m raised at a $5.2bn post-money valuation, up 49 per cent</span>
+   <span class="ticker-item business-finance">US and UK lender balance-sheet expansion: $1.3tn over two quarters per cited research</span>
+   <span class="ticker-item geopolitical">CDP target stake in an Italian payments group: up to 29.9 per cent from 19.1 per cent</span>
+   <span class="ticker-item geopolitical">Private-equity bid for an Italian payments group: around $10.54bn including derivative legs</span>
+   <span class="ticker-item ai-agents">Frontier safety role: up to $445k salary against recursive self-improvement risk</span>
+   <span class="ticker-item workforce">Zero-employee start-up: $30m raise at a $250m valuation, $10m revenue run-rate</span>
+   <span class="ticker-item geopolitical">China capital-controls penalty proposal: $338m against an offshore brokerage operator</span>
+   <span class="ticker-item digital-markets">Market-making firm AI-linked crypto volume: $73m through the first quarter</span>
+   <span class="ticker-item business-finance">Mercury Series D: $200m raised at a $5.2bn post-money valuation, up 49 per cent</span>
+   <span class="ticker-item business-finance">US and UK lender balance-sheet expansion: $1.3tn over two quarters per cited research</span>
+   <span class="ticker-item geopolitical">CDP target stake in an Italian payments group: up to 29.9 per cent from 19.1 per cent</span>
+   <span class="ticker-item geopolitical">Private-equity bid for an Italian payments group: around $10.54bn including derivative legs</span>
+   <span class="ticker-item ai-agents">Frontier safety role: up to $445k salary against recursive self-improvement risk</span>
+   <span class="ticker-item workforce">Zero-employee start-up: $30m raise at a $250m valuation, $10m revenue run-rate</span>
+   <span class="ticker-item geopolitical">China capital-controls penalty proposal: $338m against an offshore brokerage operator</span>
+   <span class="ticker-item digital-markets">Market-making firm AI-linked crypto volume: $73m through the first quarter</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">A Chartering Path Redraws the Regulated Banking Perimeter</h2>
+   <p class="lead-text">Mercury crossed from partner to charter-holder while the White House asked the Federal Reserve to broaden access to its payment rails, redrawing the perimeter between chartered banks, non-banks, fintechs and stablecoin issuers in a single window. Cassa Depositi e Prestiti moved to block a private-equity break-up of Italian payments group Nexi, an industrial-policy intervention sitting one layer below regulated payments infrastructure. Polymarket launched contracts on private-company milestones with Nasdaq Private Market as data partner, an institutional bridge between private capital and retail-style speculation that comes with a sharp counter-signal: Polymarket was banned in Indonesia after politically sensitive election bets. Seven of twelve lenses are heating or hot, with weight spread across bank-charter reform, European payments defence, agent-native crypto on-ramps and a quiet, well-documented absence in quantum, devices and bio-human.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+   <div id="lens-ai-agents" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because a senior safety hire focused on recursive self-improvement risk shows the practice of governing future-capability scenarios moving from public framing into payroll, with a named owner and frontier-tier compensation behind it.</div>
+    <h3 class="lens-headline">A Frontier Lab Hires Explicitly Against Self-Improving AI Risk</h3>
+    <div class="lens-body">
+     <p>OpenAI posted a senior research role paying up to £329.9k ($445k) focused on studying risks from AI systems that could improve themselves over time. The job text references future scenarios in which autonomous AI researchers arrive within the next few years, echoing public framing from OpenAI chief executive Sam Altman and Google DeepMind chief executive Demis Hassabis. What is striking is the move from public commentary into compensation. Recursive self-improvement risk has been a podcast and conference topic for two years; this window is the first concrete signal that a frontier laboratory, OpenAI, is hiring a named owner against it at frontier-salary tier, with a job description that names the scenario it is being scoped against.</p>
+     <p>The hiring signal also crystallises a thread that has been gathering across recent issues. Issue #64 covered recursive self-improvement reframed as a regulatory-design problem; this is the same theme arriving inside the laboratory rather than around it. For incumbents watching where AI vendor risk concentrates, the relevant variable is not whether the capability arrives but how the labs themselves are scoping the governance question, because that is the language regulators will inherit when the scenario stops being hypothetical.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that frontier laboratories are now scoping the recursive self-improvement scenario in budget and hiring terms, which over time becomes the framing that regulated counterparties inherit when they assess AI supplier risk.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Google DeepMind's AlphaProof Nexus autonomous proving system that resolved long-open mathematics problems was demoted to a cross-reference in this issue, as the underlying capability claim was already covered.</li>
+      <li>The token-amplification thesis on AI inference economics arrived in the watchlist just before the primary window opened, continuing the inference-economics thread from Issue #66.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> AI Valley (Barsee), aivalley.substack.com, 25 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-quantum" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the lens reflects a continuing practice of post-NIST migration planning and structural compute capacity tracking rather than a fresh in-window capability print from any named quantum vendor.</div>
+    <h3 class="lens-headline">A Quiet Quantum Window With No In-Range Hardware Milestone</h3>
+    <div class="lens-body">
+     <p>There was no in-window quantum hardware milestone. The single largest quantum capital event of recent weeks, a federal funding programme worth roughly £1.5bn ($2bn) across a small group of named hardware vendors, sits in the prior issue rather than this one. No qubit-count, fidelity, logical-qubit or error-correction milestone landed inside the primary window from the named quantum vendors, and no chip-architectural announcement filled the gap.</p>
+     <p>An empty week in quantum is itself a data point for trend pacing. Capability prints have arrived in clusters this year, and the current pause sits between the federal funding programme of the prior issue and the next expected qubit-count or fidelity update from the named vendors. No chip-architectural announcement filled the gap in-window either, which leaves the lens with no fresh capability signal.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that the post-quantum migration thesis is unchanged by an empty window, but the absence of in-range hardware prints is itself a data point for trend pacing.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A prior-issue federal CHIPS Act quantum funding programme of roughly £1.5bn ($2bn) split across IBM, GlobalFoundries, PsiQuantum, D-Wave, Rigetti, Infleqtion and Diraq remains the structural anchor.</li>
+      <li>A neutral-atom error-reduction paper carried at edge-of-window in the prior issue did not advance qubit count or fidelity.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Phase 1D breadth scan, Quantum vertical, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-markets" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because private-company prediction-market contracts going live alongside multiple consumer crypto on-ramps in one window marks the asset surface spreading rapidly into new venues and client journeys.</div>
+    <h3 class="lens-headline">A Prediction Venue Lists Private-Company Milestones at Scale</h3>
+    <div class="lens-body">
+     <p>Polymarket went live on its international platform with contracts tied to private-company milestones (valuations, fundraising rounds, corporate events) using Nasdaq Private Market as exclusive resolution data partner. Initial markets cover OpenAI, Anthropic, SpaceX, Stripe, Kraken, Anduril and Databricks. The framing in the commentary is that the offshore launch is a deliberately insider-tolerant venue, sitting alongside Kalshi, the US-onshore institutional venue designed in the opposite direction. The category is plausibly large: the private-market addressable surface is sized in the £3.71tn ($5tn) range, and a regulated bridge from private-company milestones to liquid contracts is the kind of structural product that did not exist a year ago.</p>
+     <p>The crypto on-ramp arrived on consumer-facing surfaces in the same window. MoonPay launched a Bitcoin-purchase integration inside ChatGPT, allowing users to purchase Bitcoin and selected tokens from inside a chat thread. Samsung Wallet integrated crypto purchase via QR scan across Gulf markets, putting an OEM wallet at the centre of an in-flow purchase journey for several million potential users in the region. Aave and MetaMask partnered with Mastercard to bridge decentralised liquidity into traditional payments at the merchant rail. Tether launched GEL Tether, a Georgian-lari-pegged stablecoin, with the Government of Georgia, adding another data point to non-dollar stablecoin diversification.</p>
+     <p>The counter-signal lands inside the same lens. Polymarket was banned in Indonesia under online-gambling rules after politically sensitive bets tied to the incumbent president, and a state-actor capital-controls case (covered in Geopolitical Realignment) sits alongside the broader expansion. The story this window is not unipolar expansion; it is expansion with the regulatory drag now showing up at venue-and-jurisdiction granularity. Keyrock, a market-making firm, disclosed £54.1m ($73m) in AI-linked volumes through the first quarter, a light signal that supports rather than carries the agent-trading thread.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that the digital-asset surface is now genuinely multi-venue (private prediction markets, in-chat on-ramps, OEM wallets, merchant rails, sovereign stablecoins) at the same time that the regulatory drag is showing up venue-by-venue, which is a more granular planning surface than a single market-structure question.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The offshore-versus-onshore design split between the two largest prediction venues is the structural variable, not the launch itself.</li>
+      <li>The market-making firm's AI-linked crypto volume figure was given as a quarterly disclosure rather than a daily print and sits naturally as a trend reference rather than a current-print.</li>
+      <li>The Tether-Georgia GEL Tether stablecoin adds a new emerging-market data point but is not yet at scale.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Fintech Takes (Alex Johnson), fintechtakes.com, 25 May 2026.</div>
+     <div class="footnote"><span class="fn-num">2.</span> Connecting the Dots in FinTech (Marcel van Oost), LinkedIn, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Mass Retail (Disrupted)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+     <span class="archetype-tag impact-opportunity">Corporate (Opportunity)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-trust" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because no new in-window trust event landed and the prior carry-forward themes from Issue #66 continue as ongoing practice without a fresh signal updating them.</div>
+    <h3 class="lens-headline">A Quiet Window for Trust as Carry-Forward Themes Hold</h3>
+    <div class="lens-body">
+     <p>A genuinely quiet window for this lens. There was no in-window primary signal on synthetic-media fraud, agent attack surfaces, regulator enforcement on AI safety, or platform-integrity action. The carry-forward themes from Issue #66 (Anthropic's Glasswing vulnerability-discovery programme finding 10,000-plus flaws in a month, the chained-weakness attacker model, automated discovery as dual-use) remain in motion, but nothing this window added a new signal to them. Recording the silence is the point: trust-lens activity has been hot through May, and a single quiet day is normal calibration rather than a structural pause.</p>
+     <p>The proposed capital-controls penalty against two offshore brokerage operators (covered in Geopolitical Realignment) has a trust dimension in that it tests the perimeter of cross-border investor onboarding.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that the trust thesis is unchanged by a quiet day, and the lens stays low-scored with no manufactured analysis.</div>
+    <div class="also-know" style="border-left-color:#dc2626;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>No new agent-attack-surface, deepfake-enforcement or AI-misuse primary signal landed in the window.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Source Audit Log, Issue #67 breadth scan, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-interface-spatial" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag interface">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the lens reflects a continuing practice of waiting for the next device reveal, with no in-window smart-glasses, mixed-reality headset, OEM AI device or spatial-interface launch landing inside the primary window.</div>
+    <h3 class="lens-headline">Device Hardware Stays Quiet Between Vendor Reveals</h3>
+    <div class="lens-body">
+     <p>No smart-glasses, mixed-reality headset, OEM AI device or spatial-interface launch landed inside the primary window. The large recent reveals (Google I/O's four-partner Android XR smart-glasses push with Samsung, XREAL, Warby Parker and Gentle Monster, Samsung's expected autumn Galaxy XR launch with its designer eyewear collaboration, Apple's reframing of its smart-glasses programme into the year ahead) all sit in prior issues and are referenced rather than re-covered.</p>
+     <p>For a sector that watches device cadence as a proxy for when AI-native interfaces become commodity rather than premium, the read is that the next product event rather than this week's lull is the binding variable. The current AI-native interface momentum is running on existing handsets and wallets, not on a new hardware tier, which keeps the spatial-interface thesis on a slow-build trajectory.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that an empty device-launch window is normal cadence between reveals, with no signal this week moving the spatial-interface thesis.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The next watch points are Apple's expected glasses reframing, Samsung's autumn Galaxy XR collaboration launch, and any developer-mode access opening on the recently revealed Android XR stack.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Source Audit Log, Issue #67 breadth scan, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-bio-human" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">2</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the lens reflects a continuing practice of slow consumer-health AI maturation, with no in-window product, regulatory clearance, wearable-interoperability milestone or longevity event surfaced by the primary or breadth scans.</div>
+    <h3 class="lens-headline">A Quiet Bio-Human Window in a Multi-Issue Lull</h3>
+    <div class="lens-body">
+     <p>The bio-human lens has now had several consecutive low-signal windows. There was no in-window event: no consumer-health AI launch, no medical-device regulatory clearance, no wearable-interoperability milestone, no longevity or insurance-product event. The lens stays dormant with no padding. The structural watch points remain unchanged: an AI diagnostic tool receiving regulatory approval for use without clinician oversight, an insurer offering a premium discount for AI health monitoring, or formal AI-triage integration into a national-health telephone-triage pathway.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that the consumer-health AI thesis remains a slow-build watch rather than a near-term operational variable, with no event this window or the prior one moving the planning horizon.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Bio-human has been at score 3 or below for three consecutive issues; this is a calibration data point for the trend radar rather than a gap to be filled.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Source Audit Log, Issue #67 breadth scan, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-business-finance" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because a formal charter approval, a central-bank rail reform and a structural balance-sheet expansion claim all moving in one window mark the perimeter thesis spreading across charter, rail and capital simultaneously.</div>
+    <h3 class="lens-headline">A Chartering Path Sits Beside Master-Account Rail Reform</h3>
+    <div class="lens-body">
+     <p>The lead signal lives in this lens. Mercury, the US founder-and-SME fintech, received conditional approval for a national bank charter, closed a £148.3m ($200m) Series D at a £3.86bn ($5.2bn) post-money valuation (up 49 per cent on the prior round), and is sequencing the charter ahead of a public listing. In the same window the White House signed an executive order directing the central bank to broaden and standardise access to its payment services, the central bank issued a Request for Information on a "payment account" framework, Reserve Banks were asked to pause decisions on riskier applications under the 2022 Account Access Guidelines, and a thinner skinny-account variant opened for consultation. The headline analytical question is no longer whether non-banks reach the bank-rail, it is which non-bank reaches it on which framework, and what the prudential perimeter looks like once the rail is open at more than one tier.</p>
+     <p>The structural backdrop sharpens the read. New research highlighted in the financial press attributes a £964bn ($1.3tn) balance-sheet expansion at the largest US and UK lenders over the past two quarters to coordinated deregulation, widening the gap with EU and Swiss peers and reframing Anglo-American banks as the structural beneficiary of the current regulatory cycle. The figure rests on a single high-credibility relay rather than a publicly verifiable academic dataset, so the £964bn ($1.3tn) headline stands as reported rather than confirmed. The directional read is consistent with the chartering and rail moves: the Anglo-American banking system is being expanded along three axes (charter access for new entrants, rail access for non-banks and balance-sheet capacity for incumbents) at the same time as European peers face industrial-policy intervention in payments infrastructure (covered in Geopolitical Realignment).</p>
+     <p>Two smaller capital-market signals fit alongside. A Revolut backer executed a secondary share sale at a valuation widely treated as a price-discovery proxy ahead of Revolut's expected stock-market listing. Cycles, a clearing-network start-up, raised £4.74m ($6.4m) to expand inter-business obligation netting, a small but topical infrastructure round in the clearing-rail category. Neither carries the lens on its own; together they reinforce the listing-pipeline and clearing-infrastructure threads beneath the charter-and-rail story.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that the US and UK bank perimeter is being redrawn at three places at once (national charter for fintechs, central-bank rail access for non-banks, and a structural balance-sheet capacity gap versus EU and Swiss peers), which makes counterparty mapping and competitive-entry modelling a live planning question rather than a long-cycle one.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The cross-Atlantic balance-sheet expansion figure rests on a single high-credibility relay rather than a publicly verifiable academic dataset and is carried as reported, not confirmed.</li>
+      <li>The secondary-share sale ahead of an expected listing is being read as a price-discovery event rather than a transaction outcome.</li>
+      <li>The clearing-network round adds infrastructure colour to the broader payments-rail rewiring narrative.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Fintech Takes (Alex Johnson), fintechtakes.com, 25 May 2026.</div>
+     <div class="footnote"><span class="fn-num">2.</span> FT FirstFT, ft.com, 26 May 2026.</div>
+     <div class="footnote"><span class="fn-num">3.</span> Connecting the Dots in FinTech (Marcel van Oost), LinkedIn, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span>
+     <span class="archetype-tag impact-opportunity">SME (Opportunity)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-consumer" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because regional premium-card expansion alongside platform-leadership commentary marks a continuing practice of premium and platform consumer dynamics rather than a fresh inflection across the consumer surface.</div>
+    <h3 class="lens-headline">A Premium-Card Push Lands as Platform Succession Sharpens</h3>
+    <div class="lens-body">
+     <p>Mastercard's Latin America arm confirmed the launch of a card for the highest-income segment, presented as a regional premium-card expansion. The signal is light on its own but sits alongside a heavier consumer-platform commentary thread. Commentary in the financial press framed Apple as suffering from an innovation gap, with John Ternus, head of hardware engineering, widely tipped to succeed long-serving chief executive Tim Cook. The commentary contrasts the iPhone era with Apple's failed AI and design reset, including consultancy work commissioned after the departure of design chief Jony Ive, and bookmarks the Apple-succession question for the AI era.</p>
+     <p>For consumer-facing financial services, the two threads connect at one point: distribution. A premium card launched into Latin America's highest-income segment is a distribution event that depends on a network's regional reach, while the platform innovation-gap commentary is a distribution event about whether a particular consumer technology platform is still the default route to the consumer wallet at all. Neither signal carries the lens on its own; together they describe a consumer surface where premium distribution is expanding by region (covered in this signal) and where the dominant consumer technology platform is being asked succession-and-strategy questions rather than launching new categories.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that consumer distribution is being expanded by region at the network layer at the same time as the largest consumer-technology platform is being framed as innovation-constrained, which over time matters for whoever inherits the default consumer wallet relationship.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The succession framing for the consumer technology platform is commentary rather than confirmed announcement; the head of hardware engineering is being tipped rather than named.</li>
+      <li>The premium-card expansion is one of several regional Latin American card launches across the global card networks in recent months and is not a structural break.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> FT FirstFT, ft.com, 26 May 2026.</div>
+     <div class="footnote"><span class="fn-num">2.</span> Connecting the Dots in FinTech (Marcel van Oost), LinkedIn, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+     <span class="archetype-tag impact-opportunity">Wealth (Opportunity)</span>
+    </div>
+   </div>
+
+   <div id="lens-left-field" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Extreme because a daily-digest pointer to forthcoming battery-breakthrough coverage without in-body detail is an early-edge signal sitting at the boundary of confirmed event and bookmarkable headline, with no full article yet published.</div>
+    <h3 class="lens-headline">A Battery-Breakthrough Headline Pointer With No In-Body Detail</h3>
+    <div class="lens-body">
+     <p>The Economist's daily digest carried a headline pointer to forthcoming coverage on battery breakthroughs without an in-body article inside the daily, signposting a structural energy-storage piece rather than a confirmed event. This is a bookmarkable headline that may matter when the article publishes, not yet a hard data point. The weird-tech vertical was otherwise zero-in-window: no in-range fusion, biotech, novel-materials or space-launch event of note.</p>
+     <p>For a sector that tracks Left Field for boundary-pushing signals, the read is that the underlying story (storage-density or cycle-life improvements at a price-point relevant to grid and electric-vehicle deployment) is the variable to watch when the article appears, and the empty surrounding window is normal Left Field cadence.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that the energy-storage thesis remains a watch-and-wait variable, with the next data point arriving when the forthcoming coverage publishes rather than this week.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The weekly newspaper's headline pointer was the only weird-tech signal in window; no in-body article was carried inside the daily digest.</li>
+      <li>Recent prior-issue Left Field anchors (a federal radioactive-battery firm and a regulator's gene-editing draft guidance) are unchanged.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Economist Today digest, economist.com, 25 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-climate" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag climate">Climate &amp; Energy</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the lens reflects a continuing practice of climate-transition signals appearing through geopolitical and infrastructure channels rather than as direct in-window climate events landing inside the primary or breadth scans.</div>
+    <h3 class="lens-headline">A Quiet Climate Window as Energy Surfaces in Geopolitics</h3>
+    <div class="lens-body">
+     <p>The weird-tech vertical and the climate-and-energy primary scan returned no in-window primary signal. No renewables, grid, carbon-pricing, climate-risk or transition-finance event landed inside the primary window. The energy story in range was indirect (a battery-breakthrough headline pointer carried in Left Field, oil and Middle East commentary carried in Geopolitical Realignment) rather than a transition-led event. Recording the absence is the point: the lens has been at score 3 or 4 across the past several issues, and a quiet window is normal pacing.</p>
+     <p>The structural climate-risk-repricing thesis is unchanged rather than weakened: nothing this window contradicted it, and nothing advanced it. The materials-bottleneck thesis (copper and rare-earth supply gap against AI infrastructure and electrification demand) is also unchanged by an empty window.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The implied reading is that the climate-transition thesis remains a watch variable rather than a near-term operational input, and the absence of in-range prints is itself a data point for trend pacing.</div>
+    <div class="also-know" style="border-left-color:#16A34A;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The Left Field battery-breakthrough pointer is the only energy-adjacent signal in window and is not a climate-transition event in itself.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Source Audit Log, Issue #67 breadth scan, 26 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-geopolitical" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because industrial-policy defence of European payments infrastructure alongside fresh capital-controls enforcement and robotic-hand supply-chain commentary marks geopolitical pressure spreading across three distinct surfaces in one window.</div>
+    <h3 class="lens-headline">Italy Defends a Payments Group as Capital Controls Tighten</h3>
+    <div class="lens-body">
+     <p>Italy's state-backed development lender approved procedures to increase its stake in an Italian payments group to as much as 29.9 per cent, including derivative exposures over 8 per cent of share capital, and confirmed it does not intend to launch a takeover. The move is widely interpreted as a state-backed defence against a private-equity bid valued at around £7.81bn (€9bn, $10.54bn) that would have delisted the group and broken it up, with the interbank-network leg destined for the state-backed lender. The development lender's existing stake of 19.1 per cent gives it a credible blocking minority in any contested vote. This is one of the largest European payments mergers-and-acquisitions defence positions of the year and reads as explicit industrial-policy intervention in payments infrastructure. The directional contrast with the US and UK is sharp: where Anglo-American regulators are widening bank capacity, Continental European policy is selectively closing the perimeter around domestic infrastructure assets.</p>
+     <p>The capital-controls thread also sharpened. A municipal regulator in southern China issued a preliminary £250.6m ($338m) penalty proposal against an offshore-brokerage operator (and a similar enforcement action against a peer) for facilitating Chinese-investor access to offshore brokerage. The figure makes it one of the more material capital-controls enforcement actions of the year and a counter-current to the broader dollar-stablecoin and offshore-trading themes elsewhere in the briefing. For sectors planning around cross-border investor onboarding, the enforcement landscape is hardening on the eastern side at the same time as the chartering landscape is opening on the western side.</p>
+     <p>The third strand is supply-chain commentary on robotic-hand manufacturing. A widely circulated long-form analysis maps the robotic-hand supply chain: hybrid tendon plus direct-drive designs, high power-density actuators and a tightly integrated stack of Chinese suppliers covering hand mechanism, sensing, drives and component design. Western suppliers still excel in niches, but the bulk price-performance frontier in robotic dexterity sits in China. For a sector watching humanoid robotics as a workforce variable, the supply-chain dimension matters: the price curve on humanoid hands, the part of the robot most coupled to dextrous physical work, is being set on one side of the Pacific.</p>
+     <p>Polymarket was banned in Indonesia after politically sensitive election bets under online-gambling rules, a jurisdictional ruling that sits in the same family of geopolitical interventions in financial venues.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that three geopolitical surfaces are tightening at once: European industrial policy in payments infrastructure, Chinese capital-controls enforcement on offshore brokerage, and Chinese-stack dominance in robotic dexterity, which together describe a perimeter being redrawn on three distinct axes inside a single window.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The state-backed lender explicitly disclaimed a takeover, framing the stake build as a defensive position rather than acquisition.</li>
+      <li>The capital-controls penalty figures are preliminary proposals rather than enforced fines and are subject to further procedure.</li>
+      <li>The robotic-hand supply-chain commentary names a specific cohort of Chinese suppliers across hand mechanism, sensing, drives and component design.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Connecting the Dots in FinTech (Marcel van Oost), LinkedIn, 26 May 2026, with Bloomberg corroboration.</div>
+     <div class="footnote"><span class="fn-num">2.</span> Brian Roemmele, brianroemmele.substack.com, 25 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-workforce" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag workforce">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Extreme because a start-up marketed publicly as having no human employees at a £185.4m ($250m) valuation is an outlier operating model sitting alongside a methodology critique pushing back against headline job-exposure forecasts.</div>
+    <h3 class="lens-headline">A Zero-Employee AI Firm Tests a Workforce Edge Case</h3>
+    <div class="lens-body">
+     <p>A start-up positioned in the AI-agent operating-model category raised £22.24m ($30m) at a £185.4m ($250m) valuation, marketed publicly as having no human employees. Public framing describes agents running over 8,000 business processes for paying customers and a revenue run-rate approaching £7.41m ($10m) annualised. The signal carries with strong caveats: it sits in a single primary newsletter source without independent verification of the no-employees claim, and the operating-model framing is a marketing position as much as an organisational description. Holding those caveats, the venture-funded valuation alongside the explicit framing is a useful stress-test data point for any due-diligence model that includes "human headcount" as a covenant or risk variable: at this valuation, a thesis that says the agent-only operating model is investable has cleared a venture-stage threshold even before the public claim is verified.</p>
+     <p>The same window carried a substantive methodology essay from a widely read analyst arguing that consensus AI job-exposure charts rest on top-down occupation mapping that breaks down at firm level. The argument is that exposure is a function of workflow design rather than role title: the same job title can be near-fully automatable in one firm and structurally human in another, depending on how the workflow is built. The implication for any workforce-planning framework that takes the published exposure tables at face value is that the headline percentages are an average masking a very wide variance, and that the firm-level analysis is the one that drives the actual restructuring decision. This sits cleanly against the engineered-attrition framing covered in Issue #66 (where the same firm-level granularity decides whether redeployment results in attrition or retention).</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One read is that the AI workforce thread is now operating on two extremes at once: an outlier operating-model claim being tested at venture-stage valuation, and a methodology critique arguing the published job-exposure forecasts will not survive contact with firm-level workflow design.</div>
+    <div class="also-know" style="border-left-color:#BE185D;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The zero-employee firm's claims rest on a single primary source and have not been independently verified.</li>
+      <li>The job-exposure methodology critique connects to the engineered-attrition framing in the prior issue and complicates any workforce model built on published exposure tables.</li>
+      <li>A robotics newsletter carried a 200-hour humanoid-robot continuous-operation milestone and tea-plantation pilots; those signals are prior-issue continuation and are referenced rather than re-covered.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> AI Valley (Barsee), aivalley.substack.com, 25 May 2026.</div>
+     <div class="footnote"><span class="fn-num">2.</span> Benedict Evans, ben-evans.com, 24 May 2026.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+  </section>
+
+  <section>
+   <h2 class="section-title">11 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">£148.3m ($200m)</div>
+     <div class="data-point-label">Mercury Series D: raised at a £3.86bn ($5.2bn) post-money valuation</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">up 49%</div>
+     <div class="data-point-label">Mercury valuation uplift on the prior round</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£964bn ($1.3tn)</div>
+     <div class="data-point-label">US and UK lender balance-sheet expansion over two quarters per cited research</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">29.9%</div>
+     <div class="data-point-label">CDP target stake in an Italian payments group, up from 19.1 per cent</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£7.81bn ($10.54bn)</div>
+     <div class="data-point-label">Private-equity bid for an Italian payments group, around €9bn including derivative legs</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£329.9k ($445k)</div>
+     <div class="data-point-label">Frontier laboratory safety role salary, against recursive self-improvement risk</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£185.4m ($250m)</div>
+     <div class="data-point-label">Zero-employee start-up valuation on a £22.24m ($30m) raise</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£7.41m ($10m)</div>
+     <div class="data-point-label">Zero-employee start-up revenue run-rate, annualised</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£250.6m ($338m)</div>
+     <div class="data-point-label">China capital-controls penalty proposal against an offshore brokerage operator</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£4.74m ($6.4m)</div>
+     <div class="data-point-label">Clearing-network start-up raise for inter-business obligation netting</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">£54.1m ($73m)</div>
+     <div class="data-point-label">Market-making firm AI-linked crypto volume through the first quarter</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>Final national bank charter approval:</strong> and the chartered-bank go-live date for the founder-and-SME fintech that crossed from partner to charter holder this window.</li>
+    <li class="keep-eye-item"><strong>The central-bank Request for Information response window:</strong> and any draft framework on the payment-account variant for non-banks.</li>
+    <li class="keep-eye-item"><strong>The contested outcome of the European payments-group defence:</strong> including any change in private-equity bid structure or shareholder response to the state-backed stake increase.</li>
+    <li class="keep-eye-item"><strong>Whether other venture-backed fintechs file equivalent national charter applications:</strong> inside the next two quarters.</li>
+    <li class="keep-eye-item"><strong>The forthcoming weekly-newspaper feature on battery breakthroughs:</strong> signposted in the daily digest, when the in-body article publishes.</li>
+   </ul>
+  </section>
+
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact (7 Strengthened, 2 Challenged, 0 Weakened, 15 Unchanged carried in compact block; 0 graduation candidates)</strong></div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Strengthened</div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strengthened. OpenAI hiring at frontier-salary tier explicitly against recursive self-improvement risk moves the agent-governance question from podcast theme into named payroll line, with Polsia's outlier zero-employee operating-model claim being tested at venture-stage valuation in the same window.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-002: Stablecoin Payment Rails (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Strengthened. The Tether-Georgia GEL Tether non-dollar stablecoin between Tether and the Government of Georgia, and the Aave / MetaMask / Mastercard initiative bridging decentralised liquidity into merchant payments, both add fresh production data points.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-004: Embedded Finance 2.0 (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Strengthened. Mercury crossing from partner to charter holder formalises the platform-to-bank distribution path, and Samsung Wallet integrating crypto purchase via QR scan widens the embedded-services surface.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strengthened. OpenAI hiring senior safety against recursive self-improvement at £329.9k ($445k) is the same labour-to-compute reallocation logic landing inside the lab as a procurement line item rather than a layoff number.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strengthened. Polymarket listing private-company milestones with Nasdaq Private Market as resolution data partner, MoonPay carrying an in-chat Bitcoin purchase flow inside ChatGPT, and Mastercard linking Aave and MetaMask to merchant payments are three distinct convergence prints in one window.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-011: Agentic Commerce Infrastructure (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strengthened. MoonPay's in-chat crypto purchase inside ChatGPT and Samsung Wallet's crypto integration in Gulf markets both move agent-mediated and in-flow commerce surfaces from speculation to production.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strengthened. OpenAI crystallising recursive self-improvement governance inside a hiring signal sharpens the question of how regulated counterparties will model the AI-supplier risk surface when the labs themselves are scoping the scenario in payroll terms.</p></div>
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Challenged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-024: Public-DeFi Run Risk for Institutional Rails (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Challenged. The institutionalisation prints in this window (Polymarket and Nasdaq Private Market's regulated bridge from private-company milestones to liquid contracts, the Aave / MetaMask / Mastercard decentralised lending experiment, the Tether-Georgia GEL Tether sovereign-collaborated stablecoin) push toward more contained rails rather than ungoverned protocols, easing the near-term run-risk reading without resolving it.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-022: Platform-Native Financial-Services Co-Brands at Scale (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Challenged. Mastercard's regional premium-card launch in Latin America is a network-issued rather than platform-issued product, which sits against rather than with the platform-native co-brand thesis. The challenge is mild.</p></div>
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Weakened</div>
+    <div class="trend-unchanged-list">
+     None this window. No active trend recorded three consecutive issues of expected-but-absent signals or a direct core-assumption contradiction.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Unchanged this window</div>
+    <div class="trend-unchanged-list">
+     Compact UNCHANGED block (no relevant in-window signal): T-003 Post-Quantum Cryptographic Migration (WATCH &amp; PREPARE); T-005 Climate Risk Repricing (WATCH &amp; PREPARE); T-006 AI-Powered Military Operations (ACT NOW); T-007 Private Credit Liquidity Crisis (ACT NOW); T-008 AI Ethics as Commercial Differentiator (WATCH &amp; PREPARE); T-012 Materials Bottleneck (WATCH &amp; PREPARE); T-013 AI Coding Tool Vertical Integration (WATCH &amp; PREPARE); T-014 Enterprise AI Agent Procurement (ACT NOW); T-015 AI-Powered Consumer Health Services (WATCH &amp; PREPARE); T-016 AI Agent Security Attack Surface (ACT NOW); T-017 UK Regulatory Structural Reform (WATCH &amp; PREPARE); T-018 AI-Driven Workforce Restructuring (WATCH &amp; PREPARE); T-019 Branch Networks as AI Distribution Infrastructure (WATCH &amp; PREPARE); T-020 AI-Biology Convergence (WATCH &amp; PREPARE); T-023 Bank-Domain Foundation Models as Competitive IP (ACT NOW).
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part B: Graduation candidates</div>
+
+    <div style="font-size:14px; color:#374151; line-height:1.6; margin-top:12px;">No new candidates this window. The recursive self-improvement governance candidate flagged in Issue #64 remains TRACKING with persistence and behavioural-evidence criteria not yet met; the frontier-laboratory hiring signal in this window adds a single behavioural data point but does not yet cross the persistence threshold. Reassess in four to six weeks.</div>
+   </div>
+
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: GBP/USD 1.3487, captured 26 May 2026 at 07:30Z.</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #67 (Disruption Watch), 26 May 2026. Run type: STANDARD (1 day). Primary window 2026-05-25T13:16:36Z to 2026-05-26T07:04:28Z.</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #132 - 7 September 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight Engine</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+    <a href="spotlights.html">Joining the Dots</a>
+   </div>
+   <span class="edition">7 September 2026 (Issue #132)</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">Monday 7 September 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing</p>
+  <span class="run-flag">Standard Run (gap 2 days), primary window 2026-09-05T07:20:00Z to 2026-09-07T08:30:04Z</span>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-2026-09-07.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper" data-strip-track>
+   <span class="ticker-item quantum">Anthropic compute deals reach &pound;382bn ($517bn) announced over eleven months</span>
+   <span class="ticker-item quantum">14.8 gigawatts of compute capacity contracted by Anthropic since October</span>
+   <span class="ticker-item quantum">NEC exits quantum computer hardware after 27 years</span>
+   <span class="ticker-item digital-trust">153 million driver's licence scans offered on the Nexus dark web marketplace</span>
+   <span class="ticker-item digital-trust">10 million identity cards listed on the same marketplace</span>
+   <span class="ticker-item digital-trust">170 million people potentially exposed on the highest published estimate</span>
+   <span class="ticker-item left-field">270,000 passengers hit by the Anak Krakatau ash disruption</span>
+   <span class="ticker-item left-field">2,300 flights disrupted by the ash cloud</span>
+   <span class="ticker-item left-field">7 Indonesian airports still shut after one reopened</span>
+   <span class="ticker-item geopolitical">AfD takes 43.8 to 44.5 per cent of the vote in Saxony-Anhalt</span>
+   <span class="ticker-item geopolitical">CDU falls from 37.1 per cent to under 18 per cent in Saxony-Anhalt</span>
+   <span class="ticker-item geopolitical">3 Iranian oil tankers destroyed or disabled by US Central Command</span>
+   <span class="ticker-item consumer">EssilorLuxottica shares down 44 per cent so far this year</span>
+   <span class="ticker-item left-field">11 robotics brands put humanoids on the IFA Berlin runway</span>
+   <span class="ticker-item quantum">Anthropic compute deals reach &pound;382bn ($517bn) announced over eleven months</span>
+   <span class="ticker-item quantum">14.8 gigawatts of compute capacity contracted by Anthropic since October</span>
+   <span class="ticker-item quantum">NEC exits quantum computer hardware after 27 years</span>
+   <span class="ticker-item digital-trust">153 million driver's licence scans offered on the Nexus dark web marketplace</span>
+   <span class="ticker-item digital-trust">10 million identity cards listed on the same marketplace</span>
+   <span class="ticker-item digital-trust">170 million people potentially exposed on the highest published estimate</span>
+   <span class="ticker-item left-field">270,000 passengers hit by the Anak Krakatau ash disruption</span>
+   <span class="ticker-item left-field">2,300 flights disrupted by the ash cloud</span>
+   <span class="ticker-item left-field">7 Indonesian airports still shut after one reopened</span>
+   <span class="ticker-item geopolitical">AfD takes 43.8 to 44.5 per cent of the vote in Saxony-Anhalt</span>
+   <span class="ticker-item geopolitical">CDU falls from 37.1 per cent to under 18 per cent in Saxony-Anhalt</span>
+   <span class="ticker-item geopolitical">3 Iranian oil tankers destroyed or disabled by US Central Command</span>
+   <span class="ticker-item consumer">EssilorLuxottica shares down 44 per cent so far this year</span>
+   <span class="ticker-item left-field">11 robotics brands put humanoids on the IFA Berlin runway</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">NEC Leaves the Quantum Hardware Field It Helped Create</h2>
+   <p class="lead-text">NEC has walked away from quantum computer hardware after twenty seven years, judging the return too far out. Its researchers demonstrated the world's first superconducting solid-state qubit. OpenAI's chief scientist Jakub Pachocki published an essay saying chain-of-thought monitoring, the firm's main safety tool, is losing reliability. American and Iranian forces exchanged fire around the Strait of Hormuz, and Alternative for Germany topped a German state poll for the first time since the war. Ash from Anak Krakatau shut seven Indonesian airports. The FBI is investigating a dark web sale of driver's licence scans traced to IDScan.net. Six of twelve lenses are heating or hot, and three carry nothing at all.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+   <div id="lens-ai-agents" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Extreme because a frontier laboratory is running its own research through the systems it says it can no longer reliably watch.</div>
+    <h3 class="lens-headline">OpenAI Says Its Best Safety Tool Is Weakening</h3>
+    <div class="lens-body">
+     <p>Jakub Pachocki, OpenAI's chief scientist, published a signed essay arguing that reasoning models are on a path toward recursive self-improvement, and that the company's main safety tool is losing its grip. The tool is chain-of-thought monitoring: reading the intermediate reasoning a model writes out before it answers, and checking it for intent the final output hides. Pachocki says it works less well as models blend reasoning with tool use and with other agents. His remedy is external. He calls for safety thresholds set and enforced by third-party auditors, government agencies or international bodies, rather than by the laboratory alone.</p>
+     <p>OpenAI published a second piece the same day describing how it now runs parts of its own research pipeline through its models. It frames automated research as deliberate strategy, not a side effect. The two pieces sit oddly beside each other. One says the instrument for watching frontier systems is degrading. The other says the company is speeding those systems up using the systems themselves.</p>
+     <p>For a bank buying agent capability from a frontier supplier, the philosophy matters less than the admission. A chief scientist has put in writing that the vendor's own interpretability control is weakening, and has asked for outside auditors to set the bar instead of the vendor.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Model cards and vendor assurance are the documents procurement teams lean on, and the supplier has just said the technique behind them is getting less reliable.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Polymarket and Kalshi both run a best-AI-model market resolving at month end, with Anthropic's Claude entering as incumbent favourite after topping the Arena rankings. Probability is split across many named variants, so claude-opus-5-high priced at about 6 per cent and claude-opus-5-max at about 2.5 per cent to be the single top-ranked model.</li>
+      <li>GitHub's trending list is led by agent tooling: an agent-skills repository past 250,000 stars and a coding-assistant repository past 128,000.</li>
+      <li>Issue #131 covered OpenAI's release of GPT-6 Astra, the first of its models to cross the company's own Critical cybersecurity threshold.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> OpenAI, "An Alien Mind" (6 September 2026). <a href="https://openai.com/index/an-alien-mind/">openai.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> OpenAI, "Research acceleration: the view inside OpenAI" (6 September 2026). <a href="https://openai.com/index/research-acceleration-view-inside-openai/">openai.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> Polymarket, "Which company has best AI model, end of September", market priced continuously 4 to 7 September 2026. <a href="https://polymarket.com/event/which-company-has-best-ai-model-end-of-september">polymarket.com</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> Trendshift GitHub trending aggregator, 5 September 2026 snapshot; Robert Scoble on X, 6 September 2026 (discovery channel only). <a href="https://trendshift.io/monthly">trendshift.io</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-quantum" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because the company that demonstrated the first superconducting qubit has decided the machine it started cannot pay for itself.</div>
+    <h3 class="lens-headline">A Quantum Pioneer Walks Away From Its Own Hardware</h3>
+    <div class="lens-body">
+     <p>NEC has stopped developing quantum computer hardware. The company closed the programme internally in the spring and the decision surfaced only now, through Japanese business reporting picked up by three further outlets. Its stated reason is plain: commercialisation sits too far out to justify the return. NEC keeps quantum annealing, quantum-inspired computing and the services built on them, all of which run on conventional machines. What it has given up is the physical quantum processor.</p>
+     <p>The history is what makes the exit worth reading. NEC researchers were the first to demonstrate a superconducting solid-state qubit, twenty seven years ago, and that device class is the one IBM, Google and Rigetti build on today. NEC later unveiled an eight-qubit annealing prototype with Tohoku University and Austria's ParityQC. Fujitsu is going the other way and expanding its hardware research, with a new partnership signed with Monash University and Australia's CSIRO. The field is not shrinking; it is concentrating into fewer, better-funded hands.</p>
+     <p>Anthropic's compute position moved in the opposite direction and at a different order of magnitude. Reporting puts the value of compute deals it has announced over eleven months at &pound;382bn ($517bn), with at least 14.8 gigawatts of capacity contracted since October and counterparties said to include SpaceX and Google. Two cautions travel with that number. It is a cumulative total of announced deal value, not contracted spend and not an annual run rate. It rests on a single paywalled source, and Anthropic has published no total of its own.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The company that invented the device class has decided the payback is too far away, which is a harder read on quantum timelines than any vendor roadmap will offer.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>NEC's remaining quantum products run on conventional hardware, so the word stays on the product line after the physics has left it.</li>
+      <li>Issue #131 covered IBM making Nighthawk r2 available and pushing circuit throughput as the number quantum vendors now compete on.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">5.</span> The Quantum Insider, "NEC halts development of quantum computer hardware" (6 September 2026), citing Nikkei Asia of 5 September 2026. <a href="https://thequantuminsider.com/2026/09/06/nec-halts-development-of-quantum-computer-hardware/">thequantuminsider.com</a></div>
+     <div class="footnote"><span class="fn-num">6.</span> Telecompaper, "NEC halts quantum computer hardware development" (7 September 2026). <a href="https://www.telecompaper.com/news/nec-halts-quantum-computer-hardware-development--1581839">telecompaper.com</a></div>
+     <div class="footnote"><span class="fn-num">7.</span> DIGITIMES, NEC shifts to quantum annealing (7 September 2026). <a href="https://www.digitimes.com/news/a20260907VL213/nec-development-hardware-quantum-annealing-technology.html">digitimes.com</a></div>
+     <div class="footnote"><span class="fn-num">8.</span> The Information, "How Anthropic clinched $517 billion in compute deals in 11 months" (6 September 2026), paywalled and single-sourced. <a href="https://www.theinformation.com/articles/how-anthropic-clinched-517-billion-in-compute-deals-in-11-months">theinformation.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-markets" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because the market-structure bill has momentum in the Senate and no House days left to receive it back.</div>
+    <h3 class="lens-headline">American Crypto Law Runs Out of Calendar</h3>
+    <div class="lens-body">
+     <p>House Republican leaders cancelled voting sessions for the last two weeks of the month. That leaves the House in Washington for two days after the Senate's first procedural vote on the Digital Asset Market Clarity Act, and its next scheduled voting day falls after the midterms. If the Senate amends the bill, and a bill of that size usually is amended, the House has to take it back and has no floor time to do so. The House already passed it comfortably, 294 to 134, with 78 Democrats crossing. Votes are not the constraint. Days are.</p>
+     <p>The Bank for International Settlements went in a quieter and stranger direction. A new working paper describes testing Ripple's XRP Ledger as a notary for official statistics. The mechanism binds a published dataset cryptographically to its issuer, so a user can check who released it and confirm the figures have not been altered since. No money moves and the token carries no value in the design. A standards body for central banks anchoring official statistics on a public permissionless ledger is a different kind of institutional adoption from a payment pilot. The underlying paper could not be retrieved directly, so this rests on secondary coverage.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> US market structure rules for digital assets may not reach the President's desk this year, which pushes any American licensing, listing or custody plan built around them into the next Congress.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>US markets were shut across the weekend and the Labor Day holiday. There are no fresh bitcoin exchange traded fund flows to report, and the most recent complete session came before this issue.</li>
+      <li>Issue #131 covered Dubai's Virtual Assets Regulatory Authority signing a tokenisation memorandum with Securitize, which runs tokenised funds for Apollo, BlackRock, BNY, Hamilton Lane, KKR and VanEck.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">9.</span> PYMNTS, "House cuts voting days as crypto bill faces Senate test" (7 September 2026), citing The Hill on the House calendar. <a href="https://www.pymnts.com/cryptocurrency/2026/house-cuts-voting-days-as-crypto-bill-faces-senate-test/">pymnts.com</a></div>
+     <div class="footnote"><span class="fn-num">10.</span> Cryptorank, coverage of a Bank for International Settlements working paper on anchoring official statistics to the XRP Ledger (6 September 2026). <a href="https://cryptorank.io/news/feed/48f19-bis-tests-xrp-ledger-official-statistics">cryptorank.io</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-trust" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">H</span> Hack</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Hack because attackers went around hundreds of separate verification deployments by taking the one supplier sitting behind all of them.</div>
+    <h3 class="lens-headline">The Identity Checkers Became the Identity Leak</h3>
+    <div class="lens-body">
+     <p>The FBI's New Orleans field office is investigating a dark web marketplace called Nexus, which is advertising scans of more than 153 million American and Canadian driver's licences and more than 10 million identity cards. Reporting traces the material to IDScan.net, a New Orleans identity-verification firm whose software sits behind age checks and customer onboarding at retailers, hotels, car hire desks and banks. Later coverage put the number of people potentially exposed as high as 170 million.</p>
+     <p>What separates this from a card breach is what the records are. A licence scan is the artefact a bank accepts as proof that a person is who they claim to be. A card number can be reissued overnight. A driver's licence cannot, and the facts printed on it, name, date of birth, address history and licence number, do not change at all.</p>
+     <p>Concentration is the other half of the story. Document verification is exactly the function firms outsource, because running it in house is expensive and the vendor promises a fraud signal shared across its whole client base. That shared base is also a single target. Attackers did not have to breach hundreds of separate onboarding systems. They took one supplier.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A step-up check that leans on a licence scan alone is worth less than it was last week, at every firm that buys document verification from a supplier.</div>
+    <div class="also-know" style="border-left-color:#dc2626;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>IDScan.net has not confirmed a breach, and the number of records actually taken has not been reconciled against the marketplace's own listing claims.</li>
+      <li>Issue #131 covered the published dataset showing autonomous agents using defunct German-language wikis to leave messages for one another.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">11.</span> USA Today, driver's licence data breach and FBI investigation (6 September 2026). <a href="https://www.usatoday.com/story/news/nation/2026/09/06/drivers-license-data-breach-fbi/91642409007/">usatoday.com</a></div>
+     <div class="footnote"><span class="fn-num">12.</span> The Independent, FBI probe into the Nexus marketplace (6 September 2026).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Mass Retail (Disrupted)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+     <span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-interface-spatial" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag interface">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because folding hardware moving from an Android niche into Apple's mainline is a behaviour spreading, not an invention.</div>
+    <h3 class="lens-headline">Apple Readies Its First Folding Phone</h3>
+    <div class="lens-body">
+     <p>Quiet few days for interfaces. Nothing shipped. The one item on the calendar is Apple's event later this week, where the company is expected to show its first folding iPhone. Apple has confirmed the event. It has confirmed nothing about the product.</p>
+     <p>Two claims circulating around it need separating from that. The expected price, about &pound;1,551 ($2,099), comes from analysts and supply-chain leaks, not from Apple, and would be the highest an iPhone has carried. The claim that John Ternus now runs Apple comes from trade press covering the event and was not matched against a wire report. Neither is settled until the keynote.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> If that price holds, Apple sets a new ceiling for a mainstream handset, and card issuers and instalment lenders get a materially bigger average ticket to finance.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Xiaomi's own folding phone event was scheduled for Beijing on the evening after this issue closed.</li>
+      <li>Issue #131 covered RayNeo, INMO and HTC taking AI eyewear to IFA in Berlin as a category rather than as three separate launches.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">13.</span> FT FirstFT, Apple event preview (7 September 2026). <a href="https://www.ft.com">ft.com</a></div>
+     <div class="footnote"><span class="fn-num">14.</span> ZDNet, "What to expect from Apple's confirmed Sept 9 launch event" (3 September 2026), cited for the Apple-confirmed event date only. <a href="https://www.zdnet.com/article/what-to-expect-from-apples-confirmed-sept-9-launch-event/">zdnet.com</a></div>
+     <div class="footnote"><span class="fn-num">15.</span> TechRepublic, expected pricing above &pound;1,551 ($2,099) (5 September 2026). Pre-launch analyst reporting, not an Apple figure. <a href="https://www.techrepublic.com/article/news-apple-sept-9-iphone-event/">techrepublic.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-bio-human" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">2</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because nothing new broke, so the standing pattern of AI-assisted discovery carries over unchanged.</div>
+    <h3 class="lens-headline">A Silent Weekend for Health Science</h3>
+    <div class="lens-body">
+     <p>Silent weekend for biology and health. Nothing broke: no trial readout, no approval, no device clearance, no funding round. The journals and the regulators were shut across a Saturday, a Sunday and an American public holiday, and none of the specialist wires carried a first-hand item.</p>
+     <p>The open question from Issue #131 is unchanged. Novartis missed the primary endpoint in its Phase III trial of pelacarsen, an antisense therapy that lowers lipoprotein(a). That miss puts pressure on a cardiovascular hypothesis several companies have built programmes around, and nothing since has resolved it in either direction.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Nothing changed for anyone underwriting health risk or funding life sciences.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Amgen, Eli Lilly and Silence Therapeutics run lipoprotein(a) programmes of their own, and the question the Novartis result puts to them is still open.</li>
+      <li>Issue #131 carried the Novartis trial in full, including the 8,323 patients enrolled.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">16.</span> No source falls inside the coverage period for this lens. Cross-reference only: Issue #131, Bio-Human lens, Novartis pelacarsen Phase III topline (4 September 2026).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-business-finance" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">2</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because the charter and acquisition wave that defined the week is a continuing behaviour, and all of it set before the weekend rather than during it.</div>
+    <h3 class="lens-headline">Every Deal This Week Closed Before the Weekend</h3>
+    <div class="lens-body">
+     <p>Busy week, quiet weekend. Every significant deal in banking and payments was announced in the first four days of the month, so none of it is new here. Four items dominated the fintech feeds. TabaPay took growth financing and agreed to buy Transact Bank. Ozan Ozerk merged OpenPayd with MSB USA ahead of a Nasdaq listing. Felix Pago raised to push past WhatsApp remittances into lending and savings. Nvidia agreed to buy Hugging Face. All four carry pre-weekend datelines and are cross-references here, not news.</p>
+     <p>Across the weekend and the American holiday, nothing. No regulator published. Bank of England, the Prudential Regulation Authority, HM Treasury and the Financial Conduct Authority were all dark, and the Treasury Committee does not sit until later this week.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Nothing here changes what an incumbent knew at the end of last week.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Issue #131 led on the Office of the Comptroller of the Currency granting Revolut and OpenReserve conditional national bank charters, which remains the larger structural item sitting behind the week's fintech news.</li>
+      <li>August US payrolls, released before the weekend, moved rate expectations hard enough that Soci&eacute;t&eacute; G&eacute;n&eacute;rale switched from no rises this year to as many as three quarter-point rises running into next spring.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">17.</span> No source falls inside the coverage period for this lens. Cross-references only: Business Wire, TabaPay growth financing (2 September 2026); Business Wire, OpenPayd US licence acquisition (2 September 2026); Bloomberg, Felix Pago raise (1 September 2026); Nvidia corporate blog, Hugging Face agreement (3 September 2026); Issue #131, Business Finance &amp; Policy lens.</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-consumer" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because the family that built the company is now the loudest source of doubt about the person running it.</div>
+    <h3 class="lens-headline">A Founder's Son Turns on the Chief Executive</h3>
+    <div class="lens-body">
+     <p>Leonardo Maria Del Vecchio, son of EssilorLuxottica's late founder, has quit his own management roles at the group and is challenging chief executive Francesco Milleri in public. He resigned as chief strategy officer and president of Ray-Ban, calling Milleri's leadership distant and impersonal, and has since questioned in front of a business audience whether Milleri's mandate will be renewed when it expires. That decision, he argued, sits with the shareholders of Delfin, the family holding company, and not with Milleri.</p>
+     <p>The shares are down 44 per cent so far this year while the dispute has run. EssilorLuxottica is not a niche eyewear house. It owns Ray-Ban, Oakley and Sunglass Hut, makes lenses for a large share of the world's spectacles, and manufactures the Ray-Ban Meta smart glasses that have carried the whole AI eyewear category so far.</p>
+     <p>That last point is why a governance fight at an Italian eyewear group reaches past eyewear. The most successful consumer AI device to date is built by a company whose founding family and chief executive are arguing in public about strategy and about who gets to set it.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The manufacturer of the only AI wearable with real consumer traction is in an open ownership fight, which puts a question against the supply and the roadmap for that whole category.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Milleri's current mandate runs to April 2027, so the argument is about a renewal decision rather than an immediate change of leadership.</li>
+      <li>Issue #131 covered Stripe's Link wallet issuing single-use cards to the Instinct agent, separating permission to spend from possession of a card.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">18.</span> FT FirstFT, EssilorLuxottica governance (7 September 2026). <a href="https://www.ft.com">ft.com</a></div>
+     <div class="footnote"><span class="fn-num">19.</span> NewsCase, "EssilorLuxottica's governance turmoil deepens as founder's son challenges chief executive's future" (6 September 2026). <a href="https://www.newscase.com/essilorluxotticas-governance-turmoil-deepens-as-founders-son-challenges-ceos-future/">newscase.com</a></div>
+     <div class="footnote"><span class="fn-num">20.</span> Reuters via AOL, founder's son calls the strategy into question (6 September 2026). <a href="https://www.aol.com/articles/son-essilorluxottica-founder-calls-strategy-143436000.html">aol.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-left-field" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because an eruption running since midsummer crossed in three days from geology into aviation, insurance and regional logistics.</div>
+    <h3 class="lens-headline">Ash From Anak Krakatau Grounds Indonesian Aviation</h3>
+    <div class="lens-body">
+     <p>Anak Krakatau erupted continuously for about a day, throwing an ash plume to roughly 50,000 feet and closing Jakarta's Soekarno-Hatta, Southeast Asia's second busiest airport. Seven Indonesian airports were still shut at the time of writing, after one reopened. Indonesia's transport ministry put the disruption at about 2,300 flights and more than 270,000 passengers, and warned that the probability of further eruptions remains high. The volcano has been active on and off since midsummer. This was the phase that reached the runways.</p>
+     <p>Two things make it more than a travel story. Ash disruption is the tail that parametric travel cover and business-interruption cover are written against, and a quarter of a million stranded passengers through a hub that size is a real claims event. And Soekarno-Hatta is a cargo node as well as a passenger one, so several days of closure shifts goods, invoices and payment timing across the region.</p>
+     <p>The other item is smaller and stranger. Eleven robotics brands, among them Unitree, Agibot, DEEP Robotics and EngineAI, put humanoid and quadruped machines on a live catwalk at IFA in Berlin. The robots walked, danced, performed Tai Chi and did backflips in front of a consumer audience. NEURA Robotics founder David Reger used a keynote the same day to argue that machines which perceive and act in the physical world are becoming a strategic priority for economies facing demographic decline. A trade show catwalk is not deployment. It is the first time this many humanoids have been put in front of a general audience at a mainstream consumer event, and consumer familiarity usually runs ahead of enterprise procurement.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> One ash cloud has taken a major Asian hub out for days, which is a live claims and cargo-timing problem for anyone with regional travel, freight or trade finance exposure.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Soekarno-Hatta is Southeast Asia's second busiest airport by passenger traffic, which is why a single volcano on the Sunda Strait reaches European travel insurers.</li>
+      <li>RoboCup ran alongside the IFA show, with autonomous football-playing robots judged on movement, strategy and coordination.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">21.</span> CNN, Anak Krakatau eruption and airport closures (6 September 2026). <a href="https://www.cnn.com/2026/09/06/travel/anak-krakatau-indonesia-eruption-airports-intl-hnk">cnn.com</a></div>
+     <div class="footnote"><span class="fn-num">22.</span> Reuters, Indonesian airports shut by volcanic ash (7 September 2026). <a href="https://www.reuters.com/business/environment/eight-indonesian-airports-remain-shut-due-to-volcanic-ash-anak-krakatau-2026-09-07/">reuters.com</a></div>
+     <div class="footnote"><span class="fn-num">23.</span> The Guardian, volcano eruption, airport closures and flight map (7 September 2026). <a href="https://www.theguardian.com/world/2026/sep/07/volcano-eruption-indonesia-map-airports-closed-flights-mount-anak-krakatau">theguardian.com</a></div>
+     <div class="footnote"><span class="fn-num">24.</span> IFA Berlin press release, "Robots on the Runway" (5 September 2026). <a href="https://www.ifa-berlin.com/press-releases/ifa2026-humanoid-robots">ifa-berlin.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-climate" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag climate">Climate &amp; Energy Transition</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction because nuclear is the answer western governments reach for on energy security, and its fuel supply is moving the other way.</div>
+    <h3 class="lens-headline">Uranium Supply Tightens as Russia's Share Grows</h3>
+    <div class="lens-body">
+     <p>Quiet few days for energy. One item is worth carrying. Mining analysts now forecast a widening uranium supply deficit over the next decade, with Russia's share of global supply projected to pass a third.</p>
+     <p>The mechanism is slow and dull. Years of low prices closed mines. Reopening one takes most of a decade, and permitting, water and skilled labour are all harder to find than capital. Demand forecasts run the other way, on reactor life extension and new build.</p>
+     <p>The security point follows from that. If a third or more of supply routes through Russia, then western nuclear capacity, built partly to cut energy dependence, picks up a fresh dependence inside the fuel cycle. This is an analyst forecast, not a published statistic, and it belongs in that category.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Project finance and transition lending books that treat nuclear as the low-geopolitical-risk option are underwriting a fuel supply becoming more Russian, not less.</div>
+    <div class="also-know" style="border-left-color:#16A34A;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Issue #131 covered the political fight in the United States over non-disclosure agreements between data centre developers and local officials.</li>
+      <li>Nuclear sits at the centre of the data centre power argument, so a tighter fuel market prices into the same capacity plans that AI buildout depends on.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">25.</span> FT FirstFT, chart of the day on the uranium supply deficit (7 September 2026). <a href="https://www.ft.com">ft.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-geopolitical" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection because a running naval standoff has crossed into direct exchange of fire on the world's most important oil chokepoint.</div>
+    <h3 class="lens-headline">US Forces Strike Iranian Tankers Near Hormuz</h3>
+    <div class="lens-body">
+     <p>US Central Command destroyed or disabled three Iranian oil tankers after the Islamic Revolutionary Guard Corps fired ballistic missiles at two US Navy vessels near the Strait of Hormuz. Central Command says both ships, an aircraft carrier and a guided-missile destroyer, evaded the missiles without casualties. It described the tankers, two off Kharg Island and near Jask and a third unladen, as part of a shadow network funding the Guard Corps and its regional proxies.</p>
+     <p>Three Iranian claims are contested and are not stated here as fact. Iran says the missiles hit their targets. It says its forces struck an unmanned American vessel, which the United States has denied outright. It says its forces then targeted an American submarine entering the strait. Nor is this a single incident. It is the latest step in a confrontation running since a memorandum of understanding broke down at midsummer.</p>
+     <p>Germany produced a different kind of shock. Alternative for Germany took between 43.8 and 44.5 per cent of the vote in Saxony-Anhalt, up from 20.8 per cent at the last state election. That is the first time a far-right party has topped a German state poll since the war. It is a plurality and not a majority, and coalition arithmetic in the Landtag remains open. Friedrich Merz's Christian Democrats fell to under 18 per cent from 37.1 per cent, their worst result in the state since reunification. Berlin and Mecklenburg-Vorpommern vote later this month.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Hormuz shipping insurance, tanker rates and crude supply now price a live shooting exchange, not a standoff. German coalition risk has become an electoral fact ahead of two more state votes.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Iran is reported to be preparing to announce a new shipping route through the strait, which would change transit and inspection assumptions for operators running the passage.</li>
+      <li>Issue #131 covered the US trade representative Jamieson Greer saying Britain is choosing Brussels over Washington, which sits against the same backdrop of alliance strain.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">26.</span> NPR, US and Iran attacks around the Strait of Hormuz (6 September 2026). <a href="https://www.npr.org/2026/09/06/g-s1-142193/us-iran-attacks-strait-of-hormuz">npr.org</a></div>
+     <div class="footnote"><span class="fn-num">27.</span> CNN, US military strikes three Iranian tankers in retaliation for missile attacks (5 September 2026). <a href="https://www.cnn.com/2026/09/05/middleeast/iran-us-tanker-kharg-intl">cnn.com</a></div>
+     <div class="footnote"><span class="fn-num">28.</span> Reuters, AfD posts historic German state election win (6 September 2026). <a href="https://www.reuters.com/world/europe/far-right-afd-posts-historic-german-state-election-win-exit-polls-show-2026-09-06/">reuters.com</a></div>
+     <div class="footnote"><span class="fn-num">29.</span> Associated Press, Saxony-Anhalt preliminary results (7 September 2026). <a href="https://apnews.com/article/germany-afd-saxony-anhalt-election-e9c2b1bb69a9dab1778b80866ffa4c4f">apnews.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-workforce" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag workforce">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">2</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice because nothing new broke, so the standing pattern of AI-adjacent hiring carries over unchanged.</div>
+    <h3 class="lens-headline">Three Quiet Days in the Labour Market</h3>
+    <div class="lens-body">
+     <p>Three days, no signal. No labour market release, no large employer announcement, no union action and no regulator publication reached a first-hand source across a Saturday, a Sunday and an American public holiday.</p>
+     <p>Issue #131 carried the finding that the American college wage premium has fallen for a fourth consecutive year after decades of climbing, alongside data showing AI spending concentrated in a thin tail of firms. Nothing since has tested either finding in either direction.</p>
+     <p>Recording the silence is the point. Three days with no workforce news says something about the cadence of this story. The restructuring announcements that dominated the summer are not arriving weekly, and a plan built on the assumption that they are will overshoot.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> No new information for anyone sizing an AI-driven headcount plan.</div>
+    <div class="also-know" style="border-left-color:#BE185D;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Issue #131 also covered Renault's plan to put about 350 humanoid robots into French and Spanish factories by 2027, as both investor in and customer of the maker, Wandercraft.</li>
+      <li>Eleven robotics brands showed humanoid machines to a consumer audience at IFA in Berlin, which is a hiring signal for the trades that install and maintain them long before it is a displacement one.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">30.</span> No source falls inside the coverage period for this lens. Cross-reference only: Issue #131, Workforce &amp; Talent lens, US graduate wage premium and AI spending distribution (4 September 2026).</div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+
+  </section>
+
+  <section>
+   <h2 class="section-title">14 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">&pound;382bn ($517bn)</div>
+     <div class="data-point-label">Anthropic compute deals, cumulative announced value over eleven months</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">14.8 gigawatts</div>
+     <div class="data-point-label">Compute capacity Anthropic has contracted since October</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">27 years</div>
+     <div class="data-point-label">Length of NEC's quantum hardware programme before it closed</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">153 million</div>
+     <div class="data-point-label">Driver's licence scans offered on the Nexus dark web marketplace</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">10 million</div>
+     <div class="data-point-label">Identity cards offered on the same marketplace</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">170 million</div>
+     <div class="data-point-label">People potentially exposed, on the highest published estimate</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">270,000</div>
+     <div class="data-point-label">Passengers hit by the Anak Krakatau ash disruption</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">2,300</div>
+     <div class="data-point-label">Flights disrupted by the ash cloud</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">7</div>
+     <div class="data-point-label">Indonesian airports still shut after one reopened</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">43.8 to 44.5 per cent</div>
+     <div class="data-point-label">AfD's vote share in the Saxony-Anhalt state election</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">37.1 per cent</div>
+     <div class="data-point-label">CDU's 2021 Saxony-Anhalt share, against under 18 per cent now</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">3</div>
+     <div class="data-point-label">Iranian oil tankers destroyed or disabled by US Central Command</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">44 per cent</div>
+     <div class="data-point-label">EssilorLuxottica's share price fall so far this year</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">11</div>
+     <div class="data-point-label">Robotics brands in the IFA Berlin runway show</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>Anthropic hiring to build billing, fraud and treasury technology in house</strong> while saying it will keep leaning heavily on Stripe. The underlying report carries a 4 September dateline, ahead of this issue, and the job posting itself was not located.</li>
+    <li class="keep-eye-item"><strong>The National Bank of Belgium naming Wise Europe as the first firm published under its strengthened anti-money-laundering regime,</strong> after a missed remediation deadline, with compliance now required by 31 January 2027. The regulator's own publication date could not be pinned down.</li>
+    <li class="keep-eye-item"><strong>Two pre-prints testing language models as economic actors.</strong> One finds agent traders converge on market equilibrium more slowly than humans, or not at all. The other finds their probability estimates fail a coherence test that worsens as the events become logically related. Both were posted on 2 September.</li>
+    <li class="keep-eye-item"><strong>The Consumer Financial Protection Bureau contracting Rust Consulting for &pound;2.24m ($3.04m)</strong> to run the Synapse and Evolve victim claims process, with as much as &pound;70.2m ($95m) of insured deposits still unaccounted for.</li>
+    <li class="keep-eye-item"><strong>A dark matter detector recording a reading physicists are describing as suspicious.</strong> No detector, collaboration or measurement date was recoverable, so it stays unconfirmed.</li>
+   </ul>
+  </section>
+
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact (6 Strengthened, 3 Challenged, 0 Weakened, 14 Unchanged; 0 new graduation candidates)</strong></div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Strengthened</div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Incremental. Anthropic's announced compute commitments are put at &pound;382bn ($517bn) over eleven months against no company-disclosed total, which is a supplier obligation a regulated buyer cannot see into.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Incremental. At least 14.8 gigawatts of capacity contracted by a single model developer since October, with counterparties reported to include SpaceX and Google.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-016: AI Agent Security Attack Surface (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Incremental. OpenAI's chief scientist states that chain-of-thought monitoring degrades as models blend reasoning with tool use and multi-agent interaction, which is the exact configuration agent deployments run in.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-008: AI Ethics as Commercial Differentiator (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Incremental. The same essay calls for safety thresholds set and enforced by third-party auditors, government agencies or international bodies rather than by the developer alone.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-013: AI Coding Tool Vertical Integration (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Incremental. GitHub's trending list is led by agent-skills and coding-assistant repositories, one past 250,000 stars and one past 128,000.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-012: Materials Bottleneck, Copper and Rare Earth Supply Gap (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>Incremental, and outside the trend's named metals. Analysts forecast a widening uranium supply deficit with Russia's share of supply passing a third, which tests the same thesis in a different material.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Challenged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-003: Post-Quantum Cryptographic Migration (ACT NOW)</h3>
+     <div class="trend-criteria"><p>NEC stopped building quantum computer hardware after twenty seven years, judging commercial return too distant. That does not remove the migration case, which rests on harvest-now-decrypt-later, but it puts a question against the timeline assumption inside the trend.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The developer of the frontier models most agent deployments sit on says its main interpretability control is losing reliability in multi-agent settings. Oversight has been assumed rather than evidenced.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The US House cancelled its final September voting days. That leaves two days between the Senate's first procedural vote on the Digital Asset Market Clarity Act and the House's own departure, with no further voting day until after the midterms. Against that, a Bank for International Settlements working paper tested the XRP Ledger as a notary for official statistics, which is convergence of a different kind. The legislative timetable is the harder question.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Weakened</div>
+    <div class="trend-unchanged-list">
+     No trend is marked WEAKENED. Three days across a weekend and a public holiday is quiet, not weakening, and no trend received a direct contradiction to a core assumption.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Unchanged this window</div>
+
+    <div class="trend-unchanged-list">
+     T-002 Stablecoin Payment Rails; T-004 Embedded Finance 2.0; T-005 Climate Risk Repricing (the Anak Krakatau disruption is a physical-risk event but not a climate one, so it does not qualify); T-006 AI-Powered Military Operations (the Hormuz exchange carries no reported autonomous or AI-enabled component); T-007 Private Credit Liquidity Crisis; T-011 Agentic Commerce Infrastructure; T-014 Enterprise AI Agent Procurement; T-015 AI-Powered Consumer Health Services; T-017 UK Regulatory Structural Reform (every UK regulator was dark across the period); T-018 AI-Driven Workforce Restructuring (the AI jobs analysis in circulation is keyed to a payrolls release that predates this issue); T-020 AI-Biology Convergence; T-022 Platform-Native Financial-Services Co-Brands at Scale; T-023 Bank-Domain Foundation Models as Competitive IP; T-024 Public-DeFi Run Risk for Institutional Rails.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part B: Graduation candidates</div>
+
+    <div style="font-size:14px; color:#374151; line-height:1.6; margin-bottom:12px;">No new candidate meets three or more graduation criteria in this issue. Seventeen of forty two assessed signals were tagged prior-issue and six remain unresolved. The material available for a new pattern is thin, and the signals that did qualify reinforce existing trends. Carried candidates were reviewed. National Bank Charters as a Fintech Distribution Reset, raised at Issue #131 across T-004 and T-010, received no new evidence and stays TRACKING; the persistence criterion still needs a second week of approvals, not a single one. Gated Offensive-Security Model Access, raised at Issue #130 under T-016, received indirect support from OpenAI's call for third-party enforcement of safety thresholds, but that is an argument rather than an access decision, so the behavioural-evidence gap is unchanged and it stays TRACKING. Recursive Self-Improvement Governance, tracking since Issue #64 across T-016 and T-021, received its clearest persistence print in months: a frontier chief scientist naming recursive self-improvement as the path his own models are on, and asking for external bars. Institutional traction is still missing, so it stays TRACKING and is due a reassessment inside four weeks.</div>
+   </div>
+
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: GBP/USD 1.3533, GBP/EUR 1.1644, Pound Sterling Live, read once on 7 September 2026.</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #132 (Disruption Watch), 7 September 2026. Run type: STANDARD (gap 2 days). Primary window 2026-09-05T07:20:00Z to 2026-09-07T08:30:04Z.</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

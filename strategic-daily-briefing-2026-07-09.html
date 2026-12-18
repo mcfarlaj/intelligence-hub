@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #94 - 9 July 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight Engine</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+    <a href="spotlights.html">Joining the Dots</a>
+   </div>
+   <span class="edition">9 July 2026 (Issue #94)</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">Thursday 9 July 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing</p>
+  <span class="run-flag">Catch-up Run (gap 2 days, 1 missed day), primary window 2026-07-07T13:15:30Z to 2026-07-09T13:32:03Z</span>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-latest.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper" data-strip-track>
+   <span class="ticker-item business-finance">OpenAI: $38.5B 2025 net loss, mostly a one-off non-cash conversion charge</span>
+   <span class="ticker-item business-finance">OpenAI: $20.92B operating loss on $13.07B revenue (up from $3.7B in 2024)</span>
+   <span class="ticker-item business-finance">OpenAI: $17.2B paid to Microsoft for the year</span>
+   <span class="ticker-item business-finance">Hyperscalers: $1T combined AI capex across 2025 and 2026 (BIS)</span>
+   <span class="ticker-item quantum">Anthropic: ~$1.25B a month reported for compute (single-source)</span>
+   <span class="ticker-item business-finance">NVIDIA: $30B into OpenAI and $10B into Anthropic</span>
+   <span class="ticker-item quantum">Sydney/IBM: logical-qubit survival from &lt;90% to &gt;96% per cycle</span>
+   <span class="ticker-item quantum">US Commerce: $2B+ incentives pledged to nine quantum firms</span>
+   <span class="ticker-item digital-markets">Euro stablecoins: MiCA-compliant cap ~$674M, up 128% year-on-year</span>
+   <span class="ticker-item digital-markets">Tether USDT: $186B coin delisted from EU regulated exchanges</span>
+   <span class="ticker-item digital-trust">FTC: US imposter-scam losses $3.5B in 2025, up ~20%</span>
+   <span class="ticker-item digital-trust">FBI: ~3.87M stolen cards, ~$1.9B losses tied to the Gemini-abuse ring</span>
+   <span class="ticker-item consumer">Trump Accounts: $1,000 seed per child, up to $5,000 a year added</span>
+   <span class="ticker-item interface">Humanoids: 50,000+ units estimated commercially in 2026, from ~16,000</span>
+   <span class="ticker-item business-finance">Payhawk: $100M annual recurring revenue on an AI-native rebuild</span>
+   <span class="ticker-item business-finance">OpenAI: $38.5B 2025 net loss, mostly a one-off non-cash conversion charge</span>
+   <span class="ticker-item business-finance">OpenAI: $20.92B operating loss on $13.07B revenue (up from $3.7B in 2024)</span>
+   <span class="ticker-item business-finance">OpenAI: $17.2B paid to Microsoft for the year</span>
+   <span class="ticker-item business-finance">Hyperscalers: $1T combined AI capex across 2025 and 2026 (BIS)</span>
+   <span class="ticker-item quantum">Anthropic: ~$1.25B a month reported for compute (single-source)</span>
+   <span class="ticker-item business-finance">NVIDIA: $30B into OpenAI and $10B into Anthropic</span>
+   <span class="ticker-item quantum">Sydney/IBM: logical-qubit survival from &lt;90% to &gt;96% per cycle</span>
+   <span class="ticker-item quantum">US Commerce: $2B+ incentives pledged to nine quantum firms</span>
+   <span class="ticker-item digital-markets">Euro stablecoins: MiCA-compliant cap ~$674M, up 128% year-on-year</span>
+   <span class="ticker-item digital-markets">Tether USDT: $186B coin delisted from EU regulated exchanges</span>
+   <span class="ticker-item digital-trust">FTC: US imposter-scam losses $3.5B in 2025, up ~20%</span>
+   <span class="ticker-item digital-trust">FBI: ~3.87M stolen cards, ~$1.9B losses tied to the Gemini-abuse ring</span>
+   <span class="ticker-item consumer">Trump Accounts: $1,000 seed per child, up to $5,000 a year added</span>
+   <span class="ticker-item interface">Humanoids: 50,000+ units estimated commercially in 2026, from ~16,000</span>
+   <span class="ticker-item business-finance">Payhawk: $100M annual recurring revenue on an AI-native rebuild</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">OpenAI's leaked accounts reveal the cost of the AI race</h2>
+   <p class="lead-text">OpenAI's audited 2025 accounts leaked and the FT verified them: a &pound;28.8 billion ($38.5 billion) net loss, though most of that is a one-off charge, not cash burned. The Bank for International Settlements named an AI capital-spending bust one of its top three threats to financial stability. Kraken is seeking a European banking licence in Lithuania as the EU stablecoin rulebook forced Tether off regulated exchanges. Google sued a China-based ring that used its own Gemini model to mass-produce scam pages. The US Treasury seeded a &pound;747 ($1,000) investment account for every eligible American child, run by Robinhood and BNY. Six of twelve lenses are hot or heating, led by the economics of artificial intelligence.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+   <div id="lens-ai-agents" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice: clearing a model launch through government pre-testing is a new release practice, not a one-off.</div>
+    <h3 class="lens-headline">OpenAI ships new models only after Washington approves</h3>
+    <div class="lens-body">
+     <p>OpenAI released its GPT-5.6 family, three models named Sol, Terra and Luna, but only after the US Department of Commerce approved a broad launch. The rollout followed staggered testing with the White House and the Center for AI Standards and Innovation. A frontier model now ships on a government clock. Pricing runs from &pound;3.74 ($5) per million input tokens for the flagship Sol down to &pound;0.75 ($1) for Luna, and Terra is pitched at the previous generation's performance for half the cost. The distinctive part is not the model. It is that a private product waited for a federal sign-off it never used to need.</p>
+     <p>The price war underneath is fiercer than the launch. SpaceXAI and Cursor shipped Grok 4.5, the first model they trained together after the reported &pound;44.8 billion ($60 billion) Cursor deal. It benchmarks near Claude Opus 4.8 and GPT-5.5 on coding and agent tasks, and costs &pound;1.50 ($2) per million input tokens against &pound;3.74 ($5) for Opus. It ran free in Cursor and Grok Build to start. Every comparison Elon Musk drew was against American labs, never the cheaper Chinese models that already match them. The Cursor price and the reported 1.5 trillion-parameter base model are single-source figures and stay unconfirmed.</p>
+     <p>A quieter architecture story matters more for banks. For production questions where a wrong answer is expensive, which customer bought what, how much cash is on hand, builders keep landing on the same design: a fixed graph of logical relationships, an LLM to find the right node and narrate the path, and the arithmetic kept deterministic and auditable. It is close to a template for explainable AI in regulated lending.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Frontier models are getting cheaper and more governed at once, and the graph-plus-LLM pattern gives banks a concrete way to use them where a regulator will ask how the answer was reached.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>OpenAI released GPT-Live, a full-duplex voice mode that listens while it talks and translates speech with almost no lag; users preferred it to the old voice mode in roughly three of four tests.</li>
+      <li>Lovable is reported to be raising about &pound;224 million ($300 million) at a &pound;9.9 billion ($13.2 billion) valuation, as Vercel argues the next fight is separating models from agents so developers can swap the intelligence layer without rebuilding.</li>
+      <li>Issue #93 covered Anthropic's discovery of a working memory hiding inside Claude; the frontier cadence around it rolls on.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> OpenAI, GPT-5.6 preview (9 July 2026). <a href="https://openai.com/index/previewing-gpt-5-6-sol/">openai.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> AI Valley, GPT-5.6 release, Commerce approval (9 July 2026). <a href="https://aivalley.substack.com">aivalley.substack.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> The Rundown AI, Grok 4.5 (9 July 2026). <a href="https://www.therundown.ai">therundown.ai</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> The Diff (Byrne Hobart), graph-and-LLM design pattern (7 July 2026). <a href="https://www.thediff.co">thediff.co</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-quantum" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Extreme: pushing error-corrected qubit fidelity past a hard threshold is an outlier engineering result on real hardware.</div>
+    <h3 class="lens-headline">A measurement fix sharply lifts logical qubit survival</h3>
+    <div class="lens-body">
+     <p>The University of Sydney and IBM Quantum found that qubits sitting idle during mid-circuit measurement quietly inject errors and drag down logical-gate fidelity. Redesigning the error-correction circuitry to cut that idle time lifted logical-qubit survival from below 90% to above 96% per correction cycle. Error correction is the wall between today's noisy machines and useful ones, and shaving idle time is the unglamorous work that moves the field. This is hardware progress, distinct from the fusion-chemistry computation Issue #93 covered.</p>
+     <p>The policy backdrop hardened in parallel. The White House held a standing-room quantum summit, with IBM, PsiQuantum, D-Wave and Quantinuum in the room. DARPA's benchmarking programme is testing whether an industrially useful, fault-tolerant quantum computer is feasible by 2033, with a 2036 fallback, and says it is more likely than not that at least one company gets there by 2033. US Commerce has pledged more than &pound;1.5 billion ($2 billion) of incentives to nine quantum firms. The timelines are firming from guesswork into dated milestones.</p>
+     <p>The other compute story is silicon, not qubits. Anthropic is in early talks with Samsung to build its first custom AI chip on a 2nm process, having hired an early member of OpenAI's silicon team. The pull is cost: Anthropic reportedly pays a rival about &pound;934 million ($1.25 billion) a month for compute it still cannot get enough of. That single figure is one source's and stays unconfirmed, but the direction is not: every serious lab now wants to own the chip under its models.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Quantum fault tolerance is inching from lab demo toward dated national targets, while the labs racing to build it are also racing to escape their compute bills by designing their own chips.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>DeepSeek is reported to be building its own inference chip, a year-old project kept quiet, to reduce its dependence on Nvidia (walled off by export controls) and Huawei.</li>
+      <li>Custom silicon is spreading fast: OpenAI with Broadcom, Anthropic with Samsung, DeepSeek in-house, all chasing the same escape from rented compute.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">5.</span> IBM Quantum blog, large-scale fault tolerance (accessed 8 July 2026). <a href="https://www.ibm.com/quantum/blog/large-scale-ftqc">ibm.com</a></div>
+     <div class="footnote"><span class="fn-num">6.</span> POLITICO Digital Future Daily, White House summit, DARPA benchmarking (8 July 2026). <a href="https://www.politico.com/newsletters/digital-future-daily">politico.com</a></div>
+     <div class="footnote"><span class="fn-num">7.</span> TechCrunch, Anthropic-Samsung chip talks, actively covered 8 July (2 July 2026). <a href="https://techcrunch.com/2026/07/02/anthropic-is-discussing-a-new-custom-chip-with-samsung/">techcrunch.com</a></div>
+     <div class="footnote"><span class="fn-num">8.</span> AI Secret, DeepSeek inference chip (9 July 2026). <a href="https://aisecret.us">aisecret.us</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-markets" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection: crypto firms applying for the same charters as banks marks the two systems merging at the licence layer.</div>
+    <h3 class="lens-headline">A crypto exchange goes looking for a European bank licence</h3>
+    <div class="lens-body">
+     <p>Kraken is pursuing a European banking licence, with Lithuania its preferred jurisdiction. If it succeeds it would be the first crypto exchange to run as a licensed bank in Europe. The move fits a widening pattern: crypto firms want the same charters, deposit protection and payment rails that incumbents hold, and regulators are increasingly willing to let them in through the front door rather than the side. A licensed Kraken would take deposits and settle payments under the same rulebook as a high-street bank, competing on ground the incumbents thought was theirs.</p>
+     <p>The rulebook is what forced the moment. With the EU's markets-in-crypto-assets regime closing its transition period, Coinbase, Kraken and Crypto.com pulled Tether's USDT, a &pound;139 billion ($186 billion) coin, for EU users after Tether declined to seek authorisation. Circle's USDC and EURC are now the only top-ten stablecoins fully compliant, via a passported French licence. Compliant euro stablecoins are still small, near &pound;504 million ($674 million), but up 128% on the year. The question has shifted from whether euro stablecoins exist to whether Europe's framework lets them scale. Delisting the largest dollar coin from regulated European venues is the hardest enforcement this rulebook has yet delivered.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Europe's crypto rules are doing two things at once, pushing the biggest dollar stablecoin off regulated venues and pulling crypto exchanges toward full bank licences, which narrows the gap between an exchange and a bank to a matter of paperwork.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A US Justice Department memo warned prosecutors to expect less cooperation from Binance on crypto cases, citing tougher requirements for asset freezes and seizures; Binance denies changing anything.</li>
+      <li>Issue #93 covered US bitcoin ETF flows reversing hard; the pattern of institutional money treating crypto as a trade, not a home, holds.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">9.</span> FinTech Fanatic (Marcel van Oost), Kraken EU banking licence (9 July 2026). <a href="https://www.linkedin.com/newsletters/connecting-the-dots-in-fintech">linkedin.com</a></div>
+     <div class="footnote"><span class="fn-num">10.</span> The Paypers, USDT exit, MiCA (8 July 2026). <a href="https://thepaypers.com/crypto-web3-and-cbdc/news/tether-exits-eu-market-as-mica-rules-block-usdt-from-exchanges">thepaypers.com</a></div>
+     <div class="footnote"><span class="fn-num">11.</span> FinTech Fanatic (Marcel van Oost) citing Decta, euro stablecoin cap +128% (8 July 2026). <a href="https://www.linkedin.com/newsletters/connecting-the-dots-in-fintech">linkedin.com</a></div>
+     <div class="footnote"><span class="fn-num">12.</span> The Information, DOJ-Binance memo (8 July 2026). <a href="https://www.theinformation.com">theinformation.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-trust" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction: a model provider suing over criminal use of its own model cuts against the assumption that abuse is someone else's problem to police.</div>
+    <h3 class="lens-headline">Google sues a scam ring built on its own AI</h3>
+    <div class="lens-body">
+     <p>Google filed a civil suit against a phishing-as-a-service operation it calls the Outsider Enterprise, whose members prompted Gemini to generate the HTML for brand-impersonation pages. Subscriptions started at about &pound;66 ($88) a week. Google cites more than 9,000 fake sites and over a million fraudulent URLs, with 2.5 million scam texts sent to Android users in a single two-week span. The FBI ties the wider operation to roughly 3.87 million stolen cards and about &pound;1.4 billion ($1.9 billion) of losses since mid-2023. A model-maker suing to shut down criminal use of its own tool is a new move, and it puts the provider, not just the victim bank, on the enforcement line.</p>
+     <p>The fraud numbers around it are large and bank-shaped. New FTC figures put US imposter-scam losses up nearly 20% to &pound;2.6 billion ($3.5 billion) in 2025, the most-reported fraud category for a fifth straight year. Business impersonation, mostly fake bank alerts, made up &pound;747 million ($1 billion) of that. The impersonated brand in most of these scams is a bank, which makes the losses a direct charge on trust in the sector's own channels.</p>
+     <p>Consent is the other fault line. Meta launched Muse Image, its first in-house image model, with a feature that lets anyone tag a public Instagram user to pull their photos into new AI images. Users are opted in by default and not told. Creative Artists Agency wants it made opt-in, and the launch raises data-protection and biometric questions Meta has not addressed. Set against the opt-in cameo model rivals chose, default consent looks like the aggressive edge of the same technology.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The cost of AI-made fraud is now measured in billions and aimed squarely at bank-branded channels, and Google suing over its own model shows providers being pulled into the fight whether they like it or not.</div>
+    <div class="also-know" style="border-left-color:#dc2626;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A health-data critique argues US interoperability rules mandate too thin a floor, with only one of six integration methods fully required, a gap that transfers directly to open-banking data-portability debates.</li>
+      <li>Issue #93 covered Sysdig's claim of the first ransomware run end to end by AI; the agentic-offence thread continues to build.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">13.</span> This Week in Fintech (This Week in Fraud), Google suit, FTC figures (7 July 2026). <a href="https://www.thisweekinfintech.com">thisweekinfintech.com</a></div>
+     <div class="footnote"><span class="fn-num">14.</span> TechCrunch, Meta Muse Image (7 July 2026). <a href="https://techcrunch.com/2026/07/07/meta-rolls-out-muse-a-new-ai-image-generator/">techcrunch.com</a></div>
+     <div class="footnote"><span class="fn-num">15.</span> Health API Guy (Brendan Keeler), interoperability floor (9 July 2026). <a href="https://healthapiguy.substack.com">healthapiguy.substack.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Mass Retail (Disrupted)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-disrupted">Digitally Excluded (Disrupted)</span>
+    </div>
+   </div>
+
+   <div id="lens-interface-spatial" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag interface">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice: European robotics selling transparency and safety as the product is an emerging positioning, not a one-off launch.</div>
+    <h3 class="lens-headline">A Paris humanoid startup makes trust its pitch</h3>
+    <div class="lens-body">
+     <p>UMA, founded by former Tesla Optimus scientist Remi Cadene, unveiled its first humanoid prototype and a real-time learning system, and positioned trust and transparency as Europe's differentiator. It will start with warehouse work before moving to service and home tasks. The pitch is telling: where American and Chinese makers race on capability, a European entrant is betting that buyers, and regulators, will pay for machines they can inspect and explain. That is the same trust-as-product logic the region is trying to apply to AI.</p>
+     <p>The market it is entering is real and growing. Counterpoint Research estimates commercial humanoids will pass 50,000 units in 2026, up from about 16,000 at the end of 2025, with live deployments at BMW, Tesla, Hyundai and Amazon. The demonstrations are getting bolder too: Boston Dynamics ran its Atlas robot live at a World Cup halftime show, moving from training footage to a stadium floor. Starship Technologies is redeploying 1,200 sidewalk delivery robots from university campuses into grocery and city work, a quiet sign that the economics now favour paid routes over pilots.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Humanoids are shifting from staged demos to counted fleets, and Europe is trying to claim the trust-and-certification layer rather than the machines themselves, the same bet it is making across AI.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A UK trial at Oldbury uses teleoperated robotic arms to sort and cut legacy nuclear waste at a safe distance, a hands-off application with obvious appeal for hazardous work.</li>
+      <li>HelloFresh expanded its chilled-fulfilment range from 100 to 500 lines using Locus Robotics units, and Nvidia and Hugging Face folded new robot-control tools into the open LeRobot stack.</li>
+      <li>Samsung is expected to reveal Galaxy Glasses, audio-and-AI only with no display, at its next Unpacked event in London, holding a display model back to 2027.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">16.</span> Electrek, UMA humanoid (7 July 2026). <a href="https://electrek.co/2026/07/07/tesla-optimus-scientist-uma-humanoid-robot/">electrek.co</a></div>
+     <div class="footnote"><span class="fn-num">17.</span> Counterpoint Research, humanoid fleet estimate (accessed 8 July 2026). <a href="https://www.counterpointresearch.com">counterpointresearch.com</a></div>
+     <div class="footnote"><span class="fn-num">18.</span> Robotics Herald, Atlas, Starship (8 July 2026). <a href="https://www.wirely.so">wirely.so</a></div>
+     <div class="footnote"><span class="fn-num">19.</span> Robotics Herald, Oldbury, HelloFresh (9 July 2026). <a href="https://www.wirely.so">wirely.so</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-bio-human" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction: the heir-apparent leaving cuts against the assumption that a founder-led firm's succession was settled.</div>
+    <h3 class="lens-headline">The succession question reopens at America's biggest health-records firm</h3>
+    <div class="lens-body">
+     <p>Sumit Rana, the presumptive successor to Epic founder Judy Faulkner, told roughly 14,000 staff he will step away in mid-August for family reasons. Epic pushed the note to the press, which is unusual for a private firm. Epic is the largest US health-records vendor, and the exit reopens a decade-old question of who runs it after Faulkner. The answer is constrained: an estate structure bars going public or being acquired, and a rule limits the next chief executive to a long-tenured Epic software developer. For the banks, insurers and health-tech firms that build on Epic's data, who controls that platform is a live dependency, not a governance footnote.</p>
+     <p>The assistive-tech frontier offered a gentler signal. The Technical University of Munich built an AI-powered soft exoskeleton glove that reads a wearer's muscle-signal intent and helps them grip using lightweight air cushions, not rigid motors, aimed at people with hand paralysis. It sits at the boundary of robotics and health, where AI is starting to restore function rather than just diagnose it. Quiet week otherwise for the lens; the bigger health-data story is a regulatory one, carried in Digital Trust.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Control of the platform that holds most Americans' medical records is unsettled again, which matters to every firm building financial or health products on top of it.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The same health-records analysis that flagged Epic's succession also argues US interoperability rules leave real applications stitching across incompatible data formats; the detail sits in Digital Trust.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">20.</span> Health API Guy (Brendan Keeler), Epic succession (8 July 2026). <a href="https://healthapiguy.substack.com">healthapiguy.substack.com</a></div>
+     <div class="footnote"><span class="fn-num">21.</span> Robotics Herald, TU Munich exoskeleton glove (9 July 2026). <a href="https://www.wirely.so">wirely.so</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-business-finance" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction: a headline &pound;28.8 billion loss that is mostly a non-cash accounting charge contradicts the simple story of catastrophic cash burn.</div>
+    <h3 class="lens-headline">OpenAI's leaked accounts reveal the cost of the AI race</h3>
+    <div class="lens-body">
+     <p>OpenAI's audited 2025 accounts leaked, and the FT verified them. The number everyone will repeat is a &pound;28.8 billion ($38.5 billion) net loss. The number that matters is smaller and different. Roughly &pound;31.1 billion ($41.55 billion) of that loss is a one-off, non-cash charge tied to converting from a nonprofit to a for-profit structure, not money spent. Strip it out and the operating loss was &pound;15.6 billion ($20.92 billion) on revenue of &pound;9.8 billion ($13.07 billion), itself up from about &pound;2.8 billion ($3.7 billion) the year before. Total costs ran to &pound;25.4 billion ($34 billion), including &pound;14.3 billion ($19.18 billion) of research and development. OpenAI paid Microsoft &pound;12.9 billion ($17.2 billion) for the year.</p>
+     <p>The distinction is the whole point. A vast net loss can hide fast revenue growth on far less cash burn than the headline implies, or it can mask genuine overspending. Both readings are alive here, and the leak lets anyone judge for the first time. What is not in doubt is scale: revenue more than tripled, and the spend behind it is the largest any private software company has run at this stage.</p>
+     <p>The systemic frame arrived the same week. The Bank for International Settlements named an AI capital-spending bust one of its top three threats to financial stability, alongside circular financing and sovereign-debt fragility. The five largest hyperscalers are on track to spend more than &pound;747 billion ($1 trillion) on AI across 2025 and 2026, with commitments now past their earnings and free cash flow. The loop the BIS fears is visible in the plumbing: Nvidia put &pound;22.4 billion ($30 billion) into OpenAI and &pound;7.5 billion ($10 billion) into Anthropic, so money the labs spend on chips books as demand for the chipmaker that funded them.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The AI boom now has audited numbers and a central-bank warning attached, which turns a question of faith into one a bank's own risk and treasury desks can price.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The UK's Financial Policy Committee judged in its July record that AI has the potential to raise productivity across sectors, while the FCA and Bank of England press ahead with a regime for systemic stablecoins, feedback due in September.</li>
+      <li>Payhawk passed &pound;74.7 million ($100 million) in annual recurring revenue on an AI-native rebuild, a rare case of AI showing up in a European fintech's operating leverage rather than just its adoption.</li>
+      <li>A chemicals merger tested the logic of deal synergies: when Solstice Advanced Materials agreed to buy Element Solutions, both shares fell, wiping about &pound;3.0 billion ($4 billion) of combined value against claimed &pound;134 million ($180 million) of annual savings.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">22.</span> Ed Zitron / Better Offline, leaked financials, FT-verified (9 July 2026). <a href="https://www.wheresyoured.at/exclusive-openai-financials/">wheresyoured.at</a></div>
+     <div class="footnote"><span class="fn-num">23.</span> Fintech Brainfood (Simon Taylor), BIS synthesis, circular financing (9 July 2026). <a href="https://www.bis.org/publ/arpdf/ar2026e1.htm">bis.org</a></div>
+     <div class="footnote"><span class="fn-num">24.</span> Bank of England, FPC summary and record (7 July 2026). <a href="https://www.bankofengland.co.uk/-/media/boe/files/financial-policy-committee-record/2026/fpc-summary-and-record-july-2026.pdf">bankofengland.co.uk</a></div>
+     <div class="footnote"><span class="fn-num">25.</span> FT Lex, Solstice-Element merger (8 July 2026). <a href="https://www.ft.com/lex">ft.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-consumer" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-new">NEW</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice: seeding investment accounts at birth at national scale is a new savings behaviour being built into the system by default.</div>
+    <h3 class="lens-headline">Every American child gets a state-seeded investment account</h3>
+    <div class="lens-body">
+     <p>The US Treasury launched Trump Accounts around Independence Day. Every eligible child born between 2025 and 2028 receives a &pound;747 ($1,000) government contribution, and family, friends and employers can add up to &pound;3,740 ($5,000) a year, auto-invested in a low-cost index fund. BNY runs the national infrastructure; Robinhood builds and operates the front end, the brokerage and the support. This is a state-seeded, fintech-operated investing rail at national scale: a customer relationship that begins at birth, held by a broker rather than a bank.</p>
+     <p>The mechanism is the part that reaches banking. A child with a funded investment account from year one arrives at adulthood already inside one firm's system, with a decade of contributions and a default provider. Robinhood, not a high-street bank, is the name on that account. Whatever one thinks of the politics, the design is a customer-acquisition engine aimed at a generation before it opens its first current account, and it hands the rail to a fintech.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A government-seeded investment account run by a broker reaches customers years before any bank does, and the firm that holds the account from birth has a head start on the relationship that follows.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The account defaults to a low-cost index fund, extending passive investing to a cohort that has never chosen it, and normalising equity exposure from year one.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">26.</span> Robinhood newsroom, Trump Accounts launch (8 July 2026). <a href="https://robinhood.com/us/en/newsroom/trump-accounts-officially-launch/">robinhood.com</a></div>
+     <div class="footnote"><span class="fn-num">27.</span> FinTech Fanatic (Marcel van Oost), BNY and Robinhood roles (8 July 2026). <a href="https://www.linkedin.com/newsletters/connecting-the-dots-in-fintech">linkedin.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span>
+    </div>
+   </div>
+
+   <div id="lens-left-field" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">H</span> Hack</span>
+     <span class="zeitgeist-status status-new">NEW</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Hack: turning the tool causing the problem against itself is a workaround, and Reddit's exposure makes it a bellwether.</div>
+    <h3 class="lens-headline">Reddit fights AI spam with its own AI</h3>
+    <div class="lens-body">
+     <p>Reddit now uses large language models to fight spam that is itself mostly machine-generated. It says it blocks 23 million spam views a day, catches about 25,000 new spam posts and comments, and has cut users' exposure to spam by a fifth quarter on quarter. The oddity is the loop: the same technology that floods the platform is the one holding the flood back. Reddit is a canary worth watching because a growing share of its value rests on the assumption that its content was written by people. When that assumption weakens, so does the asset.</p>
+     <p>The problem generalises well beyond one forum. Any business whose value depends on human-made content, reviews, ratings, community answers, faces the same slow erosion, and the same expensive arms race to prove authenticity. Banks meet it as identity and fraud: telling a real customer from a convincing synthetic one is the same problem in a different suit, and it is getting harder at machine speed.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> When the cost of faking human content falls to near zero, proving something was made by a person becomes a paid-for service, and that problem lands next on identity and fraud teams.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The technique is defensive AI at scale: models trained to spot the statistical fingerprints of other models, an approach that will migrate quickly into transaction-monitoring and know-your-customer work.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">28.</span> AI Secret, Reddit spam figures (9 July 2026). <a href="https://aisecret.us">aisecret.us</a></div>
+     <div class="footnote"><span class="fn-num">29.</span> The Diff (Byrne Hobart), content-authenticity canary (7 July 2026). <a href="https://www.thediff.co">thediff.co</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-climate" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag climate">Climate &amp; Energy</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Inflection: hyperscalers reaching for fusion and heavy debt to feed data centres marks energy becoming the AI build's live limit.</div>
+    <h3 class="lens-headline">AI's power bill drives a wave of energy bets</h3>
+    <div class="lens-body">
+     <p>Google added an energy bet, backing fusion startup Proxima as its data-centre power demand climbs. The move sits alongside a broader scramble for electrons and the money to buy them. Amazon is raising at least &pound;18.7 billion ($25 billion) in bonds to fund AI infrastructure. Meta will spend about &pound;7.0 billion (C$13 billion) on its first Canadian data centre in Alberta, chosen for cheap gas and cold air. The through-line is the one the BIS flagged: the AI buildout runs on power and debt, and both are now scarce enough to shape corporate strategy.</p>
+     <p>The energy angle is where climate exposure actually sits for this technology. It is less about physical-asset repricing than about who can secure generation, at what price, on what timeline, and whether fusion, gas or grid upgrades fill the gap. A hyperscaler funding fusion is a long bet that today's power sources will not stretch to tomorrow's models. The nearer-term reality is gas and bonds, which is a very different climate story from the one the sector usually tells.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Securing power, not managing carbon, is the hard limit on the AI buildout, and the bond raises and fusion bets show how far the biggest spenders will go to keep the lights on.</div>
+    <div class="also-know" style="border-left-color:#16A34A;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Meta's Alberta siting choice, cheap gas plus a cold climate for cooling, shows data-centre location decisions being driven by energy economics rather than proximity to users.</li>
+      <li>Issue #93 covered a bitcoin miner turning its power-rich site into an Anthropic data-centre estate; the conversion of heavy-industry sites into AI power estates continues.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">30.</span> AI Secret Daily TL;DR, Proxima, Amazon bonds, Meta Alberta (9 July 2026). <a href="https://aisecret.us">aisecret.us</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-geopolitical" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Contradiction: China restricting the export of its own open models cuts against the assumption that Chinese labs compete by giving models away.</div>
+    <h3 class="lens-headline">Beijing weighs holding its best AI models back</h3>
+    <div class="lens-body">
+     <p>Beijing is reportedly weighing controls on how its most advanced AI models reach users outside China, naming Alibaba's Qwen, ByteDance's Doubao and Z.ai's GLM-5.2. It would mirror the US export controls pointed the other way. If it happens, access to frontier AI would be shaped by geopolitics on both sides, not by which model is best or cheapest. That is a sharp turn for Chinese labs, which have competed hard by releasing capable models cheaply and openly; GLM-5.2 is cited as near Opus 4.8 and GPT-5.5 at about half the price. A world where the best open models come with a border check is one Western firms have no ready plan for.</p>
+     <p>The Western backdrop was politics and markets. Europe's stock markets look cheap against a sluggish, AI-light economy, and international investors remain uninterested, even as the US now makes up about 64% of the MSCI global index, a concentration the BIS also flagged. Politically, Marine Le Pen is running for the French presidency despite a Paris appeal-court guilty verdict, and Nigel Farage has called a by-election amid a finances investigation. US strikes on Iran ran into a second day. The macro weather is unsettled, and the market's bet on America keeps getting more concentrated.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> If both superpowers start gating frontier AI at the border, procurement of the best models becomes a geopolitical decision, and the cheap Chinese option many firms quietly rely on could close.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The concentration of global equity value in US names, about 64% of the MSCI index, is itself a stability concern, leaving portfolios and pension funds heavily exposed to one market's AI bet.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">31.</span> AI Valley, Beijing model export controls (8 July 2026). <a href="https://aivalley.substack.com">aivalley.substack.com</a></div>
+     <div class="footnote"><span class="fn-num">32.</span> The Economist, Europe equities, Le Pen, Farage (8 July 2026). <a href="https://www.economist.com">economist.com</a></div>
+     <div class="footnote"><span class="fn-num">33.</span> Fintech Brainfood (Simon Taylor), US MSCI concentration (9 July 2026). <a href="https://www.bis.org/publ/arpdf/ar2026e1.htm">bis.org</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-workforce" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag workforce">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Classified Practice: a regulated UK mutual running named agents in member-facing work under human oversight is adoption becoming routine practice.</div>
+    <h3 class="lens-headline">A building society puts AI agents on the front line</h3>
+    <div class="lens-body">
+     <p>Yorkshire Building Society says three AI agents, named Penelope, Sam and Alf, are cutting the admin in complaint handling under human oversight, summarising cases, searching policies and drafting responses. Sam saves about seven minutes a case, Penelope up to 26. The society has separately tapped Covecta's agentic AI for mortgage underwriting. A named UK mutual running agents in regulated, member-facing work is a concrete marker: this is the sector's own use of the technology, not a tech firm's demo, and it lands in the most sensitive part of the operation.</p>
+     <p>The wider evidence is more sobering. A four-country study found about 70% of firms use AI, yet 89% of executives report no impact on labour productivity over three years. Australia's Bendigo Bank generated more than 3,000 agentic ideas after opening up AI access, but its technology chief reckons roughly 80% are not truly agentic problems, and it is now filtering for reasoning need, cost, auditability and data readiness. Adoption is easy; productivity is not, and the gap is where the governance-first approach earns its keep.</p>
+     <p>A counter-signal complicates the layoff story too. A study of more than 21,000 US companies found the heaviest AI investors grew their workforce by 10% over two years, with entry-level hiring up 12%, suggesting that for the leaders AI has come with growth, not just cuts. It sits in direct tension with Microsoft trimming about 4,800 jobs while shifting Office AI tasks onto its own cheaper models. The same technology is adding jobs in one place and removing them in another.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> UK incumbents are now running agents in their most regulated work, but the productivity payoff is proving uneven, which puts the premium on choosing where agents actually earn their place rather than deploying them everywhere.</div>
+    <div class="also-know" style="border-left-color:#BE185D;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Microsoft is moving some Excel and Outlook AI tasks off OpenAI and Anthropic onto its own MAI models to defend margin, a sign that even the largest buyers are substituting cheaper in-house models where they can.</li>
+      <li>Issue #92 covered AI agents finishing one in six freelance tasks at professional quality; the capability keeps climbing while the organisational payoff lags.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">34.</span> IT Pro, Yorkshire Building Society agents (9 July 2026). <a href="https://www.itpro.com/business/business-strategy/yorkshire-building-society-touts-customer-service-gains-with-ai-agents">itpro.com</a></div>
+     <div class="footnote"><span class="fn-num">35.</span> Fintech Takes (Alex Johnson), NBER four-country study, Bendigo Bank (8 July 2026). <a href="https://www.nber.org/digest/202605/global-evidence-business-use-ai">nber.org</a></div>
+     <div class="footnote"><span class="fn-num">36.</span> AI Valley, 21,000-company hiring study (7 July 2026). <a href="https://aivalley.substack.com">aivalley.substack.com</a></div>
+     <div class="footnote"><span class="fn-num">37.</span> AI Secret, Microsoft cuts, MAI models (8 July 2026). <a href="https://aisecret.us">aisecret.us</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span>
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+
+  </section>
+
+  <section>
+   <h2 class="section-title">15 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">&pound;28.8bn ($38.5bn)</div>
+     <div class="data-point-label">OpenAI 2025 net loss, mostly a one-off non-cash conversion charge</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;15.6bn ($20.92bn)</div>
+     <div class="data-point-label">OpenAI operating loss on &pound;9.8bn ($13.07bn) revenue (up from $3.7bn in 2024)</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;12.9bn ($17.2bn)</div>
+     <div class="data-point-label">OpenAI paid to Microsoft for the year</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;747bn ($1tn)</div>
+     <div class="data-point-label">Hyperscaler combined AI capex across 2025 and 2026 (BIS)</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">~&pound;934m ($1.25bn)</div>
+     <div class="data-point-label">Anthropic reported monthly compute bill (single-source)</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;22.4bn / &pound;7.5bn ($30bn / $10bn)</div>
+     <div class="data-point-label">NVIDIA investment into OpenAI and into Anthropic</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&lt;90% to &gt;96%</div>
+     <div class="data-point-label">Sydney/IBM logical-qubit survival per correction cycle after a measurement fix</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;1.5bn+ ($2bn+)</div>
+     <div class="data-point-label">US Commerce incentives pledged to nine quantum firms</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">~&pound;504m ($674m), +128%</div>
+     <div class="data-point-label">MiCA-compliant euro stablecoin cap, up 128% year-on-year</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;139bn ($186bn)</div>
+     <div class="data-point-label">Tether USDT coin delisted from EU regulated exchanges</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;2.6bn ($3.5bn), +~20%</div>
+     <div class="data-point-label">FTC US imposter-scam losses in 2025, up nearly 20%</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">~3.87m / ~&pound;1.4bn (~$1.9bn)</div>
+     <div class="data-point-label">Stolen cards and losses tied to the Gemini-abuse ring (FBI)</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;747 ($1,000)</div>
+     <div class="data-point-label">Trump Accounts seed per child, up to &pound;3,740 ($5,000) a year added</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">50,000+</div>
+     <div class="data-point-label">Commercial humanoid units estimated in 2026, from ~16,000</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;74.7m ($100m)</div>
+     <div class="data-point-label">Payhawk annual recurring revenue on an AI-native rebuild</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>Samsung's Galaxy Glasses are expected at an Unpacked event in London on 22 July,</strong> the next marker for a quiet device market.</li>
+    <li class="keep-eye-item"><strong>The Bank of England's systemic-stablecoin regime takes feedback until 22 September,</strong> the UK counterpart to Europe's now-live rulebook.</li>
+    <li class="keep-eye-item"><strong>Kraken's Lithuanian banking-licence application is the one to track</strong> for whether a crypto exchange can become a licensed EU bank.</li>
+    <li class="keep-eye-item"><strong>Beijing's decision on export controls for Qwen, Doubao and GLM-5.2</strong> would reshape which frontier models Western firms can buy.</li>
+    <li class="keep-eye-item"><strong>OpenAI's path to a public listing now runs through audited numbers</strong> that are, for the first time, partly in the open.</li>
+   </ul>
+  </section>
+
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact (6 Strengthened, 1 Challenged, 0 Weakened, 17 Unchanged; 1 new graduation candidate)</strong></div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Strengthened</div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-023: Bank-Domain Foundation Models as Competitive IP (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strongly. Revolut's PRAGMA model, trained on about 40 billion banking events, published measured uplift of up to 130% on credit scoring and 65% on fraud recall over its own prior production systems, reportedly built in six weeks for under half a million dollars. That directly answers the build-cost challenge Issue #91 raised: a production bank foundation model built cheaply and fast is evidence the build case survives.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Strongly. Several signals in one window: OpenAI's audited &pound;25.4 billion ($34 billion) of 2025 spend and &pound;12.9 billion ($17.2 billion) paid to Microsoft; Amazon raising &pound;18.7 billion ($25 billion) in bonds; Meta's &pound;7.0 billion (C$13 billion) Alberta build; Microsoft cutting about 4,800 jobs while shifting AI tasks onto its own models. Capital is being redirected toward compute at every layer, and now with audited numbers attached.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The BIS naming circular financing a top-three stability risk, Nvidia's &pound;22.4 billion ($30 billion) into OpenAI and &pound;7.5 billion ($10 billion) into Anthropic, and Anthropic's reported &pound;934 million ($1.25 billion) monthly single-supplier compute bill all sharpen the case that frontier labs are systemic counterparties.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Kraken pursuing an EU banking licence, and USDT delisted from regulated European exchanges while Circle's compliant coins remain, both push crypto firms and bank infrastructure toward the same rulebook.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-002: Stablecoin Payment Rails (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>The MiCA transition close, euro-stablecoin cap up 128%, and the UK's Financial Policy Committee and BoE/FCA advancing a systemic-stablecoin regime give the regulated-rails thesis fresh, dated shape.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-013: AI Coding Tool Vertical Integration (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Grok 4.5, trained jointly by SpaceXAI and Cursor after the Cursor deal and priced far below Western frontier models, is a coding tool building its own model from below, the core pattern of this trend.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Challenged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-018: AI-Driven Workforce Restructuring (ACT NOW)</h3>
+     <div class="trend-criteria"><p>Two counter-signals complicate the cut-humans-to-fund-machines template: a four-country study finding 89% of executives report no productivity impact over three years, and a 21,000-company study finding the heaviest AI investors grew headcount 10% and entry-level hiring 12%. Microsoft's 4,800 cuts still fit the template, but the trend now faces a question it did not face yesterday: whether the productivity and hiring evidence supports the restructuring logic.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Weakened</div>
+    <div class="trend-unchanged-list">
+     None this issue.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Unchanged this window</div>
+
+    <div class="trend-unchanged-list">
+     T-001: Autonomous AI Agents in Financial Services (ACT NOW); T-003: Post-Quantum Cryptographic Migration (WATCH &amp; PREPARE); T-004: Embedded Finance 2.0 (WATCH &amp; PREPARE); T-005: Climate Risk Repricing (WATCH &amp; PREPARE, Cooling); T-006: AI-Powered Military Operations (ACT NOW); T-007: Private Credit Liquidity Crisis (ACT NOW); T-008: AI Ethics as Commercial Differentiator (WATCH &amp; PREPARE); T-011: Agentic Commerce Infrastructure (ACT NOW); T-012: Materials Bottleneck (Copper/Rare Earth Supply Gap) (WATCH &amp; PREPARE); T-014: Enterprise AI Agent Procurement (ACT NOW); T-015: AI-Powered Consumer Health Services (WATCH &amp; PREPARE); T-016: AI Agent Security Attack Surface (ACT NOW); T-017: UK Regulatory Structural Reform (WATCH &amp; PREPARE); T-019: Branch Networks as AI Distribution Infrastructure (ACT NOW); T-020: AI-Biology Convergence (ACT NOW); T-022: Platform-Native Financial-Services Co-Brands at Scale (ACT NOW); T-024: Public-DeFi Run Risk for Institutional Rails (ACT NOW). Note on T-006: Beijing weighing export controls on its own frontier models is logged as a watch item rather than strengthening, pending confirmation that any control is enacted. Note on T-003: the Sydney/IBM error-correction result is a hardware-maturity marker with no cryptography-relevant capability advance, so it is logged here rather than as strengthening.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part B: Graduation candidates</div>
+
+    <div class="trend-item">
+     <span class="trend-status">CANDIDATE</span>
+     <h3 class="trend-title">T-025 (candidate): AI Economics Disclosure and Circular-Financing Visibility</h3>
+     <div class="trend-criteria">
+      <p><strong>Parent trend (sub-theme):</strong> T-021 AI Supplier Counterparty Risk / T-009 AI Capital Reallocation.</p>
+      <p><strong>Criteria met:</strong> Persistence (the BIS annual report, the OpenAI audited-accounts leak and the Brainfood synthesis over this window, building on prior capex coverage), Breadth (labs, chipmakers, hyperscalers and central banks all implicated in one loop), Structural implication (audited numbers plus a central-bank stability warning give the AI-finance question a concrete, priceable shape).</p>
+      <p><strong>Criteria not yet met:</strong> Behavioural evidence (no observable shift yet in how lenders, insurers or treasuries actually treat these exposures); Institutional traction (regulatory response to the circular-financing framing is nascent).</p>
+      <p><strong>Sources:</strong> BIS Annual Report 2026 synthesis; OpenAI leaked financials (FT-verified); Anthropic-Nvidia funding loop.</p>
+      <p><strong>Reassess in:</strong> 4 weeks.</p>
+     </div>
+    </div>
+
+    <div style="font-size:14px; color:#374151; line-height:1.6; margin-bottom:12px;">No other candidate meets three criteria today; the Kraken and MiCA signals reinforce T-010 and T-002 rather than forming a new pattern.</div>
+   </div>
+
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: GBP/USD 1.3385, mid-market, 8 July 2026.</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #94 (Disruption Watch), 9 July 2026. Run type: CATCH-UP (gap 2 days, 1 missed day). Primary window 2026-07-07T13:15:30Z to 2026-07-09T13:32:03Z.</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

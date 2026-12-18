@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<!-- Issue #97, 15 July 2026. Generated from briefing-scaffold-canonical.html (structural snapshot of Issue #77). Content substituted section-by-section; structure, CSS, share-widget.js and layout preserved from the canonical scaffold. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #97 - 15 July 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight Engine</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+   </div>
+   <span class="edition">15 July 2026 (Issue #97)</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">Wednesday 15 July 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing</p>
+  <span class="run-flag">Normal Run (gap 1 day), primary window 2026-07-14T08:47:09Z to 2026-07-15T08:15:50Z</span>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-latest.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper" data-strip-track>
+   <span class="ticker-item business-finance">IBM falls 25.21% in a day, its worst on record, as the AI buildout takes its memory chips</span>
+   <span class="ticker-item business-finance">IBM market value drops to $204bn after the fall, below Palo Alto Networks</span>
+   <span class="ticker-item business-finance">IBM preliminary Q2 revenue $17.2bn, versus $17.86bn forecast</span>
+   <span class="ticker-item business-finance">AI companies take 86% of all US venture funding in the first half of 2026</span>
+   <span class="ticker-item business-finance">Seattle startup funding falls 40% year on year to $2.7bn</span>
+   <span class="ticker-item business-finance">Oracle data-centre capex hits $55.7bn this financial year, above guidance</span>
+   <span class="ticker-item ai-agents">KPMG finds 51% of banks are now piloting AI agents</span>
+   <span class="ticker-item consumer">£322bn sits in UK current accounts earning no interest</span>
+   <span class="ticker-item digital-markets">75m x402 agent payments have moved just $24m between them so far</span>
+   <span class="ticker-item climate">New York freezes new hyperscale data centres at 50MW and above</span>
+   <span class="ticker-item ai-agents">Nous Research in talks to raise at a $1.5bn valuation for its Hermes agent</span>
+   <span class="ticker-item business-finance">Klarna prepares a risk transfer backed by $516m of buy-now-pay-later loans</span>
+   <span class="ticker-item business-finance">IBM falls 25.21% in a day, its worst on record, as the AI buildout takes its memory chips</span>
+   <span class="ticker-item business-finance">IBM market value drops to $204bn after the fall, below Palo Alto Networks</span>
+   <span class="ticker-item business-finance">IBM preliminary Q2 revenue $17.2bn, versus $17.86bn forecast</span>
+   <span class="ticker-item business-finance">AI companies take 86% of all US venture funding in the first half of 2026</span>
+   <span class="ticker-item business-finance">Seattle startup funding falls 40% year on year to $2.7bn</span>
+   <span class="ticker-item business-finance">Oracle data-centre capex hits $55.7bn this financial year, above guidance</span>
+   <span class="ticker-item ai-agents">KPMG finds 51% of banks are now piloting AI agents</span>
+   <span class="ticker-item consumer">£322bn sits in UK current accounts earning no interest</span>
+   <span class="ticker-item digital-markets">75m x402 agent payments have moved just $24m between them so far</span>
+   <span class="ticker-item climate">New York freezes new hyperscale data centres at 50MW and above</span>
+   <span class="ticker-item ai-agents">Nous Research in talks to raise at a $1.5bn valuation for its Hermes agent</span>
+   <span class="ticker-item business-finance">Klarna prepares a risk transfer backed by $516m of buy-now-pay-later loans</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">IBM loses a quarter of its value as AI drains memory</h2>
+   <p class="lead-text">IBM fell 25 per cent in its worst session ever after warning on second-quarter results, as clients diverted spending to supply-constrained servers and memory and stalled its mainframe deals. The AI buildout is now hitting the firms outside it. The same day, the Linux Foundation launched x402, a payments standard backed by Visa, Mastercard, Ripple and 37 others that lets AI agents pay for things in stablecoins. Quantinuum, Rolls-Royce and Riverlane put quantum computing to work on gas-turbine design. New York became the first US state to freeze new hyperscale data centres. Six of twelve lenses run hot or heating.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+   <div id="lens-ai-agents" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: agent pilots have crossed from a few frontier names into routine practice at half the banking sector, a behaviour shift rather than a new capability.</div>
+    <h3 class="lens-headline">Half of banks are now piloting AI agents</h3>
+    <div class="lens-body">
+     <p>Half of banks now run AI-agent pilots, a KPMG survey found, with Morgan Stanley, Goldman Sachs and Citi testing agents in wealth management, client reviews and trading. The framing has shifted. Banks describe the goal as faster decisions, not only lower cost, which is a different bet from the headcount-cut story that dominated a year ago. Agents that draft a client review or screen a trade change the tempo of the work before they change the size of the team.</p>
+     <p>Andreessen Horowitz put a bigger number behind the same wave. It argued a new class of "neofirm" is forming to chase the roughly &pound;15.7tn ($21tn) that the world spends on knowledge work, selling outcomes rather than software seats, with model evaluations replacing the usual performance targets and Palantir cast as a transformation business, not a tool vendor. Treat the size of the prize with care, but the direction is real: buyers are starting to pay for work done, not software rented.</p>
+     <p>There is a catch that lands close to home. Satya Nadella has warned of a "reverse information paradox", where a company that pipes its proprietary know-how into a general model to get useful answers slowly hands the model vendor the very expertise that set it apart. For a bank feeding client patterns and credit judgement into a third-party system, the tool that speeds the work can also thin the moat.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Agent pilots are now normal in banking, so the live question is less whether to run one than what proprietary judgement leaks to the model vendor while it runs.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Nous Research, maker of the open-source Hermes agent, is in talks to raise at least &pound;56m ($75m) at a &pound;1.12bn ($1.5bn) valuation, led by Robot Ventures.</li>
+      <li>Hermes carries about 214,000 GitHub stars, a marker of how much builder attention sits on open agents.</li>
+      <li>DeepSeek is preparing a fresh funding round weeks after its last closed and may list as early as this year.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> MyClaw, "Hermes Hits Unicorn Status", 14 Jul 2026 (KPMG 51 per cent banks piloting agents; Nous Research valuation). <a href="https://newsletter.myclaw.ai">newsletter.myclaw.ai</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> Andreessen Horowitz, "The Next AI Goldrush: Tokens, Loops, and Neofirms", 14 Jul 2026. <a href="https://a16z.com">a16z.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> AI Secret, "SK Hynix Exposes the AI Casino", 14 Jul 2026 (Nadella "Reverse Information Paradox"). <a href="https://aisecret.us">aisecret.us</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> The Information, "The Briefing", 15 Jul 2026 (DeepSeek fresh raise and IPO plan). <a href="https://www.theinformation.com">theinformation.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-quantum" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: three names take quantum out of the lab and point it at a real industrial job, engine design, an early sign of paid use rather than a new physics result.</div>
+    <h3 class="lens-headline">Rolls-Royce puts quantum to work on jet engines</h3>
+    <div class="lens-body">
+     <p>Quantinuum, Rolls-Royce, Riverlane and the University of Edinburgh's supercomputing centre agreed to explore quantum computing for industrial design work, starting with gas turbines. Quantinuum supplies the hardware and software, Rolls-Royce brings the engineering problems, and Riverlane adds error correction. This is not a claim to have solved anything. It is a serious manufacturer pointing quantum at a concrete design task and paying to find out what it can do, which is a step up from the demonstrations that fill most quantum news.</p>
+     <p>The money is moving with it. The EU's chip programme and Pasqal launched a EUR 50m (about &pound;42.9m) effort, Q-PLANET, to industrialise neutral-atom quantum chips through a shared European fabrication line, tackling the manufacturing bottleneck rather than the physics. JPMorgan and Amazon researchers ran a portfolio-selection pipeline end to end on Quantinuum's 98-qubit Helios machine using real index data. Two of the largest banks testing quantum on a live finance problem is the sort of use case the sector has promised for years.</p>
+     <p>Sentiment and substance parted ways this week. Listed quantum shares sold off, with IonQ down 8 per cent, on no company news, even as the underlying work advanced. Separately, the compute squeeze that felled IBM showed up at the startup coalface: Arcee, which committed &pound;6.0m ($8m) to Amazon Web Services, cannot get enough Nvidia servers there and now runs most of its models on Hugging Face, Together and other upstarts. Capacity, not cleverness, is the constraint of the moment.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A blue-chip manufacturer and two global banks are now paying to run real problems on quantum hardware, which moves the planning question from "if" to "which workloads and when".</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Two rival hardware bets are in play at once: trapped-ion systems on the finance side and neutral-atom chips on the fabrication side, with no settled winner yet.</li>
+      <li>The week's quantum progress is in industrial design and portfolio maths, not in the cryptography that bears on bank security, so the post-quantum migration timetable is unchanged.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Quantum Computing Report, 14 Jul 2026 (Quantinuum, Rolls-Royce, Riverlane, EPCC partnership); Quantinuum press release. <a href="https://www.quantinuum.com/press-releases">quantinuum.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> Quantum Computing Report / Pasqal, 13 Jul 2026 (Chips JU and Pasqal Q-PLANET EUR 50m). <a href="https://quantumcomputingreport.com/news/">quantumcomputingreport.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> Quantum Computing Report; 24/7 Wall St, 13 Jul 2026 (JPMorgan and Amazon on 98-qubit Helios; IonQ minus 8 per cent). <a href="https://quantumcomputingreport.com/news/">quantumcomputingreport.com</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> The Information, "More Startups Try New Cloud Companies as AWS Faces Heavy Demand", 14 Jul 2026 (Arcee). <a href="https://www.theinformation.com">theinformation.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-markets" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: forty firms, including the card networks and cloud giants, adopt one protocol at once, the point where an agent-payments idea starts spreading across the industry.</div>
+    <h3 class="lens-headline">AI agents get a payments standard backed by Visa</h3>
+    <div class="lens-body">
+     <p>The Linux Foundation launched the x402 Foundation, a standard that lets AI agents pay for things directly, with forty founding members. The premier tier reads like a roll-call of the payments industry: Visa, Mastercard, Ripple, Circle, Coinbase, Stripe, American Express, Fiserv, plus Amazon, Google, Shopify and Cloudflare. The protocol, contributed by Coinbase, reuses an old and unused corner of the web, the "402 Payment Required" response, so a piece of software can pay a server in stablecoins with no account and no card on file. When the card networks and the cloud platforms back the same rail on day one, an agent-payments idea stops being a demo and starts being infrastructure.</p>
+     <p>The usage numbers say how early it is. About 75 million payments have run through x402 so far, moving just &pound;17.9m ($24m) between them, which is rounding error next to card volumes. The bet is on the shape of the plumbing, not today's throughput. A second piece landed alongside it: a "bank for agents" called Catena, founded by a Circle co-founder, had its application for a US national trust-bank charter accepted, offering agents accounts, stablecoin rails across ten chains and yield on idle balances, reachable by software rather than a branch.</p>
+     <p>Europe moved on its own rails. The European Central Bank named 36 payment firms for its digital-euro pilot, chosen from more than 50 applicants, among them Deutsche Bank, UniCredit, Revolut, Adyen and Stripe. Testing runs at the ECB and 19 national central banks, with beta person-to-person and shop payments, online and offline, starting in the second half of 2027 for a year. Whether or not a digital euro ever launches, the pilot will steer where European payments money goes for the next two years.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Payments for autonomous software are being standardised now, with the card networks inside the tent rather than outside it, so the rails that agents will spend on are being set before most banks have an agent that spends.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Circle is pushing the same "machine economy" vision, with an Arc token sale worth &pound;166m ($222m), agent wallets and a nano-payments product.</li>
+      <li>Emirates NBD went live on the Partior blockchain for real-time cross-border payments, the first phase of a multi-currency plan.</li>
+      <li>In Texas, the state's antitrust case against health-records firm Epic widened, with subpoenas served on Oracle, Palantir, athenahealth, eClinicalWorks and Baylor Scott &amp; White, a live test of who controls interoperability.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Linux Foundation press release, 15 Jul 2026; CoinDesk (x402 launch, 40 members, 75m payments / $24m). <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications">linuxfoundation.org</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> David Birch, "Identity is the New Money", 14 Jul 2026 (Catena OCC trust-bank charter accepted). <a href="https://www.linkedin.com/comm/pulse/give-me-literacy-give-me-bots">linkedin.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> ECB press release, 14 Jul 2026 (36 PSPs for the digital-euro pilot); Marcel van Oost, 15 Jul 2026 (discovery; Circle Arc; Emirates NBD on Partior). <a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260714~8cd07d9d45.en.html">ecb.europa.eu</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> The Health API Guy, "Texas v. Epic: Eyes Wide Shut", 14 Jul 2026 (10 third-party subpoenas). <a href="https://healthapiguy.substack.com">healthapiguy.substack.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Corporate (Disrupted)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-digital-trust" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a lab boss proposes a working governance body modelled on an existing market regulator, an attempt to turn a talking point into a standing institution.</div>
+    <h3 class="lens-headline">Hassabis proposes an industry-funded referee for frontier AI</h3>
+    <div class="lens-body">
+     <p>Demis Hassabis, who runs Google DeepMind, proposed a new standards body for frontier AI: industry-funded, working with government, and modelled on FINRA, the private-public referee that oversees US brokers. A board including independent and open-source experts would review models that labs volunteer for inspection 30 days before release. The idea drew fast praise from Sam Altman, Satya Nadella, Jack Dorsey and others, and it echoes an Altman op-ed from earlier in the month, though Altman leaned toward a US-led international forum rather than a domestic body. Voluntary submission and industry funding are the soft spots, and everyone can see them, but a concrete institutional proposal from this quarter is a shift from the usual open letters.</p>
+     <p>The identity layer underneath all this is creaking. At the Identiverse conference, practitioners noted that software identities, the credentials held by machines and agents, now vastly outnumber human ones, which sharpens a plain question: who is accountable when an agent acts for you? Mobile driving licences are live in more than 20 US states, and the EU's digital-identity rules set a hard November 2027 deadline for banks, finance and telecoms to accept its wallet. Yet about 300 billion passwords are still in use, 78 per cent of people reuse them, and "123456" remains the single most common. The plumbing that agent governance will rest on is still, in large part, a bad password.</p>
+     <p>Surveillance drew its own backlash. The Los Angeles Police Department said it would not work with Flock Safety, the AI number-plate-tracking firm valued at &pound;5.6bn ($7.5bn), until privacy rules govern what its cameras across the city collect, part of a wider municipal pushback against automated tracking.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The two halves of AI trust are pulling apart: the governance debate has reached concrete institutional proposals, while the identity plumbing agents will run on is still riddled with reused passwords.</div>
+    <div class="also-know" style="border-left-color:#dc2626;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The proposed 30-day pre-release review is voluntary, so its bite depends entirely on labs choosing to submit.</li>
+      <li>The EU wallet-acceptance deadline for regulated firms is a fixed date, not a target, unlike most of the identity roadmap.</li>
+      <li>Warren Buffett left the Gates Foundation out of his midyear giving for the first time since 2006, pending a review of its ties to Jeffrey Epstein.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> The Information, "The Briefing: Hassabis' AI Standards", 15 Jul 2026; POLITICO Digital Future Daily, 14 Jul 2026 (Frank Hersey); The Economist interview. <a href="https://www.theinformation.com">theinformation.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> fintechisfemme, "123456", 15 Jul 2026 (non-human identities; mDLs; eIDAS 2.0; password data). <a href="https://fintechisfemme.beehiiv.com">fintechisfemme.beehiiv.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> Forbes P.M. (LinkedIn), 14 Jul 2026 (Flock Safety LAPD pause; Buffett and the Gates Foundation). <a href="https://www.forbes.com/sites/the-wiretap/2026/07/14/the-backlash-against-flock/">forbes.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-interface-spatial" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag interface">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a regulator removes a rule that blocked a product class, an administrative unlock rather than a new device, but it opens a market.</div>
+    <h3 class="lens-headline">Europe clears the way for Meta's smart glasses</h3>
+    <div class="lens-body">
+     <p>The European Commission will exempt wearables from its removable-battery rule, taking away the main obstacle to Meta selling smart glasses across Europe. The rule would have forced a user-swappable battery into a device with no room for one. The Commission said it had not bent to pressure and pointed to a public consultation, though the United States had lobbied hard on the point. The timing matters: Meta is expected to show its next Ray-Ban glasses at its autumn event, and Samsung reveals audio-first Galaxy Glasses at its own launch later this month. A regulatory unlock a few weeks before two product reveals shapes which face computers Europeans will actually be able to buy.</p>
+     <p>Robotics money kept clustering. Holiday Robotics raised 155bn won (about &pound;84m), described as Korea's largest domestic Series A, for a factory humanoid built to work beside people on repetitive lines. In Italy, Oversonic brought the chipmaker STMicroelectronics and a state-backed fund onto its share register for RoBee, a certified humanoid already working in industry. Chipmakers taking equity in humanoid builders is a sign the supply chain is starting to integrate, the same pattern that turned phones and cars into platforms.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Europe just became a real market for face-worn computers, so the interface that could sit between a customer and their bank app is moving from demo to shop shelf on a clear timeline.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Samsung's Galaxy Glasses are audio-first with no in-lens display, a lighter and cheaper bet than a full display headset.</li>
+      <li>POLITICO paired the glasses news with a piece on skin-worn "e-tattoo" biosensors as the next wearable form.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> POLITICO Digital Future Daily, "Cities enter the AI debate", 14 Jul 2026 (EU wearables battery exemption; Meta and Samsung timelines; e-tattoos). <a href="https://www.politico.com">politico.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> Robotics Herald, "Soft Robots Drop The Circuit", 14 Jul 2026 (Holiday Robotics 155bn won; Oversonic and STMicroelectronics). <a href="https://mail.wirely.so">mail.wirely.so</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Mass Retail (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-bio-human" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">3</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a companion-robot product moves toward manufacturing on the back of a long waitlist, a small commercial step, not a scientific one.</div>
+    <h3 class="lens-headline">A robot dog for lonely older people raises fresh money</h3>
+    <div class="lens-body">
+     <p>Quiet week for the bio-human field. Nothing on the science side broke inside the window. The one concrete item is commercial: Tombot raised &pound;5.2m ($7m) to start making Jennie, a lifelike robotic companion dog aimed at older adults and people with cognitive decline, with more than 23,000 people already on the waitlist. It is a small round, but the size of that waitlist says something real about demand for company in later life, and about who is trying to meet it with hardware rather than care staff.</p>
+     <p>The rest of the field waits on scheduled readouts. The next markers worth watching are drug and diagnostics results due later, not anything that landed today.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> A robotic pet with a 23,000-strong waitlist is a small but concrete signal that later-life loneliness is becoming a consumer-hardware market, which touches the products and services older customers will buy.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Jennie is pitched as a comfort device for dementia and isolation, not a medical product, so it sidesteps the slower clinical-approval path.</li>
+      <li>The waitlist, not the raise, is the signal: demand is running ahead of the ability to manufacture.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Robotics Herald, "Soft Robots Drop The Circuit", 14 Jul 2026 (Tombot $7m; Jennie companion robot). <a href="https://mail.wirely.so">mail.wirely.so</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span>
+     <span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-business-finance" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: the AI boom, sold as a rising tide, just wiped a quarter off a blue-chip that sells the wrong hardware, the opposite of the everyone-wins story.</div>
+    <h3 class="lens-headline">The AI buildout starves IBM of memory chips</h3>
+    <div class="lens-body">
+     <p>IBM fell 25 per cent, its worst day on record, after warning that second-quarter results would miss. Preliminary revenue came in at &pound;12.8bn ($17.2bn) against a &pound;13.3bn ($17.86bn) forecast, with operating earnings of $2.93 a share versus $3.01 expected. The cause is telling. Customers are pouring money into AI-related servers, storage and memory before prices rise, and memory in particular is sold out at Samsung, SK Hynix and Micron for all of 2026. That crowded out spending on IBM's z17 mainframes, whose deals stalled. The drop cut IBM's market value to &pound;152bn ($204bn), below Palo Alto Networks and CrowdStrike. The AI buildout is no longer only lifting its winners; it is now draining the firms next door of the parts and the budget they need.</p>
+     <p>The same strain runs up the chain. A widely shared analysis recast Oracle as a possible "first domino", pointing to &pound;41.6bn ($55.7bn) of data-centre spending this financial year, above its own guidance, and guidance of more than &pound;67bn ($90bn to $95bn gross) next year, funded partly by about &pound;29.8bn ($40bn) of fresh borrowing. Set beside commentary calling this the "desperation phase" of the AI bubble, and beside IBM's memory-driven miss, a single thread emerges: enormous, debt-financed capital plans meeting the first real questions about whether the returns will arrive on time.</p>
+     <p>Concentration is the backdrop. AI companies took 86 per cent of all US venture funding in the first half of the year, even as the total hit records, which starves everything else. Seattle startups raised &pound;2.0bn ($2.7bn), down 40 per cent year on year, a snapshot of capital pulling away from non-AI and non-hub firms. On the plumbing, Klarna is preparing a risk transfer backed by about &pound;385m ($516m) of buy-now-pay-later loans to free up capital for US growth, a reminder that even the fastest lenders are managing their balance sheets carefully in a tighter market.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The cost of the AI buildout has started landing on the firms outside it, so a concentration event, not just a capability race, is now the thing to watch on any counterparty or market-risk list.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>IBM's shortfall came from timing, not lost demand: memory scarcity and pre-buying pulled spending away from mainframes rather than cancelling it.</li>
+      <li>Oracle's next-year capex guidance is roughly 70 per cent above this year's, the kind of jump that draws debt-market scrutiny.</li>
+      <li>Maple, a crypto-lending platform, reported record assets under management of &pound;3.4bn ($4.6bn) alongside a revenue-linked buyback.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> The Information, "The Briefing", 15 Jul 2026; The Diff, 14 Jul 2026; verified via Yahoo Finance / Forex (IBM minus 25.21 per cent; prelim Q2 revenue; market cap $204bn). <a href="https://www.theinformation.com">theinformation.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> Seeking Alpha, "Oracle: Could Be One Of The First Dominos To Fall", 14 Jul 2026; Ed Zitron / Better Offline (Oracle capex; "desperation phase"). <a href="https://seekingalpha.com/article/4921687">seekingalpha.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> MyClaw, 14 Jul 2026 (AI 86 per cent of US VC; Seattle minus 40 per cent to $2.7bn). <a href="https://newsletter.myclaw.ai">newsletter.myclaw.ai</a></div>
+     <div class="footnote"><span class="fn-num">4.</span> Marcel van Oost, 15 Jul 2026 (Klarna SEK 5bn / $516m risk transfer; Maple $4.6bn AUM). <a href="https://www.linkedin.com/comm/pulse/36-companies-shape-europes-digital-euro-marcel-van-oost">linkedin.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-consumer" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: an old subsidy, free banking on idle balances, faces a new behaviour, software that moves money to the best return, once agents get write access.</div>
+    <h3 class="lens-headline">Idle current-account cash is the prize when agents chase yield</h3>
+    <div class="lens-body">
+     <p>About &pound;322bn sits in UK current accounts earning no interest, according to figures drawn from Lloyds' consumer research. More than a million accounts hold over &pound;50,000 each, and over six million hold more than &pound;10,000, averaging around &pound;35,000. That idle money is the quiet subsidy behind free banking: it costs customers nothing in fees because it earns them nothing in interest. The thesis worth taking seriously is what happens when AI agents, once they are certified and granted permission to move money through open banking, start hunting for yield on a saver's behalf. A balance that never moved because a person could not be bothered will move when their software can.</p>
+     <p>That would compress the free-banking subsidy and push banks toward other ways to earn, such as charging for the digital-identity and verification services that agent transactions will need. The infrastructure is already appearing. Catena, a "bank for agents" that has just won a US trust-bank charter path, exists precisely to hold agent balances and pay yield on them. The gap between "my current account pays nothing" and "my agent found me 4 per cent overnight" is the sort of thing customers notice once, then never unsee.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The interest-free balances that quietly fund free banking become a flight risk the moment a customer's software can move them, which puts a long-standing source of deposit funding in play.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The same research reports 81 per cent of UK adults feel confident managing their money, a confidence that agent tools could turn into action.</li>
+      <li>Roughly &pound;116bn of the idle total sits in the million-plus accounts holding over &pound;50,000, the balances most worth an agent's attention.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> David Birch, "Identity is the New Money", 14 Jul 2026 (&pound;322bn idle UK current-account balances; Lloyds UK Consumer Digital Index; agent-driven deposit flight). <a href="https://www.linkedin.com/comm/pulse/give-me-literacy-give-me-bots">linkedin.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-disrupted">Mass Retail (Disrupted)</span>
+     <span class="archetype-tag impact-watch">Wealth (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-left-field" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: an outlier hardware attempt, deploying full-size satellites from the largest rocket ever flown, sits beside a nuclear-powered pocket battery already in orbit.</div>
+    <h3 class="lens-headline">SpaceX aims to fly Starship with its first satellites</h3>
+    <div class="lens-body">
+     <p>SpaceX is targeting this week for the thirteenth Starship flight, the second outing of the latest version of the vehicle. The plan is to deploy 20 of its new, larger Starlink satellites for the first time, relight an engine in space, and bring the ship down for a controlled splashdown in the Indian Ocean. Deploying operational satellites, rather than just testing the airframe, would move Starship from experiment toward working launcher. The economics of space turn on reuse and payload, and this flight tests both at once.</p>
+     <p>Two smaller oddities round out the fringe. A Miami firm, City Labs, put a tritium-powered battery the size of a pencil eraser into orbit, aboard a softball-sized satellite that is the first commercial spacecraft cleared to carry a nuclear power source under a newer US safety pathway. And researchers in Singapore built a soft-robot force sensor that needs no electronics, computer or power at all: it turns touch straight into motion through fluid chambers, aimed at underwater and in-body jobs where normal sensors fail.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> Cheaper heavy launch, nuclear micro-batteries and electronics-free robots are early markers of where the cost and the physics of hardware quietly shift, worth a slot on the weak-signal watchlist.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The tritium battery approach suits tiny sensors that must run for years with no recharge, a niche but growing need in space and remote monitoring.</li>
+      <li>The Singapore sensor removes the electronics that usually fail in harsh settings, a different route to reliability than hardening the parts.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Space.com; SpaceX, 13 Jul 2026 (Starship Flight 13; 20 Starlink V3 satellites). <a href="https://www.space.com/space-exploration/launches-spacecraft/how-to-watch-spacex-launch-starship-flight-13-on-july-16">space.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> SpaceDaily, 7 Jul 2026 (City Labs tritium BOHR CubeSat). <a href="https://spacedaily.com">spacedaily.com</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> Robotics Herald, "Soft Robots Drop The Circuit", 14 Jul 2026 (NUS ME-SOFS electronics-free force sensor). <a href="https://mail.wirely.so">mail.wirely.so</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-neutral">All segments (Neutral)</span>
+    </div>
+   </div>
+
+   <div id="lens-climate" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag climate">Climate &amp; Energy</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a state courting AI investment just paused the buildings that host it, putting local power, water and land ahead of the digital growth story.</div>
+    <h3 class="lens-headline">New York freezes new hyperscale data centres</h3>
+    <div class="lens-body">
+     <p>New York became the first US state to freeze new hyperscale data centres. Governor Kathy Hochul signed an order pausing state environmental permits for projects of 50 megawatts or more, for up to a year, while regulators draw up an environmental impact study and a plan to make developers invest in the communities they build in. It is the first statewide pause of its kind, and it sits inside a fast-growing backlash: more than 20 US cities and counties now run their own AI or data-centre policies, and Meta's giant Hyperion project has split a Louisiana parish over power and water.</p>
+     <p>This is the physical bill for the AI boom coming due at the local level. Data centres compete with households for electricity, strain water supplies and reshape land use, and the politics of that are turning against unlimited building. For anyone financing or insuring these projects, permitting risk has just become concrete: a project that pencilled out on cheap power and fast approval now faces a moratorium and a community-investment test that were not in the model. The energy transition and the AI buildout are colliding over the same grid.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The scarce input for AI is turning out to be local permission to plug in, so power access and planning risk now sit alongside chips as a hard limit on the buildout, and on the projects banks fund against it.</div>
+    <div class="also-know" style="border-left-color:#16A34A;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>The pause bites at 50 megawatts and above, so it targets large AI-scale sites rather than ordinary corporate facilities.</li>
+      <li>The order pairs the freeze with a community-investment framework, a sign future approvals will carry local-benefit conditions.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> The Information, "The Briefing", 15 Jul 2026; POLITICO; verified via Governor's office / CNBC / Axios (New York 50MW data-centre moratorium). <a href="https://www.governor.ny.gov/news/first-statewide-moratorium-new-hyperscale-data-centers-launched-governor-kathy-hochul">governor.ny.gov</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> AI Secret, "SK Hynix Exposes the AI Casino", 14 Jul 2026 (Meta Hyperion splits a Louisiana parish; 20-plus local AI policies). <a href="https://aisecret.us">aisecret.us</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-geopolitical" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a hard energy chokepoint closes once more amid renewed conflict, an acute shock layered on top of the slower export-control fight over chips.</div>
+    <h3 class="lens-headline">The Strait of Hormuz shuts again amid renewed conflict</h3>
+    <div class="lens-body">
+     <p>The Strait of Hormuz is closed again as missiles and drones fly in the Middle East, and oil prices jumped on the news. Roughly a fifth of the world's oil passes through the strait, so its closure is an immediate macro shock, whatever the eventual outcome. The argument that a truce is the least-bad option for both Iran and the United States does not change the near-term picture: energy prices are the transmission line from this conflict into inflation, rates and every balance sheet exposed to them.</p>
+     <p>The slower contest over technology ran in parallel. Nvidia has cut its list of approved AI-chip buyers across parts of Asia by more than half after tougher compliance checks, so a single vendor's vetting now polices who in the region can buy the most strategic hardware. Ukraine is reportedly set to buy Chinese drone parts using EU funds, an awkward tangle of alliances and supply chains. And Brazil's instant-payment system, Pix, has landed at the centre of a US trade dispute, a sign that even domestic payment rails are now geopolitical terrain.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> An oil chokepoint closing and a chipmaker policing who may buy compute are two versions of the same lesson: the inputs firms rely on, energy and hardware, are now set by conflict and control, not markets alone.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>Nvidia's removed buyers can reapply, so its Asia list is a moving compliance gate rather than a permanent ban.</li>
+      <li>Pix appearing in a US trade fight shows payment infrastructure being treated as a lever of statecraft, not just plumbing.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> The Economist Today, "Trump has no good options for reopening Hormuz", 14 Jul 2026; FT FirstFT (Hormuz closure; oil spike; Nvidia Asia buyer list; Ukraine and Chinese drone parts). <a href="https://www.economist.com">economist.com</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> Marcel van Oost, 15 Jul 2026 (Brazil Pix at the centre of a US trade dispute). <a href="https://www.linkedin.com/comm/pulse/36-companies-shape-europes-digital-euro-marcel-van-oost">linkedin.com</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">SME (Watch)</span>
+    </div>
+   </div>
+
+   <div id="lens-workforce" class="lens-section">
+    <div class="lens-header">
+     <span class="lens-tag workforce">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">Rationale: a tool sold to level the field may widen it, handing the biggest gains to the people already best at staying on task.</div>
+    <h3 class="lens-headline">AI is becoming a follow-through machine for the already-driven</h3>
+    <div class="lens-body">
+     <p>A sharp argument this week reframes what agentic tools actually do to knowledge work. The claim is that these tools act as a "conscientiousness prosthetic": they let people pick up a dropped train of thought, hand off tedious steps and keep going, so the payoff flows disproportionately to those already good at sustained effort. Apple, on this reading, has the best-aligned incentives to build a local model that keeps a user on task rather than one that maximises time on screen. If the argument holds, AI does not flatten the productivity gap between workers; it stretches it, and it rewards the disciplined most.</p>
+     <p>The harder edge showed up in real cuts. Montefiore, a US hospital system, laid off 12 utilisation-review nurses after putting AI into that work, and a report said Meta used an AI tool that flagged disabled staff for layoffs. These are small numbers, but they are the concrete version of the displacement debate that filled last week's briefing: not a forecast, but named employers cutting named roles after deploying a model. Issue #96 led on the "We Must Act Now" economists' statement, which has since grown to about 1,510 signatories; that remains a running count, not a fresh development.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> If AI rewards the already-disciplined and quietly picks which roles to cut, the workforce effect is uneven by design, which complicates any single story about who wins and who loses.</div>
+    <div class="also-know" style="border-left-color:#BE185D;">
+     <strong>Also know:</strong>
+     <ul>
+      <li>A parallel interview with the maker of a personal-organisation tool, built after trying some 200 to-do apps, tracks the same shift toward software that manages attention and follow-through.</li>
+      <li>The Montefiore and Meta cuts are small in number but notable for being specific, named deployments rather than projections.</li>
+      <li>A commentary explaining why one prominent economist has not signed the "We Must Act Now" statement suggests the expert consensus is not as settled as the signatory count implies.</li>
+     </ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> The Diff, "AI as a Conscientiousness Prosthetic", 14 Jul 2026 (Hobart argument; Apple incentives); Platformer, 14 Jul 2026 (AI-productivity tooling). <a href="https://www.thediff.co">thediff.co</a></div>
+     <div class="footnote"><span class="fn-num">2.</span> MyClaw, 14 Jul 2026 (Montefiore nurse layoffs); POLITICO Future in 5 Links, 14 Jul 2026 (Meta AI-flagged layoffs). <a href="https://newsletter.myclaw.ai">newsletter.myclaw.ai</a></div>
+     <div class="footnote"><span class="fn-num">3.</span> Brian Roemmele, 14 Jul 2026 (We Must Act Now at 1,510 signatories); Noahpinion, 15 Jul 2026 (why one economist has not signed). <a href="https://wemustactnow.ai">wemustactnow.ai</a></div>
+    </div>
+    <div class="archetype-tags">
+     <span class="archetype-tag impact-watch">Corporate (Watch)</span>
+     <span class="archetype-tag impact-watch">Digitally Excluded (Watch)</span>
+    </div>
+   </div>
+
+
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">minus 25.21%</div>
+     <div class="data-point-label">IBM single-day share fall, its worst on record</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;152bn ($204bn)</div>
+     <div class="data-point-label">IBM market value after the drop, below Palo Alto Networks</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;12.8bn ($17.2bn)</div>
+     <div class="data-point-label">IBM preliminary Q2 revenue, versus &pound;13.3bn ($17.86bn) forecast</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">86%</div>
+     <div class="data-point-label">AI companies' share of US venture funding, first half of 2026</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;2.0bn ($2.7bn)</div>
+     <div class="data-point-label">Seattle startup funding, down 40% year on year</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;41.6bn ($55.7bn)</div>
+     <div class="data-point-label">Oracle data-centre capex this financial year, above guidance</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">51%</div>
+     <div class="data-point-label">Banks piloting AI agents, per KPMG</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;322bn</div>
+     <div class="data-point-label">UK current-account cash earning no interest, Spring 2026</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;17.9m ($24m)</div>
+     <div class="data-point-label">Total value moved across 75m x402 agent payments to date</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">50MW</div>
+     <div class="data-point-label">New York data-centre permit threshold now paused</div>
+     <span class="confidence-badge">CONFIRMED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;1.12bn ($1.5bn)</div>
+     <div class="data-point-label">Nous Research target valuation for its Hermes agent</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;385m ($516m)</div>
+     <div class="data-point-label">Klarna buy-now-pay-later loans behind a planned risk transfer</div>
+     <span class="confidence-badge">REPORTED</span>
+    </div>
+   </div>
+  </section>
+
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>x402 take-up:</strong> whether payment volume through the new agent standard grows beyond its tiny &pound;17.9m ($24m) base as members ship real products.</li>
+    <li class="keep-eye-item"><strong>AI-capex debt questions:</strong> whether the "first domino" framing around Oracle's borrowing spreads to other heavily indebted data-centre builders.</li>
+    <li class="keep-eye-item"><strong>Data-centre moratoria:</strong> whether other US states follow New York's freeze, and how permitting risk reprices projects already financed.</li>
+    <li class="keep-eye-item"><strong>Digital-euro pilot:</strong> which of the 36 named firms build usable products, and what that signals for European payments investment before any launch.</li>
+    <li class="keep-eye-item"><strong>Agent write-access to open banking:</strong> the first UK move to certify AI agents to move money, the trigger point for the idle-balance flight thesis.</li>
+   </ul>
+  </section>
+
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact (7 Strengthened, 2 Challenged, 0 Weakened, remainder Unchanged; 0 new graduation candidates)</strong></div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Strengthened</div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-011: Agentic Commerce Infrastructure (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The x402 launch with forty members, including Visa, Mastercard, Ripple and the cloud platforms, is the strongest single-issue evidence this trend has had: a payments standard for autonomous software backed by the incumbents on day one, not a lab demo.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-002: Stablecoin Payment Rails (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>x402 settling agent payments in stablecoins, Catena's charter for stablecoin-native agent accounts and Emirates NBD going live on Partior all push tokenised settlement further into regulated use.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW)</h3>
+     <div class="trend-criteria"><p>KPMG's finding that half of banks are piloting agents, with Morgan Stanley, Goldman Sachs and Citi named, moves agentic finance from early adopters into mainstream practice.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+     <div class="trend-criteria"><p>AI taking 86 per cent of US venture funding while Seattle fell 40 per cent is direct evidence that capital is concentrating into AI and starving everything else.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW)</h3>
+     <div class="trend-criteria"><p>IBM losing a quarter of its value because AI demand took its memory supply shows the buildout is a concentration event that reaches firms outside AI, exactly the systemic exposure this trend tracks.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The card networks and cloud giants joining a stablecoin-settlement standard, plus a "bank for agents" winning a charter path, keep fusing crypto rails with mainstream finance.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status">STRENGTHENED</span>
+     <h3 class="trend-title">T-014: Enterprise AI Agent Procurement (ACT NOW)</h3>
+     <div class="trend-criteria"><p>The "neofirm" thesis of buying outcomes rather than software seats, with evaluations replacing performance targets, sharpens how agent capability gets purchased.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Challenged</div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+     <div class="trend-criteria"><p>IBM's crash and the "first domino" framing around Oracle's debt-funded capex put the first serious question against the assumption that AI spending will keep compounding without a reckoning on returns. The trend still holds, but it faces a funding-discipline question it did not face yesterday.</p></div>
+    </div>
+
+    <div class="trend-item">
+     <span class="trend-status status-challenged">CHALLENGED</span>
+     <h3 class="trend-title">T-024: Public-DeFi Run Risk for Institutional Rails (WATCH &amp; PREPARE)</h3>
+     <div class="trend-criteria"><p>x402 routing agent payments through public stablecoin rails at industry scale raises the same run-risk question in a new place: institutional flows moving onto public chains before the guard-rails are proven.</p></div>
+    </div>
+
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part A: Weakened</div>
+    <div class="trend-unchanged-list">
+     No active trend meets the weakening bar this issue (no trend has gone three or more consecutive issues with zero expected evidence, and no core assumption was directly contradicted).
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Unchanged this window</div>
+
+    <div class="trend-unchanged-list">
+     No relevant new signal this issue: T-003 Post-Quantum Cryptographic Migration; T-004 Embedded Finance 2.0; T-005 Climate Risk Repricing; T-006 AI-Powered Military Operations; T-007 Private Credit Liquidity Crisis; T-008 AI Ethics as Commercial Differentiator; T-012 Materials Bottleneck (Copper/Rare Earth Supply Gap); T-013 AI Coding Tool Vertical Integration; T-015 AI-Powered Consumer Health Services; T-016 AI Agent Security Attack Surface; T-017 UK Regulatory Structural Reform; T-018 AI-Driven Workforce Restructuring; T-019 Branch Networks as AI Distribution Infrastructure; T-020 AI-Biology Convergence; T-022 Platform-Native Financial-Services Co-Brands at Scale; T-023 Bank-Domain Foundation Models as Competitive IP.
+    </div>
+   </div>
+
+   <div class="trend-block">
+    <div class="trend-block-title">Part B: Graduation candidates</div>
+
+    <div style="font-size:14px; color:#374151; line-height:1.6; margin-bottom:12px;">No new candidate meets the graduation threshold this issue. The strongest signals reinforce existing trends rather than introducing a novel cross-domain pattern: x402 sits inside Agentic Commerce Infrastructure, the IBM and Oracle strain inside AI Supplier Counterparty Risk and AI Capital Reallocation, and the New York moratorium inside the broader data-centre-and-power thread. One sub-theme is worth watching for divergence: local permitting and community backlash as a hard limit on AI infrastructure, currently spread across the climate and capital trends, could warrant its own entry if state-level moratoria spread. Reassess in 4 to 6 weeks.</div>
+   </div>
+
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: GBP/USD 1.3402; GBP/EUR 1.16 (14 July 2026 mid-market, carried into 15 July; 15 July spot 1.3388).</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #97 (Disruption Watch), 15 July 2026. Run type: NORMAL (gap 1 day). Primary window 2026-07-14T08:47:09Z to 2026-07-15T08:15:50Z.</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

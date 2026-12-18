@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Disruption Watch - Daily Briefing Issue #46 - 24 April 2026</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+ <style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-6 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-7 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-status.neutral {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+
+ <nav class="nav">
+  <div class="nav-inner">
+   <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+   <div class="nav-links">
+    <a href="foresight-engine.html">Foresight</a>
+    <a href="disruption-radar.html">Radar</a>
+    <a href="search.html">Search</a>
+   </div>
+   <span class="edition">Issue #46</span>
+  </div>
+ </nav>
+
+ <header>
+  <div class="header-date">24 April 2026</div>
+  <h1 class="header-title">Disruption Watch</h1>
+  <p class="header-subtitle">Strategic Daily Briefing: primary window 08:00 UTC 23 April to 08:00 UTC 24 April 2026</p>
+ </header>
+
+ <div class="three-things-callout">
+  <a href="three-things-latest.html">
+   <div class="tt-icon">3</div>
+   <div class="tt-text">
+    <div class="tt-label">Short of time? Read the three things you need to know today</div>
+    <div class="tt-sub">The 60-second version of this briefing</div>
+   </div>
+   <div class="tt-arrow">&#8594;</div>
+  </a>
+ </div>
+
+ <div class="ticker-container">
+  <div class="ticker-wrapper">
+   <span class="ticker-item digital-trust">Meta MCI logs keystrokes of 8,000 staff</span>
+   <span class="ticker-item ai-agents">xAI secures &pound;44.4B Cursor acquisition option (&pound;7.4B breakup fee)</span>
+   <span class="ticker-item ai-agents">Google Deep Research Max bundles PitchBook, S&amp;P, FactSet</span>
+   <span class="ticker-item ai-agents">Robinhood Ventures commits &pound;55.6M into OpenAI</span>
+   <span class="ticker-item digital-markets">FCA names 8 firms for AI Live Testing</span>
+   <span class="ticker-item business-finance">LendingClub rebrands to Happen Bank under US national charter</span>
+   <span class="ticker-item business-finance">Starling Bank confirms US launch</span>
+   <span class="ticker-item digital-trust">Florida AG opens criminal investigation of OpenAI</span>
+   <span class="ticker-item digital-trust">UAE bans WhatsApp for consumer and business use</span>
+   <span class="ticker-item consumer">Deezer: 75K AI tracks a day, 44% of uploads, 85% fraudulent</span>
+   <span class="ticker-item consumer">ReelShort and DramaBox clear &pound;963M in US 2025 revenue</span>
+   <span class="ticker-item business-finance">SECURE Data Act and GUARD Financial Data Act tabled</span>
+   <span class="ticker-item digital-trust">Meta MCI logs keystrokes of 8,000 staff</span>
+   <span class="ticker-item ai-agents">xAI secures &pound;44.4B Cursor acquisition option (&pound;7.4B breakup fee)</span>
+   <span class="ticker-item ai-agents">Google Deep Research Max bundles PitchBook, S&amp;P, FactSet</span>
+   <span class="ticker-item ai-agents">Robinhood Ventures commits &pound;55.6M into OpenAI</span>
+   <span class="ticker-item digital-markets">FCA names 8 firms for AI Live Testing</span>
+   <span class="ticker-item business-finance">LendingClub rebrands to Happen Bank under US national charter</span>
+   <span class="ticker-item business-finance">Starling Bank confirms US launch</span>
+   <span class="ticker-item digital-trust">Florida AG opens criminal investigation of OpenAI</span>
+   <span class="ticker-item digital-trust">UAE bans WhatsApp for consumer and business use</span>
+   <span class="ticker-item consumer">Deezer: 75K AI tracks a day, 44% of uploads, 85% fraudulent</span>
+   <span class="ticker-item consumer">ReelShort and DramaBox clear &pound;963M in US 2025 revenue</span>
+   <span class="ticker-item business-finance">SECURE Data Act and GUARD Financial Data Act tabled</span>
+  </div>
+ </div>
+
+ <main>
+
+  <section id="lead-signal" class="lead-signal">
+   <div class="lead-kicker">Lead Signal</div>
+   <h2 class="lead-headline">Anthropic Hits &pound;740B ($1 Trillion) Secondary Valuation Passing OpenAI, Meta Cuts 8,000 Jobs as Microsoft Offers 51-Year-First Voluntary Retirement, and Google Unveils TPU 8 Dual-Chip Agent Stack</h2>
+   <p class="lead-text">Anthropic has reached an implied &pound;740B ($1 trillion) secondary valuation on Forge Global, passing OpenAI at &pound;651B ($880B) and marking the first AI-lab secondary-trillion print. Meta has confirmed an approximately 8,000-role cut (10% of headcount) plus 6,000 unfilled positions, and Microsoft has opened the first voluntary retirement programme in its 51-year history for roughly 8,750 US staff. Google has unveiled eighth-generation TPU 8t training and TPU 8i inference silicon plus the Gemini Enterprise Agent Platform; OpenAI has launched Workspace Agents; Moonshot has released the Kimi K2.6 Agent Swarm. Six of twelve lenses are heating or hot, driven by AI-lab capitalisation, Fortune 100 workforce restructuring, and agent-era infrastructure reaching production.</p>
+  </section>
+
+  <section>
+   <h2 class="section-title">12 Strategic Lenses</h2>
+
+      <div id="lens-ai-agents" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag ai-agents">AI &amp; Agents</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The simultaneous arrival of a first-ever $1 trillion AI-lab secondary valuation, a hyperscaler agent-era silicon split, and two new production agent runtimes from independent labs represents an inflection in how frontier-AI capitalisation, infrastructure, and deployment are moving together rather than sequentially.</div>
+    <h3 class="lens-headline">Anthropic Passes OpenAI at &pound;740B ($1T) Secondary, Google Unveils TPU 8 Dual-Chip Agent Stack, and OpenAI Launches Workspace Agents Alongside Moonshot Kimi K2.6 Swarm</h3>
+    <div class="lens-body">
+     <p>Anthropic has reached an implied secondary-market valuation of approximately &pound;740B ($1 trillion) on Forge Global, passing OpenAI at around &pound;651B ($880B) and marking the first time any private AI lab has cleared the $1 trillion secondary threshold. The company closed a &pound;22.2B ($30B) Series G at a &pound;281B ($380B) primary valuation in February 2026 and has grown annualised revenue from &pound;6.7B ($9B) at end-2025 to &pound;22.2B ($30B) by March 2026, a 233% one-quarter jump driven primarily by Claude Code and enterprise API adoption. Google has unveiled eighth-generation TPUs split for the first time between training and inference: TPU 8t scales to 9,600 TPUs with 2 petabytes of shared high-bandwidth memory per superpod and delivers roughly 3x Ironwood throughput at 2x performance-per-watt; TPU 8i connects 1,152 TPUs per pod with 3x more on-chip SRAM for agent inference at scale. Google disclosed that 75% of new internal code is now AI-generated (up from 50% last autumn) and launched the Gemini Enterprise Agent Platform, alongside a multibillion-pound Google Cloud agreement with Thinking Machines Lab for Nvidia-powered infrastructure access.</p>
+     <p>OpenAI has launched Codex-powered Workspace Agents inside ChatGPT: shared, always-on bots with memory, connected-app access, Slack integration, and schedule-based triggers, pitched as an evolution of 2023 single-user GPTs. The same window surfaced a GPT-5.5 "SPUD" teaser, the free release of ChatGPT for Clinicians to verified physicians, the Privacy Filter open-weight redaction model, and reported talks to commit up to &pound;1.1B ($1.5B) into a private-equity joint venture. Moonshot AI released Kimi K2.6 Agent Swarm (300 sub-agents, 4,000 steps per session, 100+ files per run) and Alibaba Qwen open-sourced Qwen3.6-27B, a 27B model beating its own 397B predecessor on top coding benchmarks. Odyssey-2 Max landed as a 3x-larger world model topping physics benchmarks.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Anthropic secondary pass, Google TPU 8 split, and OpenAI-Moonshot-Alibaba agent-runtime releases together move the 2026 agent question from "which model wins" to "which agent runtime runs on which silicon inside which enterprise procurement envelope". Read for UK incumbent banks, the implied planning window for frontier-lab counterparty exposure and agent-runtime procurement is compressing onto a 2026 H2 cadence rather than a 2027 one, and the Anthropic-OpenAI secondary crossover reads as a candidate update to AI-supplier concentration scenarios.</div>
+    <div class="also-know" style="border-left-color:#4F46E5;">
+     <strong>Also know:</strong>
+     <ul><li>Anthropic's &pound;740B ($1T) Forge Global secondary is the first AI-lab private-market pass of that threshold and sits at roughly 2.6x the February &pound;281B primary Series G round rather than the much smaller typical secondary-to-primary discount</li><li>Google TPU 8t and 8i are the first generation to split training and inference silicon by product SKU and position the hyperscaler agent-era infrastructure stack alongside Nvidia Rubin and Axion CPUs via a deeper partnership</li><li>Moonshot Kimi K2.6 Agent Swarm at 300 sub-agents and 4,000 steps is the highest-disclosed parallel-agent session depth in an open release and extends the Moonshot K2.6 coding-frontier thread from Issue #44</li><li>Google Cloud's disclosed $240B agentic-workloads backlog is the first primary-window hyperscaler-agent-services order-book print at that order of magnitude and reframes the agent-procurement demand curve</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Anthropic &pound;740B ($1T) secondary valuation on Forge Global, The Next Web and TradingKey 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Google Cloud Next 2026: TPU 8t and TPU 8i, Gemini Enterprise Agent Platform, 75% AI-generated code, Sundar Pichai blog and Computer Weekly 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> OpenAI Workspace Agents in ChatGPT with Codex, Slack integration, and scheduling, OpenAI product blog and The Rundown AI 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Moonshot AI Kimi K2.6 Agent Swarm with 300 sub-agents and 4,000 steps, AI Valley 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Alibaba Qwen3.6-27B open-source release beating own 397B on coding benchmarks, The Rundown AI 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">6.</span> Thinking Machines Lab multibillion-pound Google Cloud agreement, Platformer 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-quantum" class="lens-section heat-5">
+    <div class="lens-header">
+     <span class="lens-tag quantum">Quantum &amp; Compute</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">No material new quantum-hardware or post-quantum-cryptography-deployment disclosures landed in the primary window; the classical-compute conversation is dominated by the Google TPU 8t and 8i training-inference split, while the cryptographic-agility planning horizon continues to operate against the Issue #44 Cloudflare 2029 reference.</div>
+    <h3 class="lens-headline">Google TPU 8 Training-Inference Split Becomes the Operating Reference as Cloudflare 2029 PQC Timeline Holds</h3>
+    <div class="lens-body">
+     <p>No material primary-window quantum-hardware or post-quantum-cryptography-deployment disclosures registered during the window. The classical-compute conversation is instead dominated by Google's eighth-generation TPU 8t and TPU 8i split (see AI and Agents), which separates training and inference silicon by product SKU for the first time at a hyperscaler. TPU 8t scales to 9,600 TPUs and 2 petabytes of shared high-bandwidth memory per superpod at approximately 3x Ironwood throughput and 2x performance-per-watt, while TPU 8i connects 1,152 TPUs per pod with 3x more on-chip SRAM optimised for parallel-agent inference at low latency. Anthropic's &pound;740B ($1T) secondary pass (see AI and Agents) sits alongside Amazon's 5 gigawatt Trainium2 and Trainium3 commitment (Issue #44) as a second demand-side anchor for 2026 to 2028 hyperscaler compute planning, and Thinking Machines Lab's multibillion-pound Google Cloud agreement adds a third named frontier-lab-to-hyperscaler compute contract.</p>
+     <p>The Cloudflare 2029 post-quantum-cryptography migration deadline and the Caltech-Oramatic 10,000-qubit RSA-2048 break calibration (both carried in Issue #44) remain the operating cryptographic-agility reference timeline against which 2026 planning cadence is being set. Primary-window reporting that insurers are capping AI-related liability cover (see Digital Trust) adds a risk-pricing texture to the same infrastructure conversation, placing a ceiling on the downside-transfer mechanism that has been quietly absorbing implementation risk.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Google TPU 8t and 8i split and the Anthropic &pound;740B secondary pass together reframe 2026 compute as two independent buy-side decisions: training silicon and inference silicon at different scales, price points, and refresh cycles. The absence of new primary-window quantum disclosures confirms that the cryptographic-agility planning window remains governed by the Cloudflare 2029 timeline and Caltech 10K-qubit calibration rather than by fresh research cadence.</div>
+    <div class="also-know" style="border-left-color:#7C3AED;">
+     <strong>Also know:</strong>
+     <ul><li>Google TPU 8t 9,600-TPU superpod with 2 petabytes shared high-bandwidth memory is the largest single-pod training capacity disclosed at a hyperscaler during the primary window and reshapes the training-capacity reference for 2026 H2</li><li>TPU 8i 1,152-TPU pod with 3x more on-chip SRAM is the first hyperscaler inference silicon positioned explicitly for parallel-agent workloads rather than general inference</li><li>Thinking Machines Lab's multibillion-pound Google Cloud agreement is the first primary-window named frontier-lab commercial compute commitment to a non-Microsoft hyperscaler and widens the counterparty picture beyond the AWS-Anthropic and Microsoft-OpenAI pairings</li><li>Primary-window reporting that insurers are capping AI-related liability adds a risk-pricing input to the same 2026 to 2028 compute-infrastructure conversation</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Google TPU 8t and TPU 8i eighth-generation silicon for training and inference, Sundar Pichai Google blog 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Anthropic &pound;740B ($1T) secondary valuation cross-reference, The Next Web 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Cloudflare 2029 PQC deadline and Caltech Oramatic 10K-qubit RSA break cross-reference, Issue #44</div>
+     <div class="footnote"><span class="fn-num">4.</span> Insurers capping AI liability payouts, FT via Platformer 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-digital-markets" class="lens-section heat-6">
+    <div class="lens-header">
+     <span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The arrival of the first FCA-registered sterling stablecoin on a Tier-1 global exchange, a primary-window scale disclosure from the largest open-banking platform operator, and the ACI Connetic launch across eight US networks represents a steady practice cadence across both the crypto-TradFi and open-banking rails.</div>
+    <h3 class="lens-headline">Coinbase Lists First FCA-Registered GBP Stablecoin tGBP as Mastercard Open Finance Now Spans 95% of US Deposits</h3>
+    <div class="lens-body">
+     <p>Coinbase has listed tGBP, the first FCA-registered fiat-backed sterling stablecoin, issued by BCP Technologies under the FCA regulatory sandbox with reserves held in cash and short-term UK government bonds on a 1 token to 1 pound basis across Ethereum, BNB Chain, Avalanche, Polygon, and Solana. The listing positions a pound-denominated stablecoin inside a Tier-1 global exchange for the first time and sits alongside HM Treasury's stablecoin legislation commitment (Issue #44) as the clearest primary signal to date that the UK supervised-digital-asset track is advancing on a retail and cross-border-payments cadence rather than an institutional-only one.</p>
+     <p>Mastercard has disclosed that its Open Finance platform now spans approximately 95% of US deposit accounts, all Australian banks, and nearly 3,000 European banks, handling more than 15 billion API calls globally per year; the platform's Account Owner Verification product delivered a &pound;74,000 ($100K) fraud-loss reduction inside three months for one named financial institution, and Saxo Bank disclosed a 26% funding-conversion-rate uplift after integrating the verification layer. UK open-banking active users passed 11 million as of early 2026 at a 26% year-on-year growth rate. ACI Worldwide launched ACI Connetic, a cloud-native clearing platform supporting stablecoin and tokenised-deposit capability across eight major US networks, positioning the incumbent payments-infrastructure vendor as an agent-era connective-tissue provider. The FCA AI Growth Lab AI Live Testing cohort of eight firms (Issue #45) remains the UK supervised-AI-in-markets context.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Coinbase tGBP listing, Mastercard Open Finance scale disclosure, and ACI Connetic launch together frame 2026 as the year the UK-regulated stablecoin rail, the incumbent open-banking rail, and the agent-era payments-clearing rail all reach commercial production at the same time. Read for UK incumbent banks, the implied planning window for sterling-stablecoin product response and open-banking identity-layer procurement is compressing on a 2026 H2 to 2027 H1 cadence.</div>
+    <div class="also-know" style="border-left-color:#059669;">
+     <strong>Also know:</strong>
+     <ul><li>tGBP is the first FCA-registered sterling stablecoin on a Tier-1 global exchange and reads as the most material new UK digital-assets product in the primary window</li><li>JPMorgan Chase and Plaid have struck a revised data-sharing deal carrying a pricing structure, signalling that US open banking is heading toward a paid-API-access model rather than the free-access norm codified in Europe</li><li>Mastercard Credit Intelligence for small-business lending (integrated with Open Finance) delivered a 26% funding-conversion-rate lift at Saxo Bank and sits naturally on an SME-credit watch list</li><li>The XRP Ledger is drawing named engagement from Mastercard, BlackRock, and Franklin Templeton around real-world-asset flows, extending the crypto-TradFi-convergence thread</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Coinbase lists tGBP first FCA-registered sterling stablecoin, Crowdfund Insider and Finextra 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Mastercard Open Finance platform scale and AOV fraud-reduction performance, Lex Fintech Blueprint 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> ACI Worldwide ACI Connetic clearing platform with stablecoin and tokenised-deposit support, LinkedIn FinTech primary-window 24 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> UK open-banking 11 million active users and 26% year-on-year growth, Lex Fintech Blueprint 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-digital-trust" class="lens-section heat-7">
+    <div class="lens-header">
+     <span class="lens-tag digital-trust">Digital Trust</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">7</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The contradiction between the public "safe release" narrative around frontier AI and the simultaneous arrival of an unauthorised-access leak, a congressional jailbroken-AI demonstration, and a disclosed 1,000-vulnerability AI-discovery capability at a Chinese security firm inverts the 2025 reading that model-deployment governance was keeping pace with capability.</div>
+    <h3 class="lens-headline">Anthropic Mythos Leaks to Discord Group Within Days as DHS Demos Jailbroken AI to Congress and Chinese Firm's AI Agent Finds 1,000 Zero-Days</h3>
+    <div class="lens-body">
+     <p>Anthropic's Mythos cybersecurity model, released earlier this month under Project Glasswing to a restricted set of partners and explicitly withheld from public release on safety grounds, has been accessed and used regularly by a private Discord group within days of launch via vendor credentials obtained through the Mercor breach and guessed deployment-URL naming patterns. The leak represents the first primary-window unauthorised-access event against a frontier model that prompted White House and allied emergency consultation at launch, and it lands in the same window that the US Department of Homeland Security hosted a closed-door demonstration to House lawmakers of jailbroken AI models with safety guardrails removed; the demonstration produced under three-second outputs covering how to kidnap a member of Congress and how to build a nuclear weapon, according to lawmakers who attended. Chinese cybersecurity firm 360 Digital Security has separately disclosed an AI agent that identified 1,000 previously unknown software vulnerabilities, the largest disclosed single-agent zero-day discovery volume to date.</p>
+     <p>The White House has accused China of "industrial-scale" theft of technology from US AI labs, an accusation that lands alongside Anthropic's &pound;1.2M ($1.6M) Q1 2026 lobbying spend passing OpenAI's &pound;740K ($1M) for the largest primary-window AI-lab lobbying quarter on record. Kalshi has suspended three Congressional candidates from Minnesota, Texas, and Virginia over prediction-market insider trading allegations, and Apple has patched a bug that had allowed police extraction of deleted iPhone and iPad messages. A "Third-Party Risk" essay carried in the primary window frames supply-chain, OAuth, and API-credential integrations as the dominant vendor-origin attack surface for 2026 enterprise-AI deployments.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Mythos leak, DHS jailbroken demonstration, and 360 Digital Security 1,000-zero-day disclosure together place 2026 as the year the frontier-AI safety envelope visibly fractures on three vectors at once: unauthorised access, weight-level jailbreaking, and AI-assisted offensive discovery at scale. Read for UK incumbent banks, the implied planning window for AI-vendor counterparty diligence and third-party-integration posture is compressing onto a 2026 H2 cadence and sits naturally on the AI-supplier-counterparty watchlist.</div>
+    <div class="also-know" style="border-left-color:#DC2626;">
+     <strong>Also know:</strong>
+     <ul><li>Mythos was explicitly withheld from public release under Project Glasswing on safety grounds and its first unauthorised-access event came from a private Discord group using leaked Mercor-breach credentials rather than a nation-state actor</li><li>DHS's demonstration to House members of jailbroken AI answering kidnap and nuclear-weapon questions in under three seconds is the first publicly reported US government briefing of its kind and reads as a candidate update to AI-misuse scenario planning</li><li>Anthropic's &pound;1.2M ($1.6M) and OpenAI's &pound;740K ($1M) Q1 2026 lobbying spends are the largest AI-lab lobbying-spend quarter on record and sit alongside the DEFIANCE Act and GUARD Financial Data Act trajectories (see Business Finance and Policy)</li><li>Apple's patched iPhone and iPad deleted-message extraction bug sits naturally on a device-forensics policy watch list and widens the device-credential attack-surface conversation alongside session-cookie and OAuth attack-surface framing</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Anthropic Mythos model unauthorised Discord access via Mercor-breach credentials, Bloomberg and The Rundown AI 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> DHS jailbroken AI demonstration to House lawmakers, POLITICO Digital Future Daily 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Chinese 360 Digital Security AI agent discovering 1,000 previously unknown vulnerabilities, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Anthropic &pound;1.2M and OpenAI &pound;740K Q1 2026 lobbying spends, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Apple iPhone and iPad deleted-message extraction bug patched, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">6.</span> Sofiane Mickael "Third-Party Risk" primary-window essay on OAuth, webhook, and API-credential attack surface, Sofiane Mickael 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-interface-spatial" class="lens-section heat-5">
+    <div class="lens-header">
+     <span class="lens-tag interface-spatial">Interface &amp; Spatial</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The primary-window Sony autonomous ping-pong milestone, the Tesla Optimus 10 million annual-output target disclosure, and the Figure output ramp to 150 units represent an incremental practice advance across the embodied-robotics and consumer-visual-interface surfaces rather than a spatial-hardware inflection.</div>
+    <h3 class="lens-headline">Sony Robot Beats Top Human Ping-Pong Players as Tesla Targets 10M Optimus and Figure Lifts Output to 150</h3>
+    <div class="lens-body">
+     <p>Sony AI's autonomous ping-pong robot has defeated several top-level human players in publicly disclosed matches, the first primary-window consumer-facing milestone in humanoid-adjacent sport-performance benchmarking and a continuation of the Tencent HY-World 2.0 and Foxconn humanoid-line threads (Issue #45). Tesla has disclosed a 10 million annual-unit Optimus production target in its most recent capacity-planning commentary, while Figure has lifted quarterly humanoid output to 150 units, the first primary-window named manufacturing-capacity step-up in the bipedal-robot category outside Foxconn. Google has extended Gemini's meeting-note-taking feature from Google Meet into in-person meetings, widening the ambient-capture surface for agent training data. X has launched Grok-powered Custom Timelines for Premium users across more than 75 topics, replacing the Communities feature and creating new ad inventory near the top of feeds.</p>
+     <p>Ideogram has released Custom Models allowing 15 to 100 user-supplied assets to fine-tune image-generation for on-brand output, and ChatGPT Images 2.0 with native multimodal output (Issue #45) remains the dominant consumer visual-interface anchor. Pangram's AI-detection tool has flagged alleged AI-assisted activity on the Pope's X account, adding a named high-profile detection event to the authenticity-tool track. Alibaba Qwen's open-source image pipeline and Odyssey-2 Max's 3x-larger physics-benchmark-topping world model add two adjacent primary-window visual-generation advances at the research tier, even as the consumer AR-headset and spatial-hardware-sovereignty tracks remain quiet. The headline that the physical-interface cadence is being set by software surfaces and embodied-robot manufacturing rather than by new AR glasses continues to hold.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Sony ping-pong milestone, Tesla 10M target, and Figure 150 output together extend the 2026 embodied-robot practice cadence into named performance and manufacturing benchmarks that are now quotable in capital-planning and workforce-policy conversations. Read for UK incumbent banks, the implied planning window for branch-and-operations robotics procurement remains on a 2027 to 2028 cadence rather than a 2026 one, but the manufacturing-output step-up shortens the runway.</div>
+    <div class="also-know" style="border-left-color:#0891B2;">
+     <strong>Also know:</strong>
+     <ul><li>Sony AI's autonomous ping-pong-robot human-beat result is the first primary-window disclosed consumer-facing sport-performance robot milestone and sits naturally on a humanoid-sport watch list</li><li>Tesla's 10 million Optimus annual-output target is the highest-disclosed humanoid production ambition and reads as a candidate update to humanoid-supply-chain scenario planning even before manufacturing ramp</li><li>Figure's output jump to 150 humanoid units is the first non-Foxconn primary-window manufacturing-capacity disclosure in the category and positions Figure as a named secondary producer</li><li>Google Gemini meeting-note extension from Google Meet into in-person meetings widens the ambient-capture surface for agent training data and convergent with the Meta MCI behavioural-telemetry thread (see Workforce and Talent)</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Sony AI autonomous ping-pong robot human-beat result, Reuters via AI Valley 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Tesla 10M Optimus annual-output target and Figure quarterly output to 150, Robotics Herald 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> X Grok-powered Custom Timelines for Premium users, TechCrunch via AI Valley 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Ideogram Custom Models for fine-tuned image generation, The Rundown AI 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Google Gemini meeting-note extension from Meet to in-person meetings, The Diff 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-bio-human" class="lens-section heat-5">
+    <div class="lens-header">
+     <span class="lens-tag bio-human">Bio-Human</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The combination of the first FDA gene-therapy approval for hearing restoration and the free release of a clinician-specific ChatGPT surface represents an incremental practice advance across the therapeutics and clinical-decision-support surfaces rather than a bio-human inflection.</div>
+    <h3 class="lens-headline">FDA Approves First Gene Therapy for Restoring Hearing as ChatGPT for Clinicians Goes Free for Verified Physicians</h3>
+    <div class="lens-body">
+     <p>The US Food and Drug Administration has approved the first-ever gene therapy for restoring hearing in patients with specific forms of inherited sensorineural loss, the first primary-window FDA approval of a hearing-specific gene-therapy product and the clearest clinical-practice advance in the sensory-restoration category during the window. The approval arrives at a moment when sensory-restoration categories are moving from research-stage trials into named reimbursement conversations, and it sits naturally alongside the Enveda Biosciences pharma-search-engine framing (Issue #44) as part of a broader genomic-medicine practice cadence. OpenAI has released ChatGPT for Clinicians free to any verified physician, positioning a clinician-specific AI surface inside the free tier for the first time and extending the consumer-to-clinical diffusion thread; the move converts a premium-tier offering into a verified-professional gateway product and reads as a deliberate distribution play rather than a marketing gesture.</p>
+     <p>Enveda's &pound;274M ($370M) total capital, 18-candidate pipeline at approximately &pound;540K ($0.74M) per candidate (Issue #44) remains the operating bio-AI reference data point, and OpenAI's GPT-Rosalind and Amazon Bio Discovery cross-references (also Issue #44) remain the complementary screening-toolchain anchors. Mercor, the San Francisco startup recruiting doctors, lawyers, and journalists to train AI systems for white-collar replacement (see Workforce and Talent), has emerged as a primary-window bio-human-adjacent signal on clinician-as-training-data economics, with physician contractors accepting ten-hour Mercor shifts on days off from sixty-hour hospital weeks as a candidate early indicator of professional labour-contract reshaping inside healthcare.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The FDA hearing gene-therapy approval and free ChatGPT for Clinicians release together move the 2026 bio-human reading toward two parallel practice tracks: structural genomic-medicine approval cadence and structural clinician-AI-assistance diffusion. Read for UK incumbent banks, the implied planning window for health-insurance and private-wealth-health product integration sits on a 2026-27 cadence around genomic-therapy reimbursement and clinician-AI-assistance regulatory guidance.</div>
+    <div class="also-know" style="border-left-color:#DB2777;">
+     <strong>Also know:</strong>
+     <ul><li>The FDA hearing gene-therapy approval is the first primary-window FDA sensory-restoration gene-therapy approval and opens a new reimbursement-policy conversation for UK health-insurance underwriters</li><li>ChatGPT for Clinicians free to verified physicians is the first free-tier clinician-specific OpenAI surface and sits naturally on a clinical-adoption-velocity watch list</li><li>Enveda Biosciences &pound;274M pharma-search-engine unit-economics reference (Issue #44) remains operative and is not further advanced in the primary window</li><li>Mercor clinician-training-data economics at approximately &pound;67 ($90) per hour add a primary-window qualitative signal on the rate at which professional expertise is being converted into AI training data</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> FDA first gene-therapy approval for restoring hearing, POLITICO Digital Future Daily 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> ChatGPT for Clinicians free release to verified physicians, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Mercor clinician-training-data economics cross-reference, Afterschool 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Enveda Biosciences pharma-search-engine reference cross-reference, Issue #44</div>
+    </div>
+   </div>
+   <div id="lens-business-finance" class="lens-section heat-6">
+    <div class="lens-header">
+     <span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The combination of an unprecedented incumbent-tech voluntary retirement programme, a structural hyperscaler capex guide range, and a new cross-asset-class OpenAI capital deployment represents a practice cadence across the incumbent-tech, hyperscaler-AI, and frontier-lab-capital tracks.</div>
+    <h3 class="lens-headline">Microsoft Opens First Voluntary Retirement in 51 Years for 8,750 US Staff, Meta Guides &pound;85B to &pound;100B Capex, and OpenAI Eyes &pound;1.1B PE Joint Venture</h3>
+    <div class="lens-body">
+     <p>Microsoft has opened the first voluntary retirement programme in its 51-year history, covering approximately 8,750 US employees at Level 67 and below whose age plus years of service totals at least 70, roughly 7% of the 125,000-person US workforce. Notification lands in early May with a 30-day decision window, with package details disclosed at notification and no restrictions on subsequent employment (see Workforce and Talent). Meta's confirmed 10% headcount reduction (see Workforce and Talent) arrives alongside a 2026 capital-expenditure guide of &pound;85B to &pound;100B ($115B to $135B) and total-expense guide of &pound;120B to &pound;125B ($162B to $169B), positioning Meta's 2026 AI infrastructure spend at the upper end of Fortune 100 commitments.</p>
+     <p>OpenAI is reportedly in talks to commit up to &pound;1.1B ($1.5B) into a private-equity joint venture, the first primary-window cross-asset-class capital deployment from the lab. Robinhood Markets has secured in-principle approval for a Singapore brokerage licence, extending the neobroker-cross-border expansion pattern observed alongside Starling's US launch (Issue #45). Revolut has confirmed a 2.5 million Portuguese-user target by 2026 and surpassing CGD "in the coming years", plus an ultra-premium tier launched in New Zealand above the existing Plus, Premium, and Metal tiers. Repay has received a &pound;740M ($1B) takeover approach from Forager Capital Management, the first primary-window named US-payments-processor takeover attempt at that scale. Backbase has launched the AI-Native Banking OS, positioning agentic-banking as a defined category with a "Unified Frontline" operating-model framing. CloudWalk has raised R$5.5 billion (approximately &pound;740M) in a new funding round to expand Brazilian SME credit access.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Microsoft 51-year-first voluntary retirement, Meta &pound;100B capex guide, and OpenAI private-equity joint-venture talks together place 2026 as the year incumbent-tech cost structure, hyperscaler AI infrastructure, and frontier-lab capital deployment all enter a new phase at the same time. Read for UK incumbent banks, the implied planning window for senior-workforce reshaping and for AI-infrastructure supplier-counterparty review is compressing onto a 2026 H2 cadence.</div>
+    <div class="also-know" style="border-left-color:#EA580C;">
+     <strong>Also know:</strong>
+     <ul><li>Microsoft's first voluntary retirement in 51 years covering approximately 8,750 US staff is the most material primary-window incumbent-tech cost-structure disclosure and reads as a candidate update to incumbent-bank senior-workforce-reshaping scenarios</li><li>Meta's &pound;85B to &pound;100B capex guide for 2026 is the upper end of disclosed Fortune 100 AI-infrastructure commitments and widens the hyperscaler capex picture alongside Amazon 5GW Trainium build (Issue #44)</li><li>Backbase AI-Native Banking OS "Unified Frontline" positioning is the first primary-window named banking-platform-vendor agentic-banking product category launch and sits naturally on a core-banking-procurement watch list</li><li>Repay's &pound;740M takeover approach is the first primary-window US-payments-processor takeover bid at that scale and extends the payments-consolidation thread observed with dLocal-Damisa (Issue #45)</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Microsoft first voluntary retirement programme covering approximately 8,750 US staff at Level 67 and below, Bloomberg and CNBC 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Meta 2026 &pound;85B to &pound;100B capex and &pound;120B to &pound;125B total-expense guide, Variety and Boston.com 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> OpenAI reportedly in talks on &pound;1.1B private-equity joint venture, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Robinhood Markets in-principle Singapore brokerage approval, LinkedIn FinTech Fanatic 24 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Revolut 2.5M Portugal target and New Zealand ultra-premium tier, LinkedIn FinTech Fanatic 24 April 2026</div>
+     <div class="footnote"><span class="fn-num">6.</span> Repay &pound;740M takeover approach from Forager Capital, LinkedIn FinTech Fanatic 24 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-consumer" class="lens-section heat-6">
+    <div class="lens-header">
+     <span class="lens-tag consumer">Consumer</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-heating">HEATING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar heating">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">6</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The combination of the first FCA-registered sterling-stablecoin consumer product, a primary-window qualitative Gen Z status-good reading, and an underground-party cultural thread smashing a cardboard "data centre" at 1 a.m. represents a maturing consumer practice cadence across agent-era payments, status-good signalling, and AI-backlash cultural formation.</div>
+    <h3 class="lens-headline">Coinbase Debuts tGBP to UK Consumers as Gen Z Status Signalling Centres on Starbucks Strawberry Acai and Phone-Free Parties Smash Cardboard "Data Centers"</h3>
+    <div class="lens-body">
+     <p>Coinbase has listed tGBP (see Digital Markets and Assets), the first FCA-registered fiat-backed sterling stablecoin, bringing a pound-denominated on-chain consumer product inside a Tier-1 global exchange for the first time. A primary-window cultural essay tracks the Starbucks strawberry acai lemonade refresher's rise as the "allowance-draining status symbol of New York's teen elite", with 14-year-olds telling reporters "when you have a Starbucks cup, people look up to you" and a West Village mother describing the drink as "the must-have accessory". A separate primary-window cultural thread tracks the proliferation of underground phone-free parties across Brooklyn: Andrew Yang's phone-free events have drawn more than 1,600 RSVPs, clubs including Nowadays, Elsewhere, and Basement have adopted camera stickers or outright phone bans, and a recent East Williamsburg event staged a "data-harvesting Justice AI" megaphone bit and a somatic ritual in which attendees smashed a cardboard data centre on the dance floor at 1 a.m.</p>
+     <p>Mercor, the &pound;7.4B ($10B) white-collar-training startup, is paying contractors including doctors, lawyers, and journalists more than &pound;1.5M ($2M) per day at approximately &pound;67 ($90) per hour to train AI replacements; 42% of recent US college graduates are underemployed and 54% of US workers report significant job-insecurity stress (see Workforce and Talent for the labour framing). Bumble has become the first tech company to endorse the DEFIANCE Act, targeting nonconsensual-deepfake civil remedies (see Geopolitical Realignment). Spotify has become available inside Claude for personalised recommendations, the first Anthropic-delivered consumer streaming integration. Substack has introduced new translation features and Beehiiv has rolled out webinars, AI analytics, metered paywalls, and paid trials across the creator-platform stack. The Deezer 75K-AI-tracks-a-day and 44% upload-share disclosure (Issue #45) remains the dominant creator-economy-integrity anchor.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The tGBP debut, Strawberry Acai status-good reading, and phone-free-party cultural thread together move the 2026 consumer reading toward parallel tracks: agent-era payments reaching the retail surface, status-good signalling returning to the analog-heritage register, and AI-backlash cultural formation entering ritual behaviour. Read for UK incumbent banks, the implied planning window for consumer-facing digital-assets product response and customer-trust posture sits on a 2026 H2 cadence.</div>
+    <div class="also-know" style="border-left-color:#0D9488;">
+     <strong>Also know:</strong>
+     <ul><li>tGBP is the first FCA-registered sterling stablecoin on a Tier-1 global exchange and reads as the first primary-window consumer-facing sterling on-chain product</li><li>The Strawberry Acai status-good reading carries the first primary-window elite-teen signalling thread and sits adjacent to the Pub Ponytails cluster (Issue #45) as continuing analog-heritage texture</li><li>Andrew Yang's phone-free-party 1,600 RSVP number and the cardboard-data-centre smashing ritual are the first primary-window symbolic AI-backlash cultural events and sit naturally on a consumer-sentiment watch list</li><li>Bumble becoming the first tech endorser of the DEFIANCE Act extends the platform-company consumer-safety political-engagement pattern and sits alongside Mastercard's AOV identity-layer framing</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Coinbase tGBP FCA-registered sterling-stablecoin consumer launch, Finextra and Crowdfund Insider 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Afterschool "Strawberry Acai Posses" essay on Starbucks teen-status-good signalling, Afterschool 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Afterschool phone-free-party reporting with Andrew Yang 1,600 RSVPs and cardboard-data-centre ritual, Afterschool 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Mercor white-collar AI-training contractor economics, Afterschool 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-left-field" class="lens-section heat-5">
+    <div class="lens-header">
+     <span class="lens-tag left-field">Left Field</span>
+     <span class="cipher-tag"><span class="cipher-icon">R</span> Rarity</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The primary-window underground phone-free-party somatic-ritual cluster, the AI-detection hit on a named public figure's X account, and the Sony autonomous ping-pong milestone together surface a rarity cluster around AI-backlash cultural formation and authenticity-verification anxiety that does not map cleanly onto any established lens.</div>
+    <h3 class="lens-headline">Phone-Free Parties Smash Cardboard "Data Centers" at 1 a.m. as Pangram Flags AI-Assisted Activity on the Pope's X Account</h3>
+    <div class="lens-body">
+     <p>The primary-window cultural reporting on underground phone-free parties across Brooklyn, Los Angeles, and beyond surfaces a rarity cluster (see Consumer for the primary reading): attendees smashing a cardboard "data centre" on the dance floor at 1 a.m., a somatic ritual with facilitators announcing that the mobile phone was the first piece of technology owned in a generation while the room places hands on hearts, megaphone bits mocking a fictional data-harvesting "Justice AI" startup, and Andrew Yang's phone-free events drawing more than 1,600 RSVPs. Pangram's AI-detection tool has separately flagged alleged AI-assisted activity on the Pope's X account, the first primary-window named-public-figure authenticity-tool hit and a candidate precedent for adversarial-detection-to-named-individual disputes.</p>
+     <p>Sony AI's autonomous ping-pong robot human-beat result (see Interface and Spatial) sits as the primary-window quantitative anchor for the "machines out-perform humans in visible consumer-facing domains" thread. The Strawberry Acai teen-elite cultural reading and the Chicken Caesar Wrap millennial-nostalgia thread surface adjacent consumer-cultural texture that sits alongside the Pub Ponytails cluster (Issue #45) as a continuing hedge against AI-mediated uniformity. Kalshi's suspension of three Congressional candidates over prediction-market insider-trading allegations (see Digital Trust) adds an unexpected governance-insider-trading angle to the window's rarity threads. A cluster of Brooklyn and LA party-goers handing their phones to organisers before entering, then participating in a somatic ritual that names the mobile device as an emotional artefact rather than a neutral tool, is qualitatively different from a generic "digital detox" narrative and sits naturally on a cultural-anthropology-of-AI watch list.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The cardboard-data-centre-smashing ritual, the Pangram Pope-account AI-detection hit, and the Sony ping-pong robot together surface a rarity cluster that reads as the first primary-window symbolic AI-backlash cultural cadence outside the conventional privacy-and-workforce frames. The implied planning window for UK consumer-facing retail, entertainment, and private-banking product lines is on a 2026-27 cadence around analog-heritage product responses.</div>
+    <div class="also-know" style="border-left-color:#D97706;">
+     <strong>Also know:</strong>
+     <ul><li>Phone-free parties with cardboard-data-centre-smashing rituals are the first primary-window symbolic AI-backlash cultural events and carry qualitative evidence that consumer AI exhaustion is starting to produce ritual behaviour rather than just commentary</li><li>Pangram's Pope-X-account AI-detection hit is the first primary-window named-public-figure authenticity-tool flag and sits naturally on an authenticity-verification watch list</li><li>The Chicken Caesar Wrap millennial nostalgia thread adds qualitative evidence that the same cohort hit by 2008 financial crisis is using analog-era consumer signalling as emotional infrastructure</li><li>D4vd's Discord-server fan-investigation culture around the "d4vdverse" cinematic-universe framing adds a cautionary reading on fan-built narrative as evidence in high-profile criminal cases</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Afterschool underground phone-free-party reporting with cardboard-data-centre ritual, Afterschool 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Pangram AI-detection flag on the Pope's X account, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Sony AI autonomous ping-pong-robot human-beat cross-reference, AI Valley 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Afterschool Chicken Caesar Wrap millennial-nostalgia essay cross-reference, Afterschool 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-climate" class="lens-section heat-4">
+    <div class="lens-header">
+     <span class="lens-tag climate-energy">Climate &amp; Energy Transition</span>
+     <span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+     <span class="zeitgeist-status status-dormant">DORMANT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">4</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The primary-window disclosure that new gas-fired projects linked to 11 US data centres could out-emit entire countries, Brazilian environmentalist resistance to a &pound;7B ($9.5B) TikTok data-centre build, and Apple and Amazon pushing back on tighter emissions-reporting rules extend the Issue #44 UK-electricity-versus-hyperscaler-capex contradiction into a sharpened US-state and emerging-markets policy cadence.</div>
+    <h3 class="lens-headline">11 US Data-Centre Gas Projects Out-Emit Entire Countries as Brazil Pushes Back on TikTok's &pound;7B Bahia Build</h3>
+    <div class="lens-body">
+     <p>A primary-window review has found that new gas projects linked to 11 US data centres could generate more greenhouse-gas emissions than several entire countries, the most concrete primary-window data-centre-emissions footprint disclosure in the US policy conversation. Brazilian environmentalists are actively pushing back on TikTok's planned &pound;7B ($9.5B) Bahia-coast data-centre build, the first primary-window named emerging-markets data-centre community-resistance event at that scale. Apple and Amazon are jointly pushing back on tightening US emissions-reporting rules, and Microsoft appears to be quietly scaling back its carbon-removal commitments, the clearest primary-window signal that Big Tech climate stance is retreating on a structural rather than tactical cadence.</p>
+     <p>The Britanomics UK-highest-global-electricity-prices reading and Ed Zitron's &pound;328B ($444B) hyperscaler-datacentre capex critique (both Issue #44) remain the operating 2026 Climate-Energy-versus-AI-infrastructure contradiction. Amazon's 5 gigawatt Trainium2 and Trainium3 build (Issue #44) remains the hyperscaler-scale commitment on the other side of the same tension.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The 11-US-data-centre emissions finding, Brazil TikTok pushback, and Big Tech emissions-reporting retreat together confirm 2026 as the year hyperscaler AI capex, sovereign data-sovereignty policy, and corporate climate commitments collide in multiple jurisdictions simultaneously. Read for UK-connected institutions, the signal remains on a utilities-and-industrial watch list on a 2026-28 cadence, with the Brazil data-centre angle extending the geography of the contradiction.</div>
+    <div class="also-know" style="border-left-color:#16a34a;">
+     <strong>Also know:</strong>
+     <ul><li>The 11-US-data-centre gas-project emissions finding is the first primary-window concrete footprint disclosure at that aggregation and reads as a candidate update to climate-risk-repricing scenarios for hyperscaler commercial-paper exposure</li><li>Brazil's TikTok &pound;7B Bahia data-centre resistance is the first primary-window named emerging-markets data-centre community-pushback event at that scale and sits alongside Maine's earlier siting-ban precedent</li><li>Apple and Amazon's joint pushback on emissions-reporting rules is the first primary-window coordinated Big Tech climate-disclosure retreat and sits naturally on a climate-accountability watch list</li><li>Microsoft's apparent pullback from carbon-removal commitments extends the corporate-climate-retreat thread and sits alongside the Meta &pound;85B to &pound;100B capex guide as an implicit emissions-growth input</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> 11 US data-centre gas projects with country-level greenhouse-gas emissions, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Brazil environmentalist pushback on TikTok &pound;7B Bahia data-centre build, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Apple and Amazon pushing back on US emissions-reporting rules, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Microsoft apparent carbon-removal-commitment retreat, Platformer 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-geopolitical" class="lens-section heat-5">
+    <div class="lens-header">
+     <span class="lens-tag geopolitical">Geopolitical Realignment</span>
+     <span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+     <span class="zeitgeist-status status-cooling">COOLING</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar" style="height:16px"></div>
+       <div class="bar" style="height:18px"></div>
+       <div class="bar" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">5</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The combination of a White House accusation of industrial-scale AI theft by China, a congressional jailbroken-AI demonstration, a Turkish statutory social-media-age restriction, and the first tech-company endorsement of a nonconsensual-deepfake civil-remedy bill represents a widening geopolitical and sovereign-platform-governance practice cadence rather than a single inflection.</div>
+    <h3 class="lens-headline">White House Accuses China of Industrial-Scale AI Theft as DHS Briefs Congress on Jailbroken Models, Turkey Restricts Under-15 Social Media, and Bumble Backs DEFIANCE Act</h3>
+    <div class="lens-body">
+     <p>The White House has accused China of "industrial-scale" theft of technology from US AI labs, the clearest primary-window US federal posture on AI-industrial-espionage and a direct counterweight to the continuing US-China technology trade tension. The US Department of Homeland Security has separately briefed House lawmakers behind closed doors on jailbroken AI models with safety guardrails removed (see Digital Trust), the first primary-window congressional demonstration of weight-level model jailbreaking at that audience level. Chinese cybersecurity firm 360 Digital Security's AI agent that has discovered 1,000 previously unknown vulnerabilities (see Digital Trust) sits on the other side of the same AI-offensive-capability conversation.</p>
+     <p>Turkey has passed legislation restricting social-media access for users under 15, the first primary-window named-sovereign statutory social-media-age restriction in a major market during the window, and Los Angeles has become the first major US school district to restrict student laptop and tablet use in classrooms. Bumble has become the first tech company to endorse the DEFIANCE Act, the Senate-passed nonconsensual-deepfake civil-remedy bill now being pushed through the House by Representatives Alexandria Ocasio-Cortez and Laurel Lee. The US Robotics industry has formally asked the House Science, Space, and Technology Committee for a national strategy to counter Chinese manufacturing dominance, with printed-circuit-board and motor-and-gear onshoring explicitly named. Peter Mandelson allegations reporting surfaced in the primary-window FT coverage adds a UK political-texture note against the current Westminster cycle.</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The White House China-AI-theft accusation, DHS jailbroken-AI briefing, Turkey under-15 social-media restriction, and Bumble DEFIANCE endorsement together place 2026 as a year in which sovereign-AI-industrial-espionage posture, legislative-age-gating, and platform-safety political engagement move together. Read for UK-linked institutions, the implied planning window for geopolitical-AI-risk-adjusted product design sits on a 2026-27 cadence.</div>
+    <div class="also-know" style="border-left-color:#7c3aed;">
+     <strong>Also know:</strong>
+     <ul><li>The White House accusation lands alongside a Chinese cybersecurity firm's disclosed 1,000-zero-day AI-agent result and widens the counterparty-risk conversation beyond trade-tariff and chip-ban framing into offensive-capability attribution</li><li>Turkey's under-15 social-media access restriction is the first primary-window named-sovereign statutory age-gating event in the window and sits alongside Baroness Jacqui Smith's UK statutory school phone-ban amendment (Issue #44)</li><li>The LA laptop-and-tablet-in-classroom restriction is the first primary-window major US school-district named device-ban event and sits naturally on a consumer-device-exposure watch list</li><li>The US Robotics industry's request for a national strategy with named PCB and motor-and-gear onshoring priorities is the first primary-window industry-led US-robotics industrial-policy proposal and sits alongside the Foxconn humanoid expansion thread (Issue #45)</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> White House accusation of "industrial-scale" China AI-lab technology theft, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> DHS jailbroken-AI model demonstration to House lawmakers, POLITICO Digital Future Daily 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Turkey under-15 social-media access restriction legislation, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> LA school-district laptop-and-tablet classroom restriction, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Bumble DEFIANCE Act endorsement, POLITICO Digital Future Daily 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">6.</span> US Robotics industry House Science Committee hearing with PCB and motor-gear onshoring request, POLITICO Digital Future Daily 23 April 2026</div>
+    </div>
+   </div>
+   <div id="lens-workforce" class="lens-section heat-8">
+    <div class="lens-header">
+     <span class="lens-tag workforce-talent">Workforce &amp; Talent</span>
+     <span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+     <span class="zeitgeist-status status-hot">HOT</span>
+     <div class="lens-score-badge">
+      <div class="signal-bar hot">
+       <div class="bar active" style="height:6px"></div>
+       <div class="bar active" style="height:8px"></div>
+       <div class="bar active" style="height:10px"></div>
+       <div class="bar active" style="height:12px"></div>
+       <div class="bar active" style="height:14px"></div>
+       <div class="bar active" style="height:16px"></div>
+       <div class="bar active" style="height:18px"></div>
+       <div class="bar active" style="height:20px"></div>
+       <div class="bar" style="height:22px"></div>
+       <div class="bar" style="height:24px"></div>
+      </div>
+      <div class="lens-score-number">8</div>
+      <div class="lens-score-label">/ 10</div>
+     </div>
+    </div>
+    <div class="cipher-rationale">The same-day confirmation of a 10% headcount reduction at Meta, the first voluntary retirement programme in Microsoft's 51-year history, and the primary-window disclosure that Mercor is paying professional contractors more than &pound;1.5M ($2M) per day to train AI replacements represents an inflection in the 2026 white-collar workforce contract rather than an incremental practice cadence.</div>
+    <h3 class="lens-headline">Meta Cuts 10% (8,000 Roles) as Microsoft Opens First Voluntary Retirement in 51 Years for 8,750 US Staff, and Mercor Pays Doctors and Lawyers &pound;67/hr to Train Their Replacements</h3>
+    <div class="lens-body">
+     <p>Meta has confirmed a 10% headcount reduction of approximately 8,000 roles effective in the third week of May, plus roughly 6,000 open positions that will not be filled, with US workers receiving 16 weeks base pay plus two weeks per year of service plus 18 months of health coverage; 2026 capital expenditure is guided to &pound;85B to &pound;100B ($115B to $135B) and total expenses to &pound;120B to &pound;125B ($162B to $169B). CTO Andrew Bosworth's internal memo on the Model Capability Initiative (MCI) behavioural-telemetry programme (first carried in Issue #45) has been expanded in the primary window: MCI captures mouse movements, clicks, keystrokes, and screen snapshots on US employee laptops with no opt-out, with Bosworth describing a future in which agents "primarily do the work" and employees "direct, review and help improve"; Meta paid &pound;10.6B ($14.3B) in June 2025 for a 49% stake in Scale AI, installing Alexandr Wang as the superintelligence-team lead.</p>
+     <p>Microsoft has opened the first voluntary retirement programme in its 51-year history, covering approximately 8,750 US employees (Level 67 and below, age plus years of service at least 70), notification in early May with a 30-day decision window, no restriction on subsequent employment (see Business Finance and Policy). Mercor has emerged as the primary-window named white-collar-training platform of record: three early-20s Thiel-Fellow co-founders are paper-billionaires (subject to a &pound;7.4B ($10B) lawsuit filed a day before the primary window), paying tens of thousands of doctors, lawyers, bankers, and journalists more than &pound;1.5M ($2M) per day at an average &pound;67 ($90) per hour, against a backdrop in which 42% of recent US college graduates are underemployed and 54% of US workers report significant job-insecurity stress. Veeva's reply-brief filing against Epic in Wisconsin on restrictive-covenant enforceability (§ 103.465) lands as a first primary-window US-healthcare-restrictive-covenant legal challenge (see Digital Markets and Assets for cross-reference on legal-tech framing).</p>
+    </div>
+    <div class="lens-so-what"><strong>So what:</strong> The Meta 10% cut, Microsoft 51-year-first voluntary retirement, and Mercor white-collar-training economics together mark an inflection point: incumbent-tech labour reduction, structural senior-cohort retirement, and AI-training-data contractor economics are moving in the same direction at the same time. Read for UK incumbent banks, the implied planning window for senior-workforce reshaping, for AI-training-exposure labour-contract review, and for graduate-pipeline recalibration is compressing onto a 2026 cadence rather than a 2027-28 one.</div>
+    <div class="also-know" style="border-left-color:#be185d;">
+     <strong>Also know:</strong>
+     <ul><li>The Bosworth internal memo framing agents "primarily doing the work" while employees "direct, review and help improve" is the first primary-window public articulation of a Fortune 100 employer-employee AI-era operating model and reads as a candidate cultural reference point for sector-wide workforce-policy dialogue</li><li>Microsoft's first voluntary retirement in 51 years at Level 67 and below with age-plus-service at or above 70 is the most material primary-window incumbent-tech senior-workforce-reshaping event and carries no subsequent-employment restriction</li><li>Mercor's &pound;1.5M-plus daily payout at &pound;67 per hour to professional contractors is the first primary-window quantified white-collar-training-data economics disclosure and widens the labour-contract conversation beyond content-moderation and data-labelling framing</li><li>Veeva's Wisconsin reply-brief against Epic's restrictive-covenants under § 103.465 is the first primary-window third-party challenge to an incumbent's employment-contract stack and sits naturally on an incumbent-restrictive-covenant watch list</li></ul>
+    </div>
+    <div class="lens-footnotes">
+     <div class="footnote"><span class="fn-num">1.</span> Meta 10% headcount reduction and &pound;85B to &pound;100B 2026 capex guide, Bloomberg, Variety, and TechCrunch 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">2.</span> Microsoft 51-year-first voluntary retirement covering approximately 8,750 US staff, Bloomberg and CNBC 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">3.</span> Mercor white-collar AI-training economics and co-founder paper-billionaire status, Afterschool 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">4.</span> Meta MCI Bosworth internal memo and Scale AI &pound;10.6B stake cross-reference, Platformer 23 April 2026</div>
+     <div class="footnote"><span class="fn-num">5.</span> Veeva v Epic Wisconsin reply brief on restrictive-covenant enforceability, Health API Guy 23 April 2026</div>
+    </div>
+   </div>
+     </section>
+  <section>
+   <h2 class="section-title">15 Key Data Points</h2>
+   <div class="data-points-grid">
+    <div class="data-point">
+     <div class="data-point-value">&pound;740B</div>
+     <div class="data-point-label">Anthropic implied secondary-market valuation on Forge Global (~$1T)</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;651B</div>
+     <div class="data-point-label">OpenAI implied secondary-market valuation on Forge Global (~$880B)</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">233%</div>
+     <div class="data-point-label">Anthropic annualised-revenue growth Q4 2025 to Q1 2026</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">8,000</div>
+     <div class="data-point-label">Meta US roles cut in 10% headcount reduction effective 20 May</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">6,000</div>
+     <div class="data-point-label">Meta open positions left unfilled alongside the 10% reduction</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">&pound;85B to &pound;100B</div>
+     <div class="data-point-label">Meta 2026 capital-expenditure guide ($115B to $135B)</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">8,750</div>
+     <div class="data-point-label">Microsoft US staff eligible for first voluntary retirement in 51 years (~7%)</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">9,600</div>
+     <div class="data-point-label">TPUs per Google TPU 8t training superpod</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">1,152</div>
+     <div class="data-point-label">TPUs per Google TPU 8i inference pod with 3x on-chip SRAM</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">75%</div>
+     <div class="data-point-label">Google internal new-code share now AI-generated (up from 50% last autumn)</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">300</div>
+     <div class="data-point-label">Moonshot Kimi K2.6 Agent Swarm parallel sub-agents per session</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">1,000</div>
+     <div class="data-point-label">Chinese 360 Digital Security AI agent previously-unknown vulnerabilities discovered</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">11</div>
+     <div class="data-point-label">US data-centre gas projects projected to exceed country-level GHG emissions</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">1,600</div>
+     <div class="data-point-label">RSVPs for Andrew Yang underground phone-free parties</div>
+    </div>
+    <div class="data-point">
+     <div class="data-point-value">1.35</div>
+     <div class="data-point-label">GBP/USD reference rate applied across &pound; conversions, 08:00 UTC 24 April 2026</div>
+    </div>
+   </div>
+  </section>
+  <section class="keep-eye-section">
+   <h2 class="section-title">Keep An Eye On</h2>
+   <ul class="keep-eye-list">
+    <li class="keep-eye-item"><strong>FCA AI Live Testing Cohort Outputs (May to August):</strong> Watch for the first named findings from the eight-firm AI Live Testing cohort under the AI Growth Lab. The cohort is the largest regulator-supervised AI sandbox to date in the UK and the findings will shape how 2026-27 supervisory expectations for model deployment are set across UK-regulated firms.</li>
+    <li class="keep-eye-item"><strong>Meta MCI Keystroke-Logging Replication Risk (May to July):</strong> Watch for the first named UK or EU Fortune 100 employer to either adopt or explicitly reject a comparable behavioural-telemetry programme. Meta's 8,000-seat deployment sets a reference practice and the direction of replication determines whether AI-era employer-telemetry becomes a Fortune 100 default or a Big Tech outlier.</li>
+    <li class="keep-eye-item"><strong>xAI Cursor Acquisition Option (Now to Q4 2026):</strong> Watch for the first disclosed timeline or conditions-precedent detail on the &pound;44.4B Cursor option and the &pound;7.4B breakup-fee terms. The option is the first contractual M&amp;A right observed at that scale in the AI-IDE category and shapes whether 2026 agent-IDE procurement becomes a single-lab or multi-lab decision.</li>
+    <li class="keep-eye-item"><strong>SECURE Data Act and GUARD Financial Data Act Progress (May to October):</strong> Watch for Senate committee markup activity and House companion bills. The paired federal data-legislation initiative is the largest in the current Congress and its progression determines whether 2026-27 US-UK data-portability workstreams run on parallel or converging timelines.</li>
+    <li class="keep-eye-item"><strong>Florida AG OpenAI Criminal Investigation (May to September):</strong> Watch for complaint details, disclosure requests, and second state-AG movements. The investigation is the first US state criminal-enforcement posture toward a frontier AI provider and shapes the US state-versus-federal AI-provider oversight architecture.</li>
+   </ul>
+  </section>
+  <section class="trend-radar-section">
+   <h2 class="section-title">Trend Radar</h2>
+   <div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active Trends (7 Strengthened, 0 Challenged, 12 Unchanged; T-001 Retired, 19 trends tracked)</strong></div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW)</h3>
+    <div class="trend-criteria"><p>xAI contractual right to acquire Cursor at &pound;44.4B with &pound;7.4B breakup fee; Robinhood Ventures &pound;55.6M into OpenAI; Google Deep Research Max bundling PitchBook, S&amp;P Global, and FactSet. Agent-stack consolidation and fintech-to-frontier-lab capital flows moving together.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-013: AI Coding Tool Vertical Integration (ACT NOW)</h3>
+    <div class="trend-criteria"><p>xAI Cursor acquisition option at &pound;44.4B; Meta poaches three more from Thinking Machines Lab; Jerry Tworek launches Core Automation at OpenAI. Coding-model and coding-IDE procurement now visibly consolidating inside the top four labs.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-014: Enterprise AI Agent Procurement (ACT NOW)</h3>
+    <div class="trend-criteria"><p>Google Deep Research Max bundling PitchBook, S&amp;P Global, and FactSet; Jerry Tworek Core Automation at OpenAI; ChatGPT Images 2.0 multimodal output. Enterprise research, coding, and visual-interface surfaces now moving as a single procurement conversation.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-016: AI Agent Security Attack Surface (ACT NOW)</h3>
+    <div class="trend-criteria"><p>Sofiane Mickael "Security Debt" session-cookie, OAuth, and API-key attack-surface essay; UAE WhatsApp ban; Florida AG OpenAI criminal investigation. Identity-credential and platform-access attack surfaces widening alongside state-level enforcement.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-017: UK Regulatory Structural Reform (ACT NOW)</h3>
+    <div class="trend-criteria"><p>FCA AI Live Testing cohort of eight firms named under AI Growth Lab; Starling Bank US launch as UK-regulated passporting reference. UK regulatory posture consolidating around supervised-AI and UK-to-US passporting themes.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-018: AI-Driven Workforce Restructuring (ACT NOW)</h3>
+    <div class="trend-criteria"><p>Meta Mass Compliance Initiative keystroke logging of approximately 8,000 employees; Meta poaches three more from Thinking Machines Lab; Jerry Tworek Core Automation launch. Employer behavioural-telemetry and frontier-lab talent-concentration moving in opposite directions across the workforce stack.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status">STRENGTHENED</span>
+    <h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW)</h3>
+    <div class="trend-criteria"><p>Florida AG criminal investigation of OpenAI; Coinbase and Gemini New York State suits; UAE WhatsApp ban extending sovereign-platform-access risk to a Gulf state. Regulated-firm AI-vendor concentration risk expanding across US state enforcement, crypto-exchange enforcement, and sovereign-state platform access.</p></div>
+   </div>
+
+   <div class="trend-item">
+    <span class="trend-status neutral">UNCHANGED</span>
+    <h3 class="trend-title">Unchanged this window (12 trends)</h3>
+    <div class="trend-criteria"><p>T-002 (Stablecoin Payment Rails), T-003 (Post-Quantum Cryptographic Migration), T-004 (Embedded Finance 2.0), T-005 (Climate Risk Repricing), T-006 (AI-Powered Military Operations), T-007 (Private Credit Liquidity Crisis), T-008 (AI Ethics as Commercial Differentiator), T-010 (Crypto-TradFi Infrastructure Convergence), T-011 (Agentic Commerce Infrastructure), T-012 (Materials Bottleneck), T-015 (AI-Powered Consumer Health Services), T-019 (Branch Networks as AI Distribution Infrastructure), T-022 (Platform-Native Financial-Services Co-Brands at Scale). No weakening signals observed for any active trend in the primary window.</p></div>
+   </div>
+
+   <div style="font-size:14px; color:#374151; margin-top:20px; padding-top:20px; border-top:1px solid #e5e7eb;"><strong>Graduation Candidates</strong></div>
+
+   <div style="font-size:14px; color:#374151; line-height:1.6; margin-top:15px;"><strong>Candidate 1: Employer Behavioural-Telemetry as a Structural Workforce Data Contract</strong> (Parent trends: T-018 AI-Driven Workforce Restructuring, T-016 AI Agent Security Attack Surface). Criteria met: Institutional traction (Meta MCI keystroke logging at approximately 8,000 employees, the first multi-thousand-seat deployment inside a US technology incumbent), structural implication (reprices the employer-employee data contract across knowledge-work populations), breadth (crosses workforce policy, AI deployment, and data-protection regulation), persistence (first window; reassess against replication threshold). Criteria not yet met: Second large-incumbent named deployment; UK or EU Fortune 100 replication or explicit rejection; data-protection regulator statement. Reassess in 4 weeks pending second large-incumbent deployment or regulator statement.</div>
+  </section>
+
+ </main>
+
+ <footer>
+  <p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+  <p>Data sourced from newsletters, public filings, social media, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+  <p>FX rate: &pound;1 = $1.35 (24 April 2026, 08:00 UTC, approximate mid-market; carried forward from 23 April 2026 baseline)</p>
+  <p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #46 covers the primary window 08:00 UTC 23 April to 08:00 UTC 24 April 2026 (capturing all sources received after Issue #45 was published at 08:00 UTC 23 April).</p>
+ </footer>
+
+ <script src="share-widget.js"></script>
+</body>
+</html>

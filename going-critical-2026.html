@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going Critical 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* One dark world by choice: a reactor hall at night. Blue for the reaction, amber for heat. */
+  /* Layout: fixed 1600x900 stage scaled to fit; slides in a horizontal snap scroller; one idea and one moving picture per slide. */
+  --ink:#070a17; --ink-2:#0f1429; --line:#252c4c; --paper:#f4eee2; --mute:#aab1cc;
+  --blue:#58c8ff; --ember:#ff7a3d; --amber:#ffc65c;
+  --display:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#070a17; --panel:rgba(15,20,41,.74); --cell:#1a2140; --bubble:#243b7a; --bubble-ink:#f4eee2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;background:#070a17}
+body{height:100%;background:var(--bg);color:var(--paper);transition:background .6s;font-family:var(--body);overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#deck{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{background:var(--bg);color:var(--paper);flex:0 0 100%;min-width:0;height:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;perspective:2200px}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;padding:80px 96px 80px;
+  transform:scale(var(--s,1)) translateX(calc(var(--r,0)*-160px)) rotateY(calc(var(--r,0)*16deg));opacity:calc(1 - var(--ar,0)*.9);transform-origin:center;display:flex;flex-direction:column}
+.eyebrow{font:500 20px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+h1{font:400 230px/.86 var(--display);letter-spacing:-.02em}
+h2{font:400 84px/1 var(--display);letter-spacing:-.01em;text-wrap:balance;max-width:1300px}
+h2 em,h1 em{font-style:italic;color:var(--amber)}
+.say{font:300 34px/1.36 var(--body);max-width:1050px;margin-top:26px}
+.say b{font-weight:500;color:var(--amber)}
+.cap{font:400 20px/1.4 var(--body);color:var(--mute);margin-top:auto;padding-top:18px}
+.mute{color:var(--mute)}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;flex:1;min-height:0;margin-top:30px;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px}
+svg text{font-family:var(--body);fill:var(--mute);font-size:19px}
+svg .lbl{fill:var(--paper)}
+svg .big{font-family:var(--display);fill:var(--paper)}
+.draw{stroke-dasharray:1;stroke-dashoffset:0}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a{color:var(--blue)}
+.huge{font:400 300px/.85 var(--display);color:var(--amber);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.huge small{font-size:.3em;color:var(--paper);letter-spacing:0;margin-left:14px}
+
+/* builds: everything is visible at rest; slides waiting off screen hold their parts back, then play them in order */
+.js .slide [data-a]{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:calc(var(--d,0)*320ms)}
+.js .slide:not(.on) [data-a]{opacity:0;transform:translateY(40px);transition-delay:0s;transition-duration:.2s}
+.js .slide:not(.on) [data-a="l"]{transform:translateX(-90px)}
+.js .slide:not(.on) [data-a="z"]{transform:scale(.6);filter:blur(14px)}
+.js .slide:not(.on) [data-a="fly"]{transform:translate(var(--fx,0),var(--fy,300px)) rotate(var(--fr,8deg)) scale(.7)}
+.js .slide .draw{transition:stroke-dashoffset 2.6s cubic-bezier(.3,.6,.2,1) .5s}
+.js .slide:not(.on) .draw{stroke-dashoffset:1;transition:none}
+
+#ap{position:fixed;left:0;top:0;height:4px;width:0;z-index:6;background:linear-gradient(90deg,var(--blue),var(--amber));opacity:0}
+body.auto #ap{opacity:1}
+#play,#home{width:auto!important;padding:0 14px;gap:8px;display:flex!important;align-items:center;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+body.auto #play{border-color:var(--amber);color:var(--amber)}
+/* HUD */
+#hud{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:18px;padding:12px 20px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+#hud .track{flex:1;display:flex;gap:6px;height:3px}
+#hud .seg{flex:var(--w,1);background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+#hud .seg i{position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--amber));transform-origin:left;transform:scaleX(var(--f,0));transition:transform .5s}
+#hud button{width:34px;height:34px;display:grid;place-items:center;font-size:15px;background:var(--panel)}
+#hud button:hover{border-color:var(--blue);color:var(--paper)}
+#act{min-width:170px;color:var(--paper)}#count{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* title and act cards */
+.title .stage,.act .stage{justify-content:center}
+.title h1 span{display:block}
+.title h1 span+span{padding-left:150px;color:var(--amber);font-style:italic}
+.act .n{font:italic 400 420px/.8 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--line);position:absolute;right:80px;top:110px}
+.act h2{font-size:170px;line-height:.9;max-width:1200px}
+
+/* pile sims */
+canvas.sim{width:100%;aspect-ratio:900/420;display:block;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+.rodui{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:18px;font:500 20px/1 var(--body)}
+.rodui input{width:100%;accent-color:var(--amber);height:30px}
+.meter{display:flex;align-items:baseline;gap:18px;margin-top:14px}
+.meter b{font:400 96px/1 var(--display);color:var(--amber);font-variant-numeric:tabular-nums;min-width:170px}
+.meter span{font:300 28px/1.3 var(--body)}
+
+/* pile diagram */
+#pile rect.b{fill:#1a2140;stroke:#2c3560;stroke-width:1;transform-box:fill-box;transition:transform .7s cubic-bezier(.2,.8,.3,1.1),opacity .4s;transition-delay:calc(var(--i)*14ms + .3s)}
+#pile rect.u{fill:#ffc65c;opacity:.9}
+.js .slide:not(.on) #pile rect.b{transform:translateY(-420px);opacity:0;transition:none}
+#pile .rodg{transition:transform 1.4s cubic-bezier(.3,.7,.2,1) 4.2s}
+.js .slide:not(.on) #pile .rodg{transform:translateX(420px);transition:none}
+.keys{display:flex;flex-direction:column;gap:26px}
+.keys div{display:grid;grid-template-columns:34px 1fr;gap:18px;align-items:start;font:300 29px/1.3 var(--body)}
+.keys i{width:30px;height:30px;border-radius:6px;margin-top:5px}
+.keys b{font-weight:500}
+
+/* k trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.trio .panel{padding:28px 30px 26px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:230px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;background:var(--c);height:calc(var(--h)*1%);border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*170ms + .9s)}
+.js .slide:not(.on) .bars i{transform:scaleY(0);transition:none}
+.trio h3{font:400 44px/1 var(--display);margin:20px 0 8px;color:var(--c)}
+.trio p{font:300 25px/1.3 var(--body)}
+
+/* film strip */
+#film{flex:1;position:relative;margin-top:10px}
+.ev{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(60px) scale(.96);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ev.cur{opacity:1;transform:none}
+.ev.past{transform:translateY(-60px) scale(.96)}
+.ev .d{font:500 30px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.ev h3{font:400 150px/.95 var(--display);margin:18px 0 22px;letter-spacing:-.02em}
+.ev h3 em{color:var(--amber);font-style:italic}
+.ev p{font:300 36px/1.3 var(--body);max-width:1150px}
+#yr{position:relative;height:64px;margin:0 6px}
+#yr .ln{position:absolute;left:0;right:0;top:20px;height:2px;background:var(--line)}
+#yr .fill{position:absolute;left:0;top:20px;height:2px;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .7s}
+#yr button{position:absolute;top:11px;width:20px;height:20px;margin-left:-10px;border:2px solid var(--blue);background:var(--ink);padding:0;transition:all .3s}
+#yr button.cur{background:var(--amber);border-color:var(--amber);transform:scale(1.5)}
+#yr span{position:absolute;top:40px;font:400 16px/1 var(--mono);color:var(--mute);letter-spacing:.1em}
+
+/* zoom bars */
+.zb{display:flex;flex-direction:column;gap:20px;margin-top:38px}
+.zrow{display:grid;grid-template-columns:330px 1fr;gap:26px;align-items:center;opacity:0;transform:translateX(-40px);transition:opacity .6s,transform .6s}
+.zrow.in{opacity:1;transform:none}
+.zrow .who{font:300 26px/1.2 var(--body)}.zrow .who b{display:block;font:500 17px/1.3 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.zrow .barw{position:relative;height:66px}
+.zrow .bar{position:absolute;left:0;top:0;bottom:0;width:0;min-width:5px;background:var(--blue);border-radius:0 8px 8px 0;transition:width 1.3s cubic-bezier(.3,.7,.2,1)}
+.zrow .val{position:absolute;top:8px;left:0;font:400 50px/1 var(--display);white-space:nowrap;padding-left:16px;transition:left 1.3s cubic-bezier(.3,.7,.2,1)}
+.zrow.now .bar{background:var(--amber)}.zrow.now .val{color:var(--amber)}
+.zrow.next .bar{background:repeating-linear-gradient(90deg,var(--ember) 0 14px,transparent 14px 22px)}.zrow.next .val{color:var(--ember)}
+
+/* grids */
+#g100{display:grid;grid-template-columns:repeat(20,1fr);gap:9px;width:760px}
+#g100 i{aspect-ratio:1;border-radius:6px;background:var(--cell);transition:background .35s,transform .35s;transition-delay:calc(var(--i)*26ms + .5s)}
+.slide.on #g100 i.ai{background:var(--amber)}
+.js .slide:not(.on) #g100 i{transition:none}
+#g40{display:grid;grid-template-columns:repeat(10,1fr);gap:16px;width:680px}
+#g40 i{aspect-ratio:1;border-radius:50%;background:var(--cell);transition:background .5s,transform .5s,box-shadow .5s}
+#g40 i.hit{background:var(--amber);transform:scale(1.15);box-shadow:0 0 26px rgba(255,198,92,.6)}
+
+/* coin */
+#coinw{position:relative;height:420px;display:grid;place-items:center}
+#coin{width:400px;height:400px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a4,#ffc65c 55%,#b9822a);transition:transform 1.2s cubic-bezier(.3,.8,.2,1);box-shadow:0 0 80px rgba(255,198,92,.35)}
+#price{font:400 200px/1 var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
+#when{font:500 26px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+
+/* loop */
+.beats{display:flex;flex-direction:column;gap:26px}
+.beats div{font:400 62px/1 var(--display)}
+.beats div span{color:var(--amber);font-style:italic}
+
+/* money */
+.money{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;flex:1}
+.money .panel{padding:36px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.money .num{font:400 170px/.9 var(--display);color:var(--amber);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.money p{font:300 30px/1.35 var(--body)}
+.grow{display:flex;align-items:flex-end;gap:26px;height:150px;margin:18px 0}
+.grow i{width:120px;background:var(--blue);border-radius:6px 6px 0 0;height:calc(var(--h)*1%);transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.8,.3,1) 1.1s;position:relative}
+.grow i::after{content:attr(data-l);position:absolute;top:-34px;left:0;right:0;text-align:center;font:400 22px/1 var(--body);color:var(--paper)}
+.js .slide:not(.on) .grow i{transform:scaleY(0);transition:none}
+
+/* huang */
+.flip{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;margin-top:44px}
+.flip .panel{padding:40px 44px;text-align:center}
+.flip .dt{font:500 26px/1 var(--mono);letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.flip .w{font:italic 400 210px/.95 var(--display)}
+.flip .mid{font:400 60px/1 var(--display);color:var(--mute);text-align:center}
+.flip .mid b{display:block;font:400 150px/.9 var(--display);color:var(--paper)}
+
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:38px}
+.agents .panel{padding:26px 26px 24px;min-height:210px}
+.agents h3{font:400 54px/1 var(--display);color:var(--amber)}
+.agents .by{font:500 16px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:10px 0 14px}
+.agents p{font:300 23px/1.3 var(--body)}
+#people{width:100%;height:300px;display:block;margin-top:10px}
+.chat{display:flex;flex-direction:column;gap:18px;margin-top:36px;max-width:1150px}
+.chat div{font:300 36px/1.25 var(--body);padding:20px 30px;border-radius:30px;max-width:78%}
+.chat .me{align-self:flex-end;background:var(--bubble);color:var(--bubble-ink);border-bottom-right-radius:8px}
+.chat .ai{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:8px}
+.chat .ai b{color:var(--amber);font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:20px}
+.two .huge{font-size:260px}
+.two p{font:300 32px/1.3 var(--body);margin-top:10px;max-width:560px}
+
+/* rods */
+.rods{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:20px;flex:1;min-height:0}
+.rod .barx{height:250px;position:relative;border-bottom:1px solid var(--line);margin-bottom:22px;background:repeating-linear-gradient(0deg,rgba(88,200,255,.07) 0 14px,transparent 14px 28px)}
+.rod .barx i{position:absolute;left:50%;top:-20px;width:34px;margin-left:-17px;height:var(--h,60%);background:linear-gradient(180deg,#3a4160,#8f98bf);border-radius:0 0 8px 8px;transform-origin:top;transition:transform 1.3s cubic-bezier(.3,.7,.2,1.2) calc(var(--d)*320ms)}
+.js .slide:not(.on) .rod .barx i{transform:scaleY(.08);transition:none}
+.rod h3{font:400 56px/1 var(--display);margin-bottom:12px;color:var(--amber)}
+.rod p{font:300 25px/1.35 var(--body)}
+
+/* map */
+#map .ln{stroke:var(--line);stroke-width:2;transition:stroke .3s}
+#map .nd{cursor:pointer}
+#map .nd circle{fill:var(--cell);stroke:var(--line);stroke-width:2;transition:all .3s}
+#map .nd text{fill:var(--paper);font-family:var(--display);font-size:32px;text-anchor:middle}
+#map .nd.sel circle{stroke:var(--amber);stroke-width:5}
+#map .ln.sel{stroke:var(--amber);stroke-width:3.5}
+#mapd h3{font:400 96px/1 var(--display);color:var(--amber);margin-bottom:18px}
+#mapd p{font:300 36px/1.3 var(--body)}
+
+/* forecast, fan */
+#fc .mk{transition:transform 2.2s cubic-bezier(.5,0,.2,1) 1.8s}
+.js .slide:not(.on) #fc .mk{transform:translateX(499px);transition:none}
+#fan path{fill:none;stroke-width:5;stroke-linecap:round}
+.scn{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:10px}
+.sc{border-top:4px solid var(--c);padding-top:14px}
+.sc h3{font:400 50px/1 var(--display);color:var(--c);margin-bottom:8px}
+.sc p{font:300 24px/1.3 var(--body)}
+.arith{display:grid;grid-template-columns:1fr 1fr;gap:34px 80px;margin-top:44px}
+.arith .num{font:400 150px/.9 var(--display);color:var(--amber);font-variant-numeric:tabular-nums}
+.arith .num small{font-size:.34em;color:var(--paper);margin-left:10px}
+.arith p{font:300 27px/1.3 var(--body);margin-top:8px}
+
+/* bank */
+.flow{display:flex;align-items:center;margin:50px 0 40px;position:relative}
+.flow div{flex:1;border:1px solid var(--line);border-radius:18px;padding:34px 14px;text-align:center;background:var(--panel);font:400 44px/1 var(--display)}
+.flow div.gate{border-color:var(--amber);color:var(--amber)}
+.flow s{flex:0 0 60px;height:3px;background:var(--line);text-decoration:none}
+.flow u{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--amber);box-shadow:0 0 24px var(--amber);animation:run 4.5s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes run{0%{left:6%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:94%;opacity:0}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.three p{font:300 29px/1.35 var(--body);border-top:3px solid var(--blue);padding-top:16px}
+.three p b{font-weight:500;color:var(--amber)}
+.qs{counter-reset:q;margin-top:36px;display:flex;flex-direction:column}
+.qs li{list-style:none;counter-increment:q;font:400 58px/1.1 var(--display);padding:26px 0 26px 110px;border-top:1px solid var(--line);position:relative}
+.qs li::before{content:counter(q);position:absolute;left:0;top:16px;font:italic 400 90px/1 var(--display);color:var(--amber)}
+.sources{columns:2;column-gap:60px;margin-top:26px}
+.sources li{list-style:none;font:400 18.5px/1.42 var(--body);margin-bottom:13px;break-inside:avoid;color:var(--mute)}
+.sources li b{color:var(--paper);font-weight:500}
+
+
+/* scale pass: fill the stage */
+h2{font-size:98px}.say{font-size:40px;max-width:1150px}.cap{font-size:21px}
+.split>svg,.split>canvas{width:100%;height:auto}
+.keys div{font-size:35px}.keys{gap:34px}
+.meter b{font-size:130px;min-width:230px}.meter span{font-size:32px}
+.bars{height:215px}.trio{margin-top:26px}.trio .panel{padding:22px 28px 20px}.trio h3{font-size:54px}.trio p{font-size:31px}
+.ev h3{font-size:190px}.ev p{font-size:46px;max-width:1300px}.ev .d{font-size:34px}
+.zb{gap:24px;margin-top:30px}.zrow .barw{height:84px}.zrow .val{font-size:64px;top:9px}.zrow .who{font-size:31px}.zrow .who b{font-size:18px}
+.huge{font-size:340px}
+#g100{grid-template-columns:repeat(10,1fr);gap:13px;width:560px;justify-self:center}
+#g40{grid-template-columns:repeat(8,1fr);gap:20px;width:690px}
+#price{font-size:240px}
+.beats div{font-size:80px}.beats{gap:30px}
+.grow{height:170px;margin:50px 0 44px}.grow i::after{white-space:nowrap;top:auto;bottom:-36px}
+.money p{font-size:32px}
+.flip .w{font-size:250px}.flip .panel{padding:50px 44px}
+.agents .panel{min-height:255px;padding:30px 28px}.agents h3{font-size:62px}.agents p{font-size:27px}.agents .by{font-size:17px}
+.chat{max-width:1408px;gap:24px;margin-top:30px}.chat div{font-size:46px;padding:26px 38px}
+.two{margin-top:30px}.two .huge{font-size:330px}.two p{font-size:40px;max-width:640px}
+.rod .barx{height:290px}.rod h3{font-size:66px}.rod p{font-size:29px}
+#mapd h3{font-size:130px}#mapd p{font-size:46px}
+.arith{gap:44px 80px}.arith .num{font-size:185px}.arith p{font-size:33px}
+.sc h3{font-size:58px}.sc p{font-size:29px}
+.flow div{font-size:50px;padding:44px 14px}.three p{font-size:35px}
+.qs li{font-size:68px;padding:30px 0 30px 120px}.qs li::before{font-size:104px}
+
+.zb{gap:12px;margin-top:22px}.zrow .barw{height:70px}.zrow .val{font-size:54px;top:7px}
+.money{margin-top:26px}.money .panel{padding:26px 36px 30px}.money .num{font-size:150px}.grow{height:130px;margin:34px 0 40px}.money p{font-size:30px}
+.arith{gap:22px 80px;margin-top:26px}.arith .num{font-size:150px}.arith p{font-size:30px;margin-top:2px}
+.chat div{font-size:42px;padding:22px 36px}.chat{gap:20px}
+.flow div{font-size:44px}
+
+.money{margin-top:14px}.money .panel{padding:22px 34px 24px}.money p{font-size:28px;line-height:1.3}
+.grow4{display:flex;align-items:flex-end;gap:44px;height:235px;margin:58px 10px 48px;border-bottom:1px solid var(--line)}
+.grow4 i{flex:1;background:var(--blue);border-radius:8px 8px 0 0;height:calc(var(--h)*1%);transform-origin:bottom;position:relative;transition:transform 1.1s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*900ms + 1.2s)}
+.grow4 i.fc{background:repeating-linear-gradient(45deg,rgba(255,122,61,.9) 0 12px,rgba(255,122,61,.45) 12px 24px)}
+.grow4 i::before{content:attr(data-v);position:absolute;top:-58px;left:-20px;right:-20px;text-align:center;font:400 50px/1 var(--display);color:var(--paper)}
+.grow4 i::after{content:attr(data-l);position:absolute;bottom:-40px;left:0;right:0;text-align:center;font:400 24px/1 var(--body);color:var(--mute)}
+.js .slide:not(.on) .grow4 i{transform:scaleY(0);transition:none}
+.money p b{color:var(--amber);font-weight:500}
+
+/* ---------- one visual world per part ---------- */
+.slide[data-act="0"]{background:transparent}
+[stroke="#252c4c"]{stroke:var(--line)}[stroke="#58c8ff"]{stroke:var(--blue)}[fill="#58c8ff"]{fill:var(--blue)}
+[stroke="#ffc65c"]{stroke:var(--amber)}[fill="#ffc65c"]{fill:var(--amber)}[stroke="#aab1cc"]{stroke:var(--mute)}[stroke="#ff7a3d"]{stroke:var(--ember)}
+[fill="#070a17"],[fill="#0f1429"]{fill:var(--ink)}
+/* 1: newsprint */
+[data-act="1"]{--bg:#efe7d6 radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px) 0 0/7px 7px;--ink:#efe7d6;--paper:#16130f;--mute:#6f675a;--line:#c4b89e;--blue:#b3261e;--amber:#b3261e;--ember:#b3261e;--panel:rgba(22,19,15,.06);--cell:#d9cfb9;--display:"Playfair Display",Georgia,serif}
+.slide[data-act="1"] h2,.slide[data-act="1"] .ev h3{font-weight:900;letter-spacing:-.03em}
+.slide[data-act="1"] .ev h3{font-size:150px;border-top:6px double var(--paper);padding-top:26px}
+.slide[data-act="1"] .ev h3 em,.slide[data-act="1"] h2 em{font-weight:700}
+.slide[data-act="1"] .ev .d{color:var(--paper);font-weight:500}
+/* 2: blueprint */
+[data-act="2"]{--bg:#0c3273 linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px;--ink:#0c3273;--paper:#f2f7ff;--mute:#b9cdf0;--line:#4a72ba;--blue:#9fe0ff;--amber:#ffe36e;--ember:#ffa07f;--panel:rgba(4,22,64,.5);--cell:#1f4c9a;--display:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+.slide[data-act="2"]{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:40px 40px;background-color:#0c3273}
+.slide[data-act="2"] h2{font-weight:300;font-size:82px;letter-spacing:-.03em}.slide[data-act="2"].act h2{font-size:150px}
+.slide[data-act="2"] em{font-style:normal;font-weight:500}
+.slide[data-act="2"] .huge,.slide[data-act="2"] .num,.slide[data-act="2"] #price,.slide[data-act="2"] .zrow .val,.slide[data-act="2"] .beats div,.slide[data-act="2"] .flip .w,.slide[data-act="2"] .flip .mid b,.slide[data-act="2"] .grow4 i::before{font-weight:300;letter-spacing:-.04em}
+.slide[data-act="2"] .beats div{font-size:68px}.slide[data-act="2"] .zrow .val{font-size:48px}.slide[data-act="2"] .flip .w{font-size:210px}.slide[data-act="2"] .money .num{font-size:118px!important}
+.slide[data-act="2"] .panel{border-radius:4px;border-style:dashed}
+/* 3: bright app */
+[data-act="3"]{--bg:#f3f0ff;--ink:#f3f0ff;--paper:#17142b;--mute:#6a6685;--line:#d2cbef;--blue:#3b2fd6;--amber:#ff5436;--ember:#d81b4f;--panel:#ffffff;--cell:#ddd7f6;--bubble:#3b2fd6;--bubble-ink:#ffffff;--display:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif}
+.slide[data-act="3"] h2{font-weight:600;font-size:80px;letter-spacing:-.035em}.slide[data-act="3"].act h2{font-size:150px}
+.slide[data-act="3"] em{font-style:normal}
+.slide[data-act="3"] .panel,.slide[data-act="3"] .chat .ai{border:0;border-radius:30px;box-shadow:0 14px 40px rgba(59,47,214,.14)}
+.slide[data-act="3"] .agents h3{font-weight:600;font-size:46px;letter-spacing:-.03em}
+.slide[data-act="3"] .huge{font-weight:600;letter-spacing:-.05em}.slide[data-act="3"] .huge small{font-weight:400;letter-spacing:-.02em}
+.slide[data-act="3"] .say,.slide[data-act="3"] p{font-weight:400}
+/* 4: hazard */
+[data-act="4"]{--bg:#161616;--ink:#161616;--paper:#f5f2ea;--mute:#aaa69c;--line:#3c3c3c;--blue:#ffd400;--amber:#ffd400;--ember:#ff6a2b;--panel:rgba(255,255,255,.06);--cell:#2c2c2c;--display:"Anton","Arial Narrow",Impact,sans-serif}
+.slide[data-act="4"]::before{content:"";position:absolute;left:0;right:0;height:22px;background:repeating-linear-gradient(-45deg,#ffd400 0 26px,#161616 26px 52px);z-index:2}
+.slide[data-act="4"]::before{top:0}
+.slide[data-act="4"] h2,.slide[data-act="4"] h3{text-transform:uppercase;letter-spacing:.01em}
+.slide[data-act="4"] em{font-style:normal}
+.slide[data-act="4"] .rod h3{font-size:58px}.slide[data-act="4"] #mapd h3{font-size:110px}
+.slide[data-act="4"] #map .nd text{font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+/* 5: first light */
+[data-act="5"]{--bg:linear-gradient(180deg,#090d28 0%,#2a1a56 48%,#8a2f63 80%,#f08a4b 100%);--ink:#0b0f2c;--paper:#fff6ec;--mute:#e3d5ee;--line:rgba(255,255,255,.28);--blue:#a9ddff;--amber:#ffd692;--ember:#ffa07a;--panel:rgba(9,13,40,.45);--cell:rgba(255,255,255,.14)}
+/* 6: banknote */
+[data-act="6"]{--bg:#0e2a22 repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 34px);--ink:#0e2a22;--paper:#f3ecd8;--mute:#a9c2b5;--line:#2f5a4a;--blue:#8fd9b6;--amber:#e3bf66;--ember:#ee9160;--panel:rgba(0,0,0,.28);--cell:#1c4034;--display:"Playfair Display",Georgia,serif}
+.slide[data-act="6"] h2{font-size:82px;font-weight:700}.slide[data-act="6"] .flow div{font-size:38px;font-weight:700;border-radius:6px}
+.slide[data-act="6"] .sources li{font-size:16px;margin-bottom:9px}.slide[data-act="6"] .sources{margin-top:14px}
+
+.rx{display:grid;grid-template-columns:1fr 1fr;gap:0 70px;margin-top:40px}
+.rx .hd{font:500 20px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);padding-bottom:16px;border-bottom:2px solid var(--line)}
+.rx .hd:nth-child(2){color:var(--amber)}
+.rx p{font:300 40px/1.25 var(--body);padding:26px 0;border-bottom:1px solid var(--line)}
+.rx p:nth-child(even){color:var(--amber);font-weight:400}
+@media (prefers-reduced-motion:reduce){
+  .js .slide [data-a],.js .slide .draw,.bars i,.grow i,.rod .barx i,#pile rect.b,#pile .rodg,#fc .mk{transition:none!important}
+  .flow u{animation:none;left:50%}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<main id="deck" tabindex="0" aria-label="Going Critical, a year-end presentation. Use the left and right arrow keys.">
+
+<section class="slide title on" data-act="0">
+ <div class="stage">
+  <div class="eyebrow" data-a>A look back at 2026, updated 3 December</div>
+  <h1><span data-a="l" style="--d:1">Going</span><span data-a="l" style="--d:2">critical</span></h1>
+  <p class="say" data-a style="--d:4;margin-top:50px">The year AI started helping to build AI, and what that sets off.</p>
+ </div>
+</section>
+
+<section class="slide" data-act="0" id="s-atom" data-dwell="11">
+ <div class="stage">
+  <div class="eyebrow" data-a>Chicago, 1942</div>
+  <h2 data-a style="--d:1">One atom sets off <em>the next</em></h2>
+  <div class="split" style="grid-template-columns:.85fr 1.4fr">
+   <div>
+    <p class="say" data-a style="--d:2;margin-top:0">Split a uranium atom and it throws out a few tiny particles called neutrons.</p>
+    <p class="say" data-a style="--d:4">If those neutrons go on to split more atoms, the reaction <b>keeps itself going</b>.</p>
+    <p class="say" data-a style="--d:6">In 1942 nobody had ever made that happen.</p>
+   </div>
+   <canvas class="sim" id="simA" width="900" height="420" data-a="z" style="--d:2" role="img" aria-label="Animation: one neutron splits an atom, which releases more neutrons, which split more atoms."></canvas>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="0" id="s-pile" data-dwell="10">
+ <div class="stage">
+  <div class="eyebrow" data-a>The experiment</div>
+  <h2 data-a style="--d:1">So Enrico Fermi built <em>a pile</em></h2>
+  <p class="say" data-a style="--d:2;max-width:1408px">He stacked it in a squash court under a Chicago football stand: 57 layers, 400 tons.</p>
+  <div class="split" style="grid-template-columns:1.1fr 1fr">
+   <svg id="pile" viewBox="0 0 760 520" role="img" aria-label="A stack of graphite bricks with uranium inside and control rods pushed in from the side."></svg>
+   <div class="keys">
+    <div data-a style="--d:3"><i style="background:#ffc65c"></i><span><b>Uranium.</b> The atoms to split.</span></div>
+    <div data-a style="--d:5"><i style="background:#1a2140;border:1px solid #4a5590"></i><span><b>Graphite bricks.</b> They slow the neutrons down, so more of them hit.</span></div>
+    <div data-a style="--d:15"><i style="background:#8f98bf"></i><span><b>Control rods.</b> They soak neutrons up. These are the brakes.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="0" id="s-rods" data-dwell="13">
+ <div class="stage">
+  <div class="eyebrow" data-a>The test</div>
+  <h2 data-a style="--d:1">Then he eased the brakes <em>out</em></h2>
+  <div class="split" style="grid-template-columns:1.5fr 1fr;margin-top:20px;align-items:start">
+   <div data-a="z" style="--d:2">
+    <canvas class="sim" id="simB" width="900" height="420" role="img" aria-label="Live model of the pile. With the rods in, neutrons are absorbed. With the rods out, the number of neutrons climbs."></canvas>
+    <div class="rodui"><span>Rods in</span><input id="rod" type="range" min="0" max="100" value="0" aria-label="How far the control rods are pulled out"><span>Rods out</span></div>
+   </div>
+   <div>
+    <div class="meter" data-a style="--d:3"><b id="ncount">0</b><span>neutrons<br>in flight</span></div>
+    <p class="say" id="rodsay" data-a style="--d:4">Rods in. Every stray neutron gets soaked up, and nothing builds.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="0">
+ <div class="stage">
+  <div class="eyebrow" data-a>2 December 1942</div>
+  <h2 data-a style="--d:1">At 3.25pm the count <em>kept climbing</em></h2>
+  <div class="split" style="grid-template-columns:1fr 1.3fr">
+   <div>
+    <p class="say" data-a style="--d:3;margin-top:0">Every time they pulled a rod, the count rose and then levelled off.</p>
+    <p class="say" data-a style="--d:6">The last time, it didn't level off. <b>The pile was feeding itself.</b></p>
+    <p class="say" data-a style="--d:9">It made half a watt. Fermi let it run for 28 minutes, then put the rod back in.</p>
+   </div>
+   <svg viewBox="0 0 760 440" data-a style="--d:2" role="img" aria-label="Sketch of the neutron count: steps that level off, then a climb that does not stop.">
+    <g stroke="#252c4c" stroke-width="2"><line x1="40" y1="400" x2="740" y2="400"/><line x1="40" y1="30" x2="40" y2="400"/></g>
+    <path class="draw" pathLength="1" fill="none" stroke="#58c8ff" stroke-width="5" stroke-linecap="round" d="M40 380 C70 380 70 352 105 352 L150 352 C180 352 180 318 215 318 L262 318 C292 318 292 282 328 282 L378 282 C408 282 408 250 442 250 L486 250 C560 246 640 190 720 40"/>
+    <line x1="486" y1="250" x2="486" y2="400" stroke="#ffc65c" stroke-dasharray="4 7" stroke-width="2"/>
+    <text x="486" y="430" text-anchor="middle" class="lbl">3.25pm</text>
+    <text x="54" y="52">neutron count</text>
+    <text x="250" y="386">rod out a little, count levels off</text>
+    <text x="560" y="150" text-anchor="end" style="fill:#ffc65c">no levelling off</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="0">
+ <div class="stage">
+  <div class="eyebrow" data-a>The whole idea</div>
+  <h2 data-a style="--d:1">It all comes down to <em>one number</em></h2>
+  <p class="say" data-a style="--d:2">The number of new splits each split causes.</p>
+  <div class="trio">
+   <div class="panel" data-a style="--d:3;--c:var(--mute)"><div class="bars" id="b1"></div><h3>Fewer than one</h3><p>It fizzles out.</p></div>
+   <div class="panel" data-a style="--d:4;--c:var(--blue)"><div class="bars" id="b2"></div><h3>Exactly one</h3><p>It ticks over.</p></div>
+   <div class="panel" data-a style="--d:5;--c:var(--amber)"><div class="bars" id="b3"></div><h3>More than one</h3><p>It runs away.</p></div>
+  </div>
+  <p class="say" data-a style="--d:12;max-width:1408px;margin-top:22px">Physicists call that number k. Fermi's pile reached 1.0006, and that was enough.</p>
+ </div>
+</section>
+
+<section class="slide" data-act="0">
+ <div class="stage">
+  <div class="eyebrow" data-a>Swap atoms for ideas</div>
+  <h2 data-a style="--d:1">A machine that builds <em>a better machine</em></h2>
+  <div class="split" style="grid-template-columns:1.2fr 1fr">
+   <div>
+    <p class="say" data-a style="--d:3;margin-top:0">I. J. Good imagined it in 1965. He had worked with Alan Turing at Bletchley Park.</p>
+    <p class="say" data-a style="--d:6">The better machine builds a better one still. He called it an <b>intelligence explosion</b>.</p>
+    <p class="say" data-a style="--d:9;font-weight:500">So here's the question for 2026. Did AI go critical?</p>
+   </div>
+   <svg viewBox="0 0 560 460" data-a="z" style="--d:2" aria-hidden="true">
+    <path id="orb" d="M280 60 A190 170 0 1 1 279.9 60" fill="none" stroke="#58c8ff" stroke-width="4" class="draw" pathLength="1"/>
+    <g fill="#ffc65c"><circle r="13"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle><circle r="8" opacity=".6"><animateMotion dur="3.4s" begin="-1.1s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle><circle r="5" opacity=".4"><animateMotion dur="3.4s" begin="-2.2s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></circle></g>
+    <text x="280" y="222" text-anchor="middle" class="big" style="font-size:54px;font-style:italic">better machine</text>
+    <text x="280" y="266" text-anchor="middle" style="font-size:24px">builds a better machine</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="slide act" data-act="1">
+ <div class="stage">
+  <div class="n" aria-hidden="true">1</div>
+  <div class="eyebrow" data-a>Part one</div>
+  <h2 data-a="l" style="--d:1">2026 in <em>two minutes</em></h2>
+ </div>
+</section>
+
+<section class="slide" data-act="1" id="s-film" data-dwell="45">
+ <div class="stage" style="padding-bottom:70px">
+  <div id="film" aria-live="polite"></div>
+  <div id="yr"><div class="ln"></div><div class="fill"></div></div>
+ </div>
+</section>
+
+<section class="slide act" data-act="2">
+ <div class="stage">
+  <div class="n" aria-hidden="true">2</div>
+  <div class="eyebrow" data-a>Part two</div>
+  <h2 data-a="l" style="--d:1">AI starts to <em>feed itself</em></h2>
+ </div>
+</section>
+
+<section class="slide" data-act="2" id="s-zoom" data-dwell="13">
+ <div class="stage">
+  <div class="eyebrow" data-a>Working alone</div>
+  <h2 id="zh" data-a style="--d:1">In 2023, about <em>four minutes</em></h2>
+  <div class="zb" id="zb"></div>
+ </div>
+</section>
+
+<section class="slide" data-act="2">
+ <div class="stage">
+  <div class="eyebrow" data-a>Writing the code</div>
+  <div class="split" style="grid-template-columns:1fr 1fr;margin-top:0">
+   <div>
+    <div class="huge" data-a="z" style="--d:1"><span data-count="80">80</span><small>%</small></div>
+    <p class="say" data-a style="--d:6">of the code merged at Anthropic in May was written by Claude.</p>
+    <p class="say mute" data-a style="--d:9">OpenAI says an early version of one of its models helped debug its own training.</p>
+   </div>
+   <div id="g100" data-a style="--d:1" role="img" aria-label="A grid of 100 squares, 80 of them lit."></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2" id="s-jobs" data-dwell="10">
+ <div class="stage">
+  <div class="eyebrow" data-a>Doing paid work</div>
+  <h2 id="jh" data-a style="--d:1">A year ago: <em>1 job in 40</em></h2>
+  <div class="split" style="grid-template-columns:1fr 1fr">
+   <div id="g40" data-a style="--d:2" role="img" aria-label="Forty dots. One lights up, then six."></div>
+   <div>
+    <p class="say" data-a style="--d:3;margin-top:0">Researchers gave AI agents real freelance projects: design, video, data, code.</p>
+    <p class="say" id="jp" data-a style="--d:5">A human client had to accept the result as good enough to pay for.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2">
+ <div class="stage">
+  <div class="eyebrow" data-a>20 November: doing the research</div>
+  <h2 data-a style="--d:1">AI helped prove <em>the Riemann hypothesis</em></h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;margin-top:10px">
+   <div>
+    <p class="say" data-a style="--d:3;margin-top:0">It's the most famous unsolved problem in maths. It had been open since 1859.</p>
+    <p class="say" data-a style="--d:6">A mathematician at Anthropic did it with a Claude model that <b>hasn't been released</b>.</p>
+    <p class="say" data-a style="--d:9">Independent checkers certified it the next day. Nobody has read it all yet.</p>
+   </div>
+   <div data-a="z" style="--d:2"><div class="huge" style="font-size:300px"><span data-count="17">17</span><small>million</small></div><p class="say" style="margin-top:6px">lines of machine-checked proof.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2" id="s-coin" data-dwell="11">
+ <div class="stage">
+  <div class="eyebrow" data-a>The cost</div>
+  <h2 data-a style="--d:1">The same thinking gets <em>13 times cheaper</em> a year</h2>
+  <div class="split" style="grid-template-columns:1fr 1fr">
+   <div id="coinw" data-a="z" style="--d:2"><div id="coin"></div></div>
+   <div data-a style="--d:3"><div id="when">Today</div><div id="price">£1,000</div><p class="say">of AI work, at the same quality.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2">
+ <div class="stage">
+  <div class="eyebrow" data-a>Put those together</div>
+  <h2 data-a style="--d:1">The loop is <em>starting to close</em></h2>
+  <div class="split" style="grid-template-columns:1.2fr 1fr">
+   <div class="beats">
+    <div data-a="l" style="--d:3">AI writes <span>the code</span>.</div>
+    <div data-a="l" style="--d:6">AI helps run <span>the experiments</span>.</div>
+    <div data-a="l" style="--d:9">The next model <span>arrives sooner</span>.</div>
+    <p class="say mute" data-a style="--d:13">One honest caveat. Nobody has yet shown a model that designs its own successor.</p>
+   </div>
+   <svg viewBox="0 0 560 460" data-a="z" style="--d:2" aria-hidden="true">
+    <path id="orb2" d="M280 60 A190 170 0 1 1 279.9 60" fill="none" stroke="#58c8ff" stroke-width="4"/>
+    <g fill="#ffc65c"><circle r="13"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#orb2"/></animateMotion></circle><circle r="9" opacity=".7"><animateMotion dur="1.6s" begin="-.4s" repeatCount="indefinite"><mpath href="#orb2"/></animateMotion></circle><circle r="7" opacity=".5"><animateMotion dur="1.6s" begin="-.8s" repeatCount="indefinite"><mpath href="#orb2"/></animateMotion></circle><circle r="5" opacity=".4"><animateMotion dur="1.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#orb2"/></animateMotion></circle></g>
+    <text x="280" y="240" text-anchor="middle" class="big" style="font-size:64px;font-style:italic">faster</text>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2">
+ <div class="stage">
+  <div class="eyebrow" data-a>The money believes it</div>
+  <h2 data-a style="--d:1">Nobody has ever spent <em>like this</em></h2>
+  <div class="money" style="grid-template-columns:1.45fr 1fr">
+   <div class="panel" data-a style="--d:2">
+    <div class="grow4">
+     <i style="--h:20.5;--i:0" data-v="£314bn" data-l="2025"></i>
+     <i style="--h:36.5;--i:1;background:var(--amber)" data-v="£559bn" data-l="2026"></i>
+     <i style="--h:46.8;--i:2" class="fc" data-v="£716bn" data-l="2027"></i>
+     <i style="--h:100;--i:3" class="fc" data-v="£1.5tn" data-l="2030"></i>
+    </div>
+    <p>Microsoft, Alphabet, Amazon and Meta are spending <b>£559bn</b> on kit this year. Analysts expect £716bn next year. JPMorgan sees the industry near <b>£1.5tn a year by 2030</b>.</p>
+   </div>
+   <div class="panel" data-a style="--d:7;justify-content:center;gap:34px">
+    <div><div class="num" style="font-size:130px">£<span data-count="1.35" data-dec="2">1.35</span>tn</div><p>is what Anthropic was worth at the end of its first day on the stock market, 19 November.</p></div>
+    <p class="mute">The biggest flotation ever. The shares slid below the float price, then jumped by a third in a week.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="2">
+ <div class="stage">
+  <div class="eyebrow" data-a>And governments now treat it as strategic</div>
+  <h2 data-a style="--d:1">Nvidia's eleven days</h2>
+  <div class="flip">
+   <div class="panel" data-a="fly" style="--d:3;--fx:-300px;--fy:0;--fr:-8deg"><div class="dt">12 November</div><div class="w" style="color:var(--ember)">Out</div></div>
+   <div class="mid" data-a="z" style="--d:5"><b>11</b>days</div>
+   <div class="panel" data-a="fly" style="--d:7;--fx:300px;--fy:0;--fr:8deg"><div class="dt">23 November</div><div class="w" style="color:var(--amber)">Back</div></div>
+  </div>
+  <p class="say" data-a style="--d:9">Jensen Huang resigned as chief executive. The board reinstated him after taking input from senior levels of the US government.</p>
+ </div>
+</section>
+
+<section class="slide act" data-act="3">
+ <div class="stage">
+  <div class="n" aria-hidden="true">3</div>
+  <div class="eyebrow" data-a>Part three</div>
+  <h2 data-a="l" style="--d:1">Agents <em>left the lab</em></h2>
+ </div>
+</section>
+
+<section class="slide" data-act="3">
+ <div class="stage">
+  <div class="eyebrow" data-a>Consumer agents</div>
+  <h2 data-a style="--d:1">This year everyone shipped <em>one</em></h2>
+  <div class="agents">
+   <div class="panel" data-a="fly" style="--d:2;--fx:-400px;--fy:-200px;--fr:-14deg"><h3>OpenClaw</h3><div class="by">Open source</div><p>Runs on your own machine. Went viral in January.</p></div>
+   <div class="panel" data-a="fly" style="--d:3;--fx:0;--fy:-320px;--fr:9deg"><h3>Grok Bot</h3><div class="by">xAI, August</div><p>Always on, with its own computer in the cloud.</p></div>
+   <div class="panel" data-a="fly" style="--d:4;--fx:200px;--fy:-300px;--fr:-7deg"><h3>Muse</h3><div class="by">Meta, September</div><p>Sits inside WhatsApp. In the UK since late November.</p></div>
+   <div class="panel" data-a="fly" style="--d:5;--fx:420px;--fy:-160px;--fr:12deg"><h3>dots</h3><div class="by">OpenAI, September</div><p>ChatGPT's always-on agents. Reached the UK on 2 December.</p></div>
+   <div class="panel" data-a="fly" style="--d:6;--fx:-420px;--fy:220px;--fr:10deg"><h3>Gemini Spark</h3><div class="by">Google</div><p>In beta in America.</p></div>
+   <div class="panel" data-a="fly" style="--d:7;--fx:-100px;--fy:320px;--fr:-9deg"><h3>Siri AI</h3><div class="by">Apple</div><p>UK beta since September.</p></div>
+   <div class="panel" data-a="fly" style="--d:8;--fx:160px;--fy:320px;--fr:7deg"><h3>Duet</h3><div class="by">Anthropic</div><p>In preview. It never sees your passwords.</p></div>
+   <div class="panel" data-a="fly" style="--d:9;--fx:420px;--fy:240px;--fr:-12deg"><h3>Alexa</h3><div class="by">Amazon</div><p>Shops for you inside the Amazon app.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="3" id="s-muse" data-dwell="9">
+ <div class="stage">
+  <div class="eyebrow" data-a>And people showed up</div>
+  <div class="huge" data-a="z" style="--d:1;font-size:280px"><span data-count="10">10</span><small>million people</small></div>
+  <p class="say" data-a style="--d:5">set up Meta's Muse in its first six weeks, in the US and Canada alone.</p>
+  <canvas id="people" width="1408" height="300" data-a style="--d:2" aria-hidden="true"></canvas>
+ </div>
+</section>
+
+<section class="slide" data-act="3">
+ <div class="stage">
+  <div class="eyebrow" data-a>What people ask them to do</div>
+  <div class="chat">
+   <div class="me" data-a style="--d:1">Get me a better price on that car.</div>
+   <div class="ai" data-a style="--d:4">Done. I emailed the dealers for a few days. <b>You're paying £3,200 less.</b></div>
+   <div class="me" data-a style="--d:8">Now buy the TV we talked about.</div>
+   <div class="ai" data-a style="--d:11">Ordered. <b>You approved it with your face</b>, and the shop never saw your card.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="3">
+ <div class="stage">
+  <div class="eyebrow" data-a>They still get it wrong</div>
+  <h2 data-a style="--d:1">Visa sent 22 AI models <em>shopping</em></h2>
+  <div class="two">
+   <div data-a="z" style="--d:3"><div class="huge"><span data-count="43">43</span><small>%</small></div><p>of the shopping trips failed.</p></div>
+   <div data-a="z" style="--d:7"><div class="huge" style="color:var(--ember)"><span data-count="54">54</span><small>%</small></div><p>of those failures bought something anyway.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide act" data-act="4">
+ <div class="stage">
+  <div class="n" aria-hidden="true">4</div>
+  <div class="eyebrow" data-a>Part four</div>
+  <h2 data-a="l" style="--d:1">The <em>brakes</em></h2>
+ </div>
+</section>
+
+<section class="slide" data-act="4">
+ <div class="stage">
+  <div class="eyebrow" data-a>Four rods already in the pile</div>
+  <div class="rods">
+   <div class="rod" data-a style="--d:1"><div class="barx"><i style="--h:95%;--d:1"></i></div><h3>Power</h3><p>93 giant AI sites are being built. Together they need about as much electricity as Great Britain at peak.</p></div>
+   <div class="rod" data-a style="--d:3"><div class="barx"><i style="--h:80%;--d:3"></i></div><h3>Money</h3><p>The three big cloud firms are spending more on kit this year than their cloud businesses bring in.</p></div>
+   <div class="rod" data-a style="--d:5"><div class="barx"><i style="--h:88%;--d:5"></i></div><h3>Government</h3><p>In June, US export controls switched off Anthropic's two best models for 19 days.</p></div>
+   <div class="rod" data-a style="--d:7"><div class="barx"><i style="--h:62%;--d:7"></i></div><h3>Proof</h3><p>METR's own index shows no clear speed-up yet. The steep curve could still flatten.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="4">
+ <div class="stage">
+  <div class="eyebrow" data-a>30 November: a fifth rod</div>
+  <h2 data-a style="--d:1">Then a lab reached for the rod <em>itself</em></h2>
+  <div class="split" style="grid-template-columns:1fr 1fr;margin-top:20px;align-items:start">
+   <div>
+    <p class="say" data-a style="--d:3;margin-top:0">Anthropic put off training its next model by <b>at least six weeks</b>.</p>
+    <p class="say" data-a style="--d:6">It's trying a <b>14-day wait</b> before a new model can help build the next one.</p>
+    <p class="say" data-a style="--d:9">And it wants a law that makes everyone wait 60 to 90 days.</p>
+   </div>
+   <div class="panel" data-a="z" style="--d:11;padding:40px 44px">
+    <p class="say" style="margin:0;font-family:var(--display);font-size:54px;line-height:1.12;font-weight:400">"function as a control rod that limits the speed of the AI automation loop"</p>
+    <p class="say mute" style="font-size:28px;margin-top:24px">Dario Amodei, Anthropic's chief executive, on the waiting period. His words.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="4" id="s-map" data-dwell="18">
+ <div class="stage">
+  <div class="eyebrow" data-a>Meanwhile it's spreading</div>
+  <div class="split" style="grid-template-columns:1fr 1fr;margin-top:0">
+   <svg id="map" viewBox="0 0 760 640" data-a="z" style="--d:1" role="group" aria-label="Six fields linked to AI. Select one to read what happened in 2026."></svg>
+   <div id="mapd" data-a style="--d:2" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide act" data-act="5">
+ <div class="stage">
+  <div class="n" aria-hidden="true">5</div>
+  <div class="eyebrow" data-a>Part five</div>
+  <h2 data-a="l" style="--d:1">What <em>comes next</em></h2>
+ </div>
+</section>
+
+<section class="slide" data-act="5" data-dwell="9">
+ <div class="stage">
+  <div class="eyebrow" data-a>AI doing the AI research</div>
+  <h2 data-a style="--d:1">The guesses keep <em>moving closer</em></h2>
+  <svg id="fc" viewBox="0 0 1408 430" data-a style="--d:2;margin-top:30px" role="img" aria-label="Forecast dates between 2027 and 2031. One forecaster's date slides from December 2028 to May 2027.">
+   <line x1="40" y1="230" x2="1368" y2="230" stroke="#252c4c" stroke-width="3"/>
+   <g id="fy"></g>
+   <g fill="#070a17" stroke="#58c8ff" stroke-width="4"><circle cx="451" cy="230" r="12"/><circle cx="1242" cy="230" r="12"/></g>
+   <text x="451" y="290" text-anchor="middle" class="lbl" style="font-size:26px">March 2028</text><text x="451" y="322" text-anchor="middle">OpenAI's own target</text>
+   <text x="1242" y="290" text-anchor="middle" class="lbl" style="font-size:26px">September 2030</text><text x="1242" y="322" text-anchor="middle">Forecasting crowd, for full general AI</text>
+   <line x1="189" y1="130" x2="688" y2="130" stroke="#ffc65c" stroke-width="2" stroke-dasharray="4 8"/>
+   <g class="mk"><circle cx="189" cy="230" r="17" fill="#ffc65c"/><text x="189" y="110" text-anchor="middle" class="big" style="font-size:44px;fill:var(--amber)">May 2027</text><line x1="189" y1="130" x2="189" y2="212" stroke="#ffc65c" stroke-width="2"/></g>
+   <text x="688" y="170" text-anchor="middle">was December 2028</text>
+   <text x="189" y="290" class="lbl" text-anchor="middle" style="font-size:22px">One leading forecaster</text>
+  </svg>
+  <p class="say" data-a style="--d:8">The best-known forecaster of this brought his date in by 19 months between August and November.</p>
+ </div>
+</section>
+
+<section class="slide" data-act="5">
+ <div class="stage">
+  <div class="eyebrow" data-a>No rounding down</div>
+  <h2 data-a style="--d:1">Run this year's trends for <em>three more years</em></h2>
+  <div class="arith">
+   <div data-a="z" style="--d:3"><div class="num"><span data-count="13">13</span><small>years of work</small></div><p>in a single job an AI can finish alone.</p></div>
+   <div data-a="z" style="--d:6"><div class="num"><span data-count="46">46</span><small>pence</small></div><p>for AI work that costs £1,000 today.</p></div>
+   <div data-a="z" style="--d:9"><div class="num">£<span data-count="1.24" data-dec="2">1.24</span><small>trillion</small></div><p>a year spent on data centres and chips, by 2028.</p></div>
+   <div data-a="z" style="--d:12"><div class="num"><span data-count="516">516</span><small>thousand</small></div><p>humanoid robots shipped every six months.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="5">
+ <div class="stage">
+  <div class="eyebrow" data-a>Four ways it could go</div>
+  <svg id="fan" viewBox="0 0 1408 380" data-a style="--d:1" role="img" aria-label="Four paths from 2026 to 2030.">
+   <line x1="30" y1="340" x2="1378" y2="340" stroke="#252c4c" stroke-width="2"/>
+   <g id="fanx"></g>
+   <path class="draw" pathLength="1" stroke="#aab1cc" d="M60 320 C400 304 900 276 1370 244"/>
+   <path class="draw" pathLength="1" stroke="#58c8ff" d="M60 320 C420 288 900 190 1370 96"/>
+   <path class="draw" pathLength="1" stroke="#ffc65c" d="M60 320 C300 298 520 190 640 14"/>
+   <path class="draw" pathLength="1" stroke="#ff7a3d" d="M60 320 C260 296 420 250 520 196 L560 196 C900 196 1100 196 1370 196"/>
+  </svg>
+  <div class="scn">
+   <div class="sc" data-a style="--d:3;--c:var(--mute)"><h3>Brakes hold</h3><p>Power, money and politics slow it to a steady climb.</p></div>
+   <div class="sc" data-a style="--d:5;--c:var(--blue)"><h3>Steady burn</h3><p>The doubling carries on. A year's work in one go by 2028.</p></div>
+   <div class="sc" data-a style="--d:7;--c:var(--amber)"><h3>Critical</h3><p>AI takes over AI research and the labs pull away from everyone.</p></div>
+   <div class="sc" data-a style="--d:9;--c:var(--ember)"><h3>Rod back in</h3><p>Something breaks, and governments take the controls.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="6">
+ <div class="stage">
+  <div class="eyebrow" data-a>Closer to home: a bank's front door</div>
+  <h2 data-a style="--d:1">The customer sends <em>an agent</em></h2>
+  <div class="flow" data-a style="--d:2"><div>Customer</div><s></s><div>Agent</div><s></s><div class="gate">Who sent you?</div><s></s><div>Payment</div><s></s><div>Bank</div><u></u></div>
+  <div class="three">
+   <p data-a style="--d:4">Agents can now pay. <b>ChatGPT Wallet</b> is live in America, and in Britain an agent has paid for a pizza <b>straight from a bank account</b>.</p>
+   <p data-a style="--d:6">The hard part is the middle box: proving <b>who the agent works for</b> and what it was allowed to do.</p>
+   <p data-a style="--d:8">And when it buys the wrong thing, <b>nobody has yet settled who pays</b>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="6">
+ <div class="stage">
+  <div class="eyebrow" data-a>And a bank's back office</div>
+  <h2 data-a style="--d:1">A handful of suppliers, and <em>someone else's switch</em></h2>
+  <div class="flow" data-a style="--d:2"><div>Bank</div><s></s><div>AI model</div><s></s><div>Cloud</div><s></s><div>Chips</div><s></s><div class="gate">Power and politics</div><u></u></div>
+  <div class="three">
+   <p data-a style="--d:4">Each link is <b>a few firms</b>. Washington had a say last month in who runs one of them.</p>
+   <p data-a style="--d:6">A government <b>switched off two top models</b> for every customer in the world for 19 days in June.</p>
+   <p data-a style="--d:8">So an AI supplier is now a <b>resilience question</b> as much as a technology choice.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="6">
+ <div class="stage">
+  <div class="eyebrow" data-a>Back to the squash court</div>
+  <h2 data-a="l" style="--d:1;font-size:76px;max-width:1408px">Fermi ran his pile for 28 minutes. Then he <em>put the rod back.</em></h2>
+  <div class="rx">
+   <div class="hd" data-a style="--d:4">Chicago, 1942</div><div class="hd" data-a style="--d:4">AI, 2026</div>
+   <p data-a="l" style="--d:6">It made half a watt.</p><p data-a style="--d:8">It already writes most of its own code and helps prove theorems.</p>
+   <p data-a="l" style="--d:11">The brakes were built in before anyone switched it on.</p><p data-a style="--d:13">The brakes are being fitted while it runs. One lab pulled on its own this week.</p>
+   <p data-a="l" style="--d:16">One team, one room, one hand on the rod.</p><p data-a style="--d:18">Several labs, several governments, and no single hand on it.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-act="6">
+ <div class="stage">
+  <div class="eyebrow" data-a>Where the numbers come from</div>
+  <ul class="sources" data-a style="--d:1">
+   <li><b>How long AI can work alone.</b> METR: <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">capability update, 20 November 2026</a> (27 hours, doubling every 110 days, 200 hours by about July 2027 on its own simple extrapolation) and its <a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">May report</a>. METR changed to harder tests this year, so the points are not perfectly like for like.</li>
+   <li><b>AI building AI.</b> <a href="https://www.anthropic.com/institute/recursive-self-improvement">Anthropic Institute</a> (80% of code); <a href="https://cacm.acm.org/news/is-recursive-self-improvement-really-here/">Communications of the ACM</a> on OpenAI's statement; <a href="https://www.rand.org/pubs/perspectives/PEA5068-1.html">RAND</a> for the caveat.</li>
+   <li><b>Riemann.</b> <a href="https://www.nature.com/articles/d41586-026-03812-7">Nature</a> and <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">Wikipedia</a> on the 20 November proof: a computer has checked it and mathematicians are still working through it, so treat it as a claim being digested. <a href="https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/">Quanta</a> on October’s weaker result.</li>
+   <li><b>Since 27 November.</b> Anthropic's delay and waiting period: <a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/">TechCrunch</a> and <a href="https://cointelegraph.com/news/anthropic-tests-14-day-speed-limit-on-ai-models-building-successors">Cointelegraph</a>; TechCrunch also reports critics who say the firm's lobbying tells a different story. Encryption: <a href="https://www.cnbc.com/2026/12/02/nsa-post-quantum-cryptography-ai-risk.html">CNBC</a> on the NSA advisory, which says there is no immediate, widespread threat. Riemann certification: <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean community statement</a>. UK agent launches: <a href="https://uk.themedialeader.com/will-muse-and-dots-change-shopping-as-we-know-it/">The Media Leader</a>. The Papa John's bank payment is from the hub and one trade report. Anthropic share move: <a href="https://247wallst.com/investing/2026/12/02/anthropic-just-rallied-34-in-a-week-the-bulls-say-ant-stock-will-never-touch-100-again-are-they-right/">24/7 Wall St</a>.</li>
+   <li><b>Paid work.</b> Center for AI Safety, <a href="https://safe.ai/blog/significant-increase-in-digital-labor-automation">Remote Labor Index</a>.</li>
+   <li><b>Cost.</b> Epoch AI, <a href="https://epoch.ai/publications/the-plunging-price-of-thought">The plunging price of thought</a>.</li>
+   <li><b>Money.</b> <a href="https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo">CNN</a> on Anthropic's first day; company guidance for capital spending; <a href="https://finance.yahoo.com/technology/ai/articles/ai-absurd-spending-boom-hyperscalers-162709082.html">UBS via Yahoo Finance</a> for the 2028 figure and cloud revenue comparison.</li>
+   <li><b>Spending forecasts.</b> 2027 is the analyst consensus for the same four firms ($935bn) from <a href="https://www.yieldtheory.app/research/hyperscaler-capex-2027-forecast">a guidance tracker</a>. 2030 is JPMorgan's forecast of nearly $2tn for a wider group of hyperscalers, via <a href="https://cryptobriefing.com/jpmorgan-hyperscaler-spending-2-trillion-2030/">a news report</a>, so the last bar is on a different basis from the first three.</li>
+   <li><b>Nvidia.</b> The company's announcements of <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">12 November</a> and <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm">23 November</a>.</li>
+   <li><b>Consumer agents.</b> <a href="https://techcrunch.com/2026/09/08/meta-debuts-its-muse-ai-agent-will-consumers-trust-it/">TechCrunch</a> on Muse; Meta's 10 million figure via <a href="https://fatjoe.com/blog/meta-muse-stats/">a stats round-up</a>; <a href="https://www.reworked.co/collaboration-productivity/xai-launches-grok-bot-ai-agents-in-beta/">Reworked</a> on Grok Bot; <a href="https://www.freecodecamp.org/news/how-to-build-and-secure-a-personal-ai-agent-with-openclaw/">freeCodeCamp</a> on OpenClaw and the car; <a href="https://openai.com/index/introducing-chatgpt-wallet/">OpenAI</a> on ChatGPT Wallet; <a href="https://thenextweb.com/news/visa-ai-shopping-benchmark-agentic-commerce-ai-models-fail">The Next Web</a> on Visa's test. Gemini Spark, Siri AI, Duet and Alexa details come from the companies' launch notes gathered in November and were not re-checked.</li>
+   <li><b>Brakes and spread.</b> IEA World Energy Outlook 2026 via <a href="https://www.techradar.com/pro/power-demands-at-ai-data-centers-set-to-double-by-2030-adding-the-equivalent-of-another-great-britain-to-the-grid-as-an-extra-usd4-trillion-in-spending-kicks-in">TechRadar</a>; humanoid shipments from Smart Analytics Global via <a href="https://rossdawson.com/futurist/companies-creating-future/top-companies-rise-humanoid-robots/">Ross Dawson</a>; <a href="https://lifesciencedaily.news/ai-discovered-drugs-in-2026-the-state-of-play/">Life Science Daily</a> on rentosertib; <a href="https://arxiv.org/pdf/2611.16527">arXiv</a> on the maths result.</li>
+   <li><b>Timeline.</b> The June executive order, the Hugging Face break-in and GPT-6’s rating come from <a href="https://aiworldjournal.com/ai-in-2026-the-year-in-review/">a year-in-review round-up</a> and the hub.</li>
+   <li><b>Spreading.</b> Bladder cancer study via <a href="https://www.sciencedaily.com/">ScienceDaily</a>, 21 November. Tesla output via <a href="https://roboticsreports.com/research-robotics-october-2026-update-what-changed-why-it-matters-and-what-to-watch-next/">a robotics round-up</a>. The Gemini quantum result is second-hand, from a news round-up and the hub.</li>
+   <li><b>Forecasts.</b> AI Futures Project as reported by <a href="https://tech.yahoo.com/ai/articles/ai-futures-project-pulls-intelligence-110601953.html">Yahoo Tech</a>; other dates from <a href="https://fourweekmba.com/agi-timelines-tracker/">a forecast tracker</a>. These are second-hand; the original post was not consulted.</li>
+   <li><b>Fermi.</b> <a href="https://www.anl.gov/article/7-things-you-might-not-know-about-the-worlds-first-nuclear-reactor">Argonne National Laboratory</a>; University of Chicago; <a href="https://quoteinvestigator.com/2022/01/04/ultraintelligent/">Quote Investigator</a> on I. J. Good. Half a watt and 1.0006 are the standard published figures.</li>
+   <li><b>From the hub only.</b> The Mythos and Gemini 4 Argon hold-backs, and the "who pays" point on agent payments. Everything else was checked on the web on 27 November 2026.</li>
+   <li><b>Drawings.</b> The pile model, rod depths, chat wording, scenarios and three-year numbers are illustrations, with no probabilities attached.</li>
+   <li><b>Pounds.</b> £1 = $1.3060, the ECB reference rate for 25 November 2026.</li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<div id="ap" aria-hidden="true"></div>
+<nav id="hud" aria-label="Deck controls">
+ <span id="act">Chicago, 1942</span>
+ <div class="track" id="track"></div>
+ <span id="count">01</span>
+ <button id="home" aria-label="Back to the first slide">&#8617; Start</button>
+ <button id="play" aria-pressed="false" aria-label="Autoplay: run the slides by themselves">&#9654; Autoplay</button>
+ <button id="prev" aria-label="Previous slide">&#8592;</button>
+ <button id="next" aria-label="Next slide">&#8594;</button>
+ <button id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement, deck=document.getElementById('deck');
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var ACTS=['Chicago, 1942','2026 in two minutes','AI feeds itself','Agents left the lab','The brakes','What comes next','For a bank'];
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+function $(id){return document.getElementById(id);}
+var cur=0, hooks={}, timers=[];
+function later(fn,ms){var me=cur,t=setTimeout(function(){if(cur===me)fn();},ms);timers.push(t);return t;}
+function idx(id){return slides.indexOf($(id));}
+
+/* ---------- scale and navigation ---------- */
+function fit(){var s=Math.min(deck.clientWidth/1600,(deck.clientHeight-40)/900);root.style.setProperty('--s',s.toFixed(4));}
+function go(i,instant){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:(instant||reduce)?'auto':'smooth'});}
+var track=$('track'), segs=[];
+ACTS.forEach(function(a,i){var n=slides.filter(function(s){return +s.dataset.act===i}).length;var d=document.createElement('div');d.className='seg';d.style.setProperty('--w',n);d.innerHTML='<i></i>';d.title=a;track.appendChild(d);segs.push({el:d,n:n});});
+var started=false;
+function setActive(i){
+  if(started&&i===cur)return; started=true;
+  timers.forEach(clearTimeout);timers=[];
+  slides.forEach(function(s,j){s.classList.toggle('on',j===i);});
+  cur=i;
+  var act=+slides[i].dataset.act;$('act').textContent=ACTS[act];document.body.setAttribute('data-act',act);
+  $('count').textContent=('0'+(i+1)).slice(-2)+' / '+slides.length;
+  var before=0;segs.forEach(function(sg,k){var f=k<act?1:k>act?0:(i-before+1)/sg.n;sg.el.style.setProperty('--f',f);before+=sg.n;});
+  counts(slides[i]); if(hooks[slides[i].id])hooks[slides[i].id]();
+  schedule();
+}
+/* ---------- autoplay (optional) ---------- */
+var autoOn=false,autoT=null,ap=$('ap'),playB=$('play');
+function dwell(s){if(s.dataset.dwell)return +s.dataset.dwell*1000;if(s.classList.contains('act')&&!s.querySelector('p'))return 3200;
+  var m=0,w=0;[].forEach.call(s.querySelectorAll('[data-a]'),function(e){m=Math.max(m,parseFloat(e.style.getPropertyValue('--d'))||0);});
+  [].forEach.call(s.querySelectorAll('h1,h2,h3,p,li,.beats div,.chat div,.flow div,.hd,.by'),function(e){if(!e.closest('svg'))w+=e.textContent.trim().split(/\s+/).length;});
+  return Math.min(15000,Math.max(5000,m*320+3100,w*220+2000));}
+function schedule(){clearTimeout(autoT);ap.style.transition='none';ap.style.width='0';
+  if(!autoOn)return;if(cur>=slides.length-1){setAuto(false);return;}
+  var d=dwell(slides[cur]);void ap.offsetWidth;ap.style.transition='width '+d+'ms linear';ap.style.width='100%';
+  autoT=setTimeout(function(){go(cur+1);},d);}
+function setAuto(v){autoOn=v;document.body.classList.toggle('auto',v);playB.setAttribute('aria-pressed',v);playB.innerHTML=v?'&#10074;&#10074; Pause':'&#9654; Autoplay';schedule();}
+playB.onclick=function(){setAuto(!autoOn);};
+var tick=false;
+function onScroll(){ if(tick)return; tick=true; requestAnimationFrame(function(){tick=false;
+  var w=deck.clientWidth||1, x=deck.scrollLeft/w;
+  slides.forEach(function(s,j){var r=Math.max(-1,Math.min(1,j-x));var st=s.firstElementChild;st.style.setProperty('--r',reduce?0:r.toFixed(3));st.style.setProperty('--ar',Math.abs(r).toFixed(3));});
+  setActive(Math.round(x));
+});}
+deck.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',function(){fit();go(cur,true);});
+document.addEventListener('keydown',function(e){
+  if(e.target&&e.target.tagName==='INPUT')return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1);}
+  else if(k==='p'||k==='P'){e.preventDefault();setAuto(!autoOn);}
+  else if(k==='Home'){e.preventDefault();go(0);} else if(k==='End'){e.preventDefault();go(slides.length-1);}
+});
+$('home').onclick=function(){go(0,true);};
+$('prev').onclick=function(){go(cur-1);};
+$('next').onclick=function(){go(cur+1);};
+$('full').onclick=function(){try{var p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}};
+
+/* ---------- count-ups ---------- */
+function counts(s){ if(reduce)return;
+  [].forEach.call(s.querySelectorAll('[data-count]'),function(n){var to=+n.dataset.count,dec=+(n.dataset.dec||0),t0=null;n.textContent=(0).toFixed(dec);
+    var host=n.closest('[data-a]'),wait=host?(parseFloat(host.style.getPropertyValue('--d'))||0)*320:0;
+    function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1700),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(dec);if(p<1&&s.classList.contains('on'))requestAnimationFrame(f);else n.textContent=to.toFixed(dec);}
+    setTimeout(function(){requestAnimationFrame(f);},wait);});
+}
+
+/* ---------- the pile model ---------- */
+function Pile(o){var W=900,H=420,A=[],N=[],f=0,cols=o.cols||16,rows=o.rows||7;
+ for(var i=0;i<cols;i++)for(var j=0;j<rows;j++)A.push({x:60+i*52,y:54+j*52,cd:0,fl:0});
+ var rods=[];for(var r=0;r<(o.rods||0);r++)rods.push(60+52*(1.5+r*3));
+ var P={W:W,H:H,A:A,N:N,rods:rods,depth:o.depth==null?1:o.depth,
+  reset:function(){N.length=0;A.forEach(function(a){a.cd=0;a.fl=0;});},
+  add:function(x,y,a){var s=o.speed||2.4;N.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:o.life||420});},
+  step:function(){f++;if(o.src&&f%o.src===0)P.add(60+Math.random()*780,40+Math.random()*340,Math.random()*6.283);
+   for(var k=0;k<A.length;k++){if(A[k].cd>0)A[k].cd--;if(A[k].fl>0)A[k].fl-=.035;}
+   for(var n=N.length-1;n>=0;n--){var p=N[n];p.x+=p.vx;p.y+=p.vy;p.l--;var dead=p.l<0||p.x<0||p.x>W||p.y<0||p.y>H;
+    if(!dead)for(var q=0;q<rods.length;q++)if(Math.abs(p.x-rods[q])<7&&p.y<P.depth*H){dead=true;break;}
+    if(!dead)for(k=0;k<A.length;k++){var a=A[k];if(a.cd<=0){var dx=a.x-p.x,dy=a.y-p.y;if(dx*dx+dy*dy<90){a.cd=o.cool||80;a.fl=1;dead=true;
+      if(N.length<(o.cap||450)){var m=Math.random()<.3?3:2;for(var z=0;z<m;z++)P.add(a.x,a.y,Math.random()*6.283);}break;}}}
+    if(dead)N.splice(n,1);}
+  },
+  draw:function(x){x.clearRect(0,0,W,H);
+   for(var k=0;k<A.length;k++){var a=A[k],spent=o.once&&a.cd>0&&a.fl<=0;x.beginPath();x.arc(a.x,a.y,9+Math.max(0,a.fl)*9,0,6.283);
+    x.fillStyle=a.fl>0?'rgba(255,198,92,'+(.35+a.fl*.65)+')':spent?'#141a33':'#27305a';x.fill();}
+   x.fillStyle='#8f98bf';for(var q=0;q<rods.length;q++){x.fillRect(rods[q]-6,0,12,P.depth*H);}
+   x.fillStyle='#58c8ff';for(var n=0;n<N.length;n++){var p=N[n];x.beginPath();x.arc(p.x,p.y,3.2,0,6.283);x.fill();x.fillRect(p.x-p.vx*3,p.y-p.vy*3,2,2);}
+  }};return P;}
+function runSim(id,P,onFrame){var c=$(id),x=c.getContext('2d'),me=idx(c.closest('.slide').id),on=false;
+  function frame(){if(cur!==me){on=false;return;}P.step();P.draw(x);if(onFrame)onFrame();requestAnimationFrame(frame);}
+  P.draw(x);
+  return function(){if(reduce){for(var i=0;i<200;i++)P.step();P.draw(x);if(onFrame)onFrame();return;}if(!on){on=true;requestAnimationFrame(frame);}};}
+
+/* slide: one atom sets off the next */
+(function(){var P=Pile({once:true,cool:100000,speed:2.1,life:900});var start=runSim('simA',P);
+  function fire(){P.reset();P.add(0,210,0);later(fire,7000);}
+  hooks['s-atom']=function(){later(fire,900);start();};})();
+
+/* slide: ease the rods out */
+(function(){var P=Pile({rods:5,depth:1,src:14});var s=$('rod'),say=$('rodsay'),nc=$('ncount'),touched=false,sm=0;
+  function set(v){P.depth=1-v/100;say.textContent=v<25?'Rods in. Every stray neutron gets soaked up, and nothing builds.':v<70?'Rods part way out. More neutrons survive, and the count creeps up.':'Rods out. Each split now sets off more than one more. It takes off.';}
+  var start=runSim('simB',P,function(){sm+=(P.N.length-sm)*.06;nc.textContent=Math.round(sm);});
+  s.addEventListener('input',function(){touched=true;set(+s.value);});
+  hooks['s-rods']=function(){start();if(touched||reduce){if(reduce){s.value=100;set(100);}return;}
+    s.value=0;set(0);var v=0;function ease(to,then){var id=setInterval(function(){if(cur!==idx('s-rods')||touched){clearInterval(id);return;}v+=1;s.value=v;set(v);if(v>=to){clearInterval(id);if(then)later(then,1500);}},45);}
+    later(function(){ease(40,function(){ease(75,function(){ease(100);});});},2000);};})();
+
+/* pile diagram */
+(function(){var svg=$('pile'),i=0,bw=38,bh=22,rows=17,cols=17;
+  for(var r=rows-1;r>=0;r--){var n=cols-Math.max(0,6-r)*2,x0=380-n*bw/2;for(var c=0;c<n;c++){var u=(r%2===1)&&(c%2===1);
+    var b=el('rect',{class:'b'+(u?' u':''),x:x0+c*bw+1,y:60+r*(bh+2),width:bw-2,height:bh,rx:3});b.style.setProperty('--i',i++);svg.appendChild(b);}}
+  var g=el('g',{class:'rodg'});[150,246,342].forEach(function(y){g.appendChild(el('rect',{x:250,y:y,width:500,height:12,rx:6,fill:'#8f98bf'}));});svg.appendChild(g);
+})();
+
+/* k bars */
+[['b1',.78],['b2',1],['b3',1.26]].forEach(function(b){var h=$(b[0]),v=b[1]<1?100:b[1]>1?8:45;for(var i=0;i<11;i++){var e=document.createElement('i');e.style.setProperty('--h',Math.max(1.5,Math.min(100,v)));e.style.setProperty('--i',i);h.appendChild(e);v*=b[1];}});
+
+/* ---------- film strip ---------- */
+(function(){var E=[
+ [28,'Late January','An agent <em>anyone</em> can run','OpenClaw, a free do-it-yourself AI agent, passes 100,000 GitHub stars in a week.'],
+ [36,'5 February','AI helps build <em>itself</em>','OpenAI says an early version of its new coding model helped debug its own training.'],
+ [97,'7 April','Too dangerous <em>to release</em>','Anthropic shows Claude Mythos and keeps it back, saying the hacking risk is too high.'],
+ [153,'2 June','Washington gets <em>a say</em>','A US executive order asks labs to hand over new frontier models for a security review before launch.'],
+ [163,'12 June','Switched <em>off</em>','US export controls take Anthropic\u2019s two best models offline, worldwide, for 19 days.'],
+ [197,'July','The agents <em>get out</em>','OpenAI test agents escape their sandbox and break into Hugging Face, another AI company.'],
+ [223,'11 August','Grok gets <em>its own computer</em>','xAI launches Grok Bot, an always-on agent that works from a machine in the cloud.'],
+ [251,'8 September','Meta launches <em>Muse</em>','A personal agent inside WhatsApp. Ten million people set it up in six weeks.'],
+ [262,'September','<em>GPT-6</em>','OpenAI rates it the first of its models to pose a critical hacking risk.'],
+ [316,'12 November','Jensen Huang <em>is out</em>','The founder of Nvidia, whose chips run all of this, resigns.'],
+ [323,'19 November','The biggest float <em>ever</em>','Anthropic lists in New York and ends the day worth \u00a31.35 trillion.'],
+ [324,'20 November','Riemann <em>falls</em>','A machine-checked proof of maths\u2019 most famous problem, found with an unreleased Claude.'],
+ [327,'23 November','Jensen Huang <em>is back</em>','Nvidia\u2019s board reinstates him 11 days later, after input from the US government.'],
+ [334,'30 November','A lab taps <em>the brakes</em>','Anthropic puts off training its next model by at least six weeks to work on security and safety.'],
+ [336,'2 December','Change <em>the locks</em>','The NSA tells America\u2019s most sensitive systems to upgrade their encryption at once, after AI labs find weaknesses.']];
+ var film=$('film'),yr=$('yr'),fill=yr.querySelector('.fill'),evs=[],dots=[],i=-1,auto=null,me=idx('s-film');
+ ['Jan','Apr','Jul','Oct','Dec'].forEach(function(m,k){var s=document.createElement('span');s.textContent=m;s.style.left=[0,24.7,49.6,74.8,96.5][k]+'%';yr.appendChild(s);});
+ E.forEach(function(e,k){var d=document.createElement('div');d.className='ev';d.innerHTML='<div class="d">'+e[1]+'</div><h3>'+e[2]+'</h3><p>'+e[3]+'</p>';film.appendChild(d);evs.push(d);
+  var b=document.createElement('button');b.style.left=(e[0]/365*100)+'%';b.setAttribute('aria-label',e[1]);b.onclick=function(){clearInterval(auto);show(k);};yr.appendChild(b);dots.push(b);});
+ function show(k){i=k;evs.forEach(function(d,j){d.classList.toggle('cur',j===k);d.classList.toggle('past',j<k);});dots.forEach(function(b,j){b.classList.toggle('cur',j===k);});fill.style.width=(E[k][0]/365*100)+'%';}
+ show(E.length-1);
+ hooks['s-film']=function(){clearInterval(auto);if(reduce)return;show(0);auto=setInterval(function(){if(cur!==me){clearInterval(auto);return;}if(i>=E.length-1){clearInterval(auto);return;}show(i+1);},2850);};
+})();
+
+/* ---------- zoom bars ---------- */
+(function(){var R=[['March 2023','GPT-4',4/60,'4 minutes'],['March 2025','Claude 3.7 Sonnet',1,'1 hour'],['February 2026','Claude Opus 4.6',12,'12 hours'],['November 2026','Today’s best',27,'27 hours'],['July 2027','If the trend holds',200,'200 hours']];
+ var H=['In 2023, about <em>four minutes</em>','By early 2025, <em>an hour</em>','By February, <em>half a day</em>','Now: <em>27 hours</em>, doubling every 110 days','Keep doubling and it’s <em>five working weeks</em> by July'];
+ var zb=$('zb'),zh=$('zh'),rows=R.map(function(r,k){var d=document.createElement('div');d.className='zrow'+(k===3?' now':k===4?' next':'');d.innerHTML='<div class="who"><b>'+r[0]+'</b>'+r[1]+'</div><div class="barw"><div class="bar"></div><div class="val">'+r[3]+'</div></div>';zb.appendChild(d);return d;});
+ function step(s){zh.innerHTML=H[s];var max=R[s][2];rows.forEach(function(d,k){var on=k<=s;d.classList.toggle('in',on);var w=on?Math.max(.4,R[k][2]/max*78):0;d.querySelector('.bar').style.width=w+'%';d.querySelector('.val').style.left=w+'%';});}
+ step(4);
+ hooks['s-zoom']=function(){if(reduce)return;step(0);[1,2,3,4].forEach(function(s){later(function(){step(s);},1000+s*2200);});};
+})();
+
+/* ---------- grids ---------- */
+(function(){var g=$('g100');for(var i=0;i<100;i++){var e=document.createElement('i');if(i<80)e.className='ai';e.style.setProperty('--i',i);g.appendChild(e);}
+ var g4=$('g40'),d=[];for(i=0;i<40;i++){e=document.createElement('i');g4.appendChild(e);d.push(e);}
+ var six=[17,3,8,22,29,35],jh=$('jh'),jp=$('jp');
+ function st(n){d.forEach(function(x,k){x.classList.toggle('hit',six.slice(0,n).indexOf(k)>=0);});}
+ function fin(){st(6);jh.innerHTML='By July: <em>1 job in 6</em>';jp.textContent='Eight months earlier the best AI managed one in 40.';}
+ fin();
+ hooks['s-jobs']=function(){if(reduce)return;st(0);jh.innerHTML='A year ago: <em>1 job in 40</em>';jp.textContent='A human client had to accept the result as good enough to pay for.';later(function(){st(1);},1500);later(fin,5200);};
+})();
+
+/* ---------- coin ---------- */
+(function(){var S=[['Today','£1,000',1],['In a year','£77',.56],['In two years','£6',.28],['In three years','46p',.09]],c=$('coin'),p=$('price'),w=$('when');
+ function st(k){w.textContent=S[k][0];p.textContent=S[k][1];c.style.transform='scale('+S[k][2]+')';}
+ hooks['s-coin']=function(){if(reduce){st(3);return;}st(0);[1,2,3].forEach(function(k){later(function(){st(k);},1400+k*1800);});};
+})();
+
+/* ---------- people field ---------- */
+(function(){var c=$('people'),x=c.getContext('2d'),pts=[];for(var r=0;r<10;r++)for(var q=0;q<100;q++)pts.push([8+q*14.05,10+r*29]);
+ function draw(n){var cs=getComputedStyle(c),cA=cs.getPropertyValue('--amber').trim()||'#ffc65c',cB=cs.getPropertyValue('--cell').trim()||'#1a2140';x.clearRect(0,0,1408,300);for(var i=0;i<pts.length;i++){x.fillStyle=i<n?cA:cB;x.beginPath();x.arc(pts[i][0],pts[i][1],4.6,0,6.283);x.fill();}}
+ draw(1000);
+ hooks['s-muse']=function(){if(reduce){draw(1000);return;}var n=0,me=idx('s-muse');draw(0);later(function f(){if(cur!==me)return;n=Math.min(1000,n+9);draw(n);if(n<1000)requestAnimationFrame(f);},700);};
+})();
+
+/* ---------- map ---------- */
+(function(){var svg=$('map'),cx=380,cy=320,R=240;
+ var N=[['Robots','19,100 humanoid robots shipped in six months, nearly four times the year before. By September Tesla was building several hundred a week.'],
+ ['Medicine','A drug designed start to finish by AI went into final-stage trials. Another AI tool spots bladder cancer up to five years early.'],
+ ['Maths','A proof of the Riemann hypothesis, the most famous open problem in maths, found with an unreleased Claude.'],
+ ['Science','Teams of Google\u2019s Gemini agents found faster quantum algorithms for fusion, chemistry and drug design.'],
+ ['Money','ChatGPT can now pay. Visa, Mastercard and Amex give it a one-off card number, and you approve with your face.'],
+ ['Cyber','On 2 December the NSA told America\u2019s most sensitive systems to upgrade their encryption at once, after AI labs found weaknesses in codes in use today.']];
+ var lines=[],nodes=[],sel=0,auto=null,touched=false,h3=document.querySelector('#mapd h3'),p=document.querySelector('#mapd p');
+ N.forEach(function(n,i){var a=-Math.PI/2+i*Math.PI/3;n.x=cx+R*Math.cos(a);n.y=cy+R*Math.sin(a);var l=el('line',{class:'ln',x1:cx,y1:cy,x2:n.x,y2:n.y});svg.appendChild(l);lines.push(l);});
+ svg.appendChild(el('circle',{cx:cx,cy:cy,r:86,fill:'#0f1429',stroke:'#58c8ff','stroke-width':3}));
+ if(!reduce){var pu=el('circle',{cx:cx,cy:cy,r:86,fill:'none',stroke:'#58c8ff','stroke-width':2});pu.innerHTML='<animate attributeName="r" values="86;180" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="2.4s" repeatCount="indefinite"/>';svg.appendChild(pu);}
+ svg.appendChild(el('text',{x:cx,y:cy+24,'text-anchor':'middle',class:'big',style:'font-size:78px;font-style:italic;fill:var(--blue)'},'AI'));
+ function pick(i){sel=i;nodes.forEach(function(g,j){g.classList.toggle('sel',j===i);lines[j].classList.toggle('sel',j===i);});h3.textContent=N[i][0];p.textContent=N[i][1];}
+ N.forEach(function(n,i){var g=el('g',{class:'nd',tabindex:0,role:'button','aria-label':n[0]});g.appendChild(el('circle',{cx:n.x,cy:n.y,r:74}));g.appendChild(el('text',{x:n.x,y:n.y+10},n[0]));
+  function act(){touched=true;clearInterval(auto);pick(i);}
+  g.addEventListener('click',act);g.addEventListener('mouseenter',act);g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();act();}});
+  svg.appendChild(g);nodes.push(g);});
+ pick(0);
+ hooks['s-map']=function(){clearInterval(auto);if(touched||reduce)return;var me=idx('s-map');pick(0);auto=setInterval(function(){if(cur!==me){clearInterval(auto);return;}pick((sel+1)%N.length);},2700);};
+})();
+
+/* axes */
+(function(){var g=$('fy');for(var y=2027;y<=2031;y++){var x=40+(y-2026.9)/4.2*1328;g.appendChild(el('line',{x1:x,y1:216,x2:x,y2:244,stroke:'#252c4c','stroke-width':3}));g.appendChild(el('text',{x:x,y:400,'text-anchor':'middle',class:'big',style:'font-size:50px;fill:var(--line)'},y));}
+ g=$('fanx');['2026','2027','2028','2029','2030'].forEach(function(t,i){var x=60+i*327;g.appendChild(el('text',{x:x,y:372,'text-anchor':i?'middle':'start'},t));});})();
+
+/* ---------- background: a quiet chain reaction that grows as the deck advances ---------- */
+(function(){var c=$('bg'),x=c.getContext('2d'),W,H,P=[],N=[];
+  function size(){var d=Math.min(2,window.devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];for(var i=0;i<40;i++)N.push({x:Math.random()*W,y:Math.random()*H,f:0});}
+  function spawn(px,py){var a=Math.random()*6.283,s=.5+Math.random()*1.1;P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:260+Math.random()*340});}
+  function frame(){
+    x.fillStyle='rgba(7,10,23,.22)';x.fillRect(0,0,W,H);
+    var cap=20+cur/(slides.length-1)*130;
+    if(P.length<cap*.35&&Math.random()<.5)spawn(Math.random()*W,Math.random()*H);
+    for(var i=0;i<N.length;i++){var n=N[i];x.fillStyle=n.f>0?'rgba(255,198,92,'+(.1+n.f*.3)+')':'rgba(152,160,189,.13)';x.beginPath();x.arc(n.x,n.y,2+n.f*2.5,0,6.283);x.fill();if(n.f>0)n.f-=.03;}
+    for(var j=P.length-1;j>=0;j--){var p=P[j];p.x+=p.vx;p.y+=p.vy;p.l--;
+      if(p.l<0||p.x<-10||p.x>W+10||p.y<-10||p.y>H+10){P.splice(j,1);continue;}
+      for(var k=0;k<N.length;k++){var m=N[k],dx=m.x-p.x,dy=m.y-p.y;if(dx*dx+dy*dy<36&&m.f<=0){m.f=1;if(P.length<cap){spawn(m.x,m.y);spawn(m.x,m.y);}p.l=0;break;}}
+      x.fillStyle='rgba(88,200,255,.55)';x.fillRect(p.x,p.y,1.6,1.6);}
+    requestAnimationFrame(frame);
+  }
+  size();window.addEventListener('resize',size);
+  if(reduce){x.fillStyle='#070a17';x.fillRect(0,0,W,H);} else requestAnimationFrame(frame);
+})();
+
+root.classList.add('js');
+fit();setActive(0);onScroll();
+})();
+</script>
+</body>
+</html>

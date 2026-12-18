@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disruption Watch | Issue #176 | 16 November 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Inter', sans-serif;
+ background-color: #fafaf9;
+ color: #1c1917;
+ line-height: 1.6;
+ }
+
+ /* HEADER */
+ header {
+ padding: 40px;
+ text-align: center;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .header-date {
+ font-size: 14px;
+ color: #6b7280;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .header-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 48px;
+ font-weight: 700;
+ margin-bottom: 10px;
+ }
+
+ .header-subtitle {
+ font-size: 16px;
+ color: #6b7280;
+ font-weight: 400;
+ }
+
+ .run-flag {
+ display: inline-block;
+ margin-top: 10px;
+ padding: 4px 12px;
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+
+ /* THREE THINGS CALLOUT */
+ .three-things-callout {
+ max-width: 900px;
+ margin: 16px auto;
+ padding: 0 40px;
+ }
+ .three-things-callout a {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ background: #EEF2FF;
+ border: 1px solid #C7D2FE;
+ border-radius: 6px;
+ padding: 14px 20px;
+ text-decoration: none;
+ transition: background 0.15s, border-color 0.15s;
+ }
+ .three-things-callout a:hover {
+ background: #E0E7FF;
+ border-color: #A5B4FC;
+ }
+ .three-things-callout .tt-icon {
+ flex-shrink: 0;
+ width: 32px;
+ height: 32px;
+ background: #4F46E5;
+ border-radius: 50%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 0.85rem;
+ font-weight: 800;
+ color: #fff;
+ }
+ .three-things-callout .tt-text {
+ flex: 1;
+ }
+ .three-things-callout .tt-label {
+ font-size: 0.82rem;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .three-things-callout .tt-sub {
+ font-size: 0.75rem;
+ color: #57534e;
+ margin-top: 1px;
+ }
+ .three-things-callout .tt-arrow {
+ font-size: 1.1rem;
+ color: #4F46E5;
+ font-weight: 600;
+ }
+
+ /* SCROLLING DATA TICKER */
+ .ticker-container {
+ background-color: #ffffff;
+ border-top: 1px solid #e5e7eb;
+ border-bottom: 1px solid #e5e7eb;
+ padding: 20px 0;
+ overflow: hidden;
+ }
+
+ .ticker-wrapper {
+ display: flex;
+ animation: scroll-left 60s linear infinite;
+ gap: 40px;
+ padding: 0 40px;
+ white-space: nowrap;
+ }
+
+ .ticker-item {
+ flex-shrink: 0;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1c1917;
+ padding: 8px 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ }
+
+ .ticker-item::before {
+ content: '';
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ display: inline-block;
+ margin-right: 4px;
+ }
+
+ .ticker-item.digital-trust::before { background-color: #dc2626; }
+ .ticker-item.digital-markets::before { background-color: #059669; }
+ .ticker-item.ai-agents::before { background-color: #4F46E5; }
+ .ticker-item.quantum::before { background-color: #7C3AED; }
+ .ticker-item.interface::before { background-color: #0891B2; }
+ .ticker-item.bio-human::before { background-color: #DB2777; }
+ .ticker-item.business-finance::before { background-color: #EA580C; }
+ .ticker-item.consumer::before { background-color: #0D9488; }
+ .ticker-item.left-field::before { background-color: #D97706; }
+ .ticker-item.climate::before { background-color: #16A34A; }
+ .ticker-item.geopolitical::before { background-color: #7C3AED; }
+ .ticker-item.workforce::before { background-color: #BE185D; }
+
+ @keyframes scroll-left {
+ 0% {
+ transform: translateX(0);
+ }
+ 100% {
+ transform: translateX(-50%);
+ }
+ }
+
+ /* MAIN CONTENT */
+ main {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 40px;
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 32px;
+ font-weight: 700;
+ margin-bottom: 30px;
+ padding-bottom: 15px;
+ border-bottom: 1px solid #e5e7eb;
+ }
+
+ .zeitgeist-status {
+ display: inline-block;
+ padding: 4px 10px;
+ border-radius: 12px;
+ font-size: 11px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-top: 10px;
+ }
+
+ .status-hot {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ }
+
+ .status-heating {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .status-cooling {
+ background-color: #E0F2FE;
+ color: #0C2340;
+ }
+
+ .status-dormant {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .status-new {
+ background-color: #DCFCE7;
+ color: #166534;
+ }
+
+ /* CIPHER TAG */
+ .cipher-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ background-color: #f3f4f6;
+ color: #374151;
+ letter-spacing: 0.3px;
+ border: 1px solid #e5e7eb;
+ cursor: help;
+ }
+ .cipher-tag .cipher-icon {
+ font-weight: 800;
+ color: #4F46E5;
+ }
+
+ .cipher-rationale {
+ font-size: 13px;
+ font-style: italic;
+ color: #6b7280;
+ margin: 12px 0 4px 0;
+ line-height: 1.5;
+ }
+
+ /* LEAD SIGNAL */
+ .lead-signal {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ border-left: 4px solid #dc2626;
+ }
+
+ .lead-kicker {
+ font-size: 12px;
+ font-weight: 700;
+ color: #dc2626;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ margin-bottom: 10px;
+ }
+
+ .lead-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 36px;
+ font-weight: 700;
+ margin-bottom: 20px;
+ line-height: 1.3;
+ }
+
+ .lead-text {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ }
+
+ .lead-text::first-letter {
+ font-size: 64px;
+ font-weight: 700;
+ float: left;
+ line-height: 0.8;
+ padding-right: 8px;
+ padding-top: 3px;
+ font-family: 'Playfair Display', serif;
+ }
+
+ /* LENS SECTIONS */
+ .lens-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 30px;
+ border-left: 4px solid #4F46E5;
+ }
+
+ .lens-section.heat-8 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-9 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-section.heat-10 {
+ border-left-color: #dc2626;
+ }
+
+ .lens-header {
+ display: flex;
+ align-items: center;
+ gap: 15px;
+ margin-bottom: 20px;
+ flex-wrap: wrap;
+ }
+
+ .lens-tag {
+ display: inline-block;
+ padding: 6px 12px;
+ border-radius: 20px;
+ font-size: 12px;
+ font-weight: 600;
+ color: #ffffff;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ flex-shrink: 0;
+ }
+
+ .lens-tag.ai-agents { background-color: #4F46E5; }
+ .lens-tag.quantum { background-color: #7C3AED; }
+ .lens-tag.digital-markets { background-color: #059669; }
+ .lens-tag.digital-trust { background-color: #dc2626; }
+ .lens-tag.interface { background-color: #0891B2; }
+ .lens-tag.bio-human { background-color: #DB2777; }
+ .lens-tag.business-finance { background-color: #EA580C; }
+ .lens-tag.consumer { background-color: #0D9488; }
+ .lens-tag.left-field { background-color: #D97706; }
+ .lens-tag.climate { background-color: #16A34A; }
+ .lens-tag.geopolitical { background-color: #7C3AED; }
+ .lens-tag.workforce { background-color: #BE185D; }
+
+ .lens-score-badge {
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ margin-left: auto;
+ }
+ .lens-score-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ color: #1c1917;
+ }
+ .lens-score-label {
+ font-size: 10px;
+ font-weight: 600;
+ color: #9ca3af;
+ text-transform: uppercase;
+ letter-spacing: 0.5px;
+ }
+ .signal-bar {
+ display: flex;
+ gap: 2px;
+ align-items: flex-end;
+ }
+ .signal-bar .bar {
+ width: 4px;
+ height: 8px;
+ border-radius: 1px;
+ background-color: #e5e7eb;
+ }
+ .signal-bar .bar.active { background-color: #4F46E5; }
+ .signal-bar.hot .bar.active { background-color: #dc2626; }
+ .signal-bar.heating .bar.active { background-color: #D97706; }
+
+ .lens-headline {
+ font-family: 'Playfair Display', serif;
+ font-size: 28px;
+ font-weight: 700;
+ margin: 20px 0 20px 0;
+ line-height: 1.3;
+ }
+
+ .lens-body {
+ font-size: 15px;
+ line-height: 1.8;
+ color: #374151;
+ margin-bottom: 20px;
+ }
+
+ .lens-body p {
+ margin-bottom: 15px;
+ }
+
+ .lens-so-what {
+ padding: 15px;
+ background-color: #f9fafb;
+ border-left: 3px solid #dc2626;
+ margin: 20px 0;
+ font-weight: 600;
+ font-size: 14px;
+ color: #1c1917;
+ }
+
+ .convergence-note {
+ font-size: 13px;
+ color: #4F46E5;
+ font-weight: 600;
+ margin-top: 10px;
+ }
+
+ .also-know {
+ font-size: 13px;
+ color: #6b7280;
+ background-color: #f9fafb;
+ padding: 15px;
+ border-left: 3px solid;
+ margin: 20px 0;
+ line-height: 1.6;
+ }
+
+ .also-know ul {
+ margin-left: 20px;
+ margin-top: 8px;
+ }
+
+ .also-know li {
+ margin-bottom: 6px;
+ }
+
+ .archetype-tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin-top: 12px;
+ padding-top: 12px;
+ border-top: 1px solid #f3f4f6;
+ }
+ .archetype-tag {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ padding: 4px 10px;
+ border-radius: 4px;
+ font-size: 11px;
+ font-weight: 600;
+ margin-right: 0;
+ }
+ .archetype-tag.impact-disrupted {
+ background-color: #FEE2E2;
+ color: #991B1B;
+ border-left: 3px solid #dc2626;
+ }
+ .archetype-tag.impact-watch {
+ background-color: #FEF3C7;
+ color: #92400E;
+ border-left: 3px solid #D97706;
+ }
+ .archetype-tag.impact-opportunity {
+ background-color: #DCFCE7;
+ color: #166534;
+ border-left: 3px solid #16A34A;
+ }
+ .archetype-tag.impact-neutral {
+ background-color: #F3F4F6;
+ color: #6b7280;
+ border-left: 3px solid #9ca3af;
+ }
+
+ /* LENS FOOTNOTES */
+ .lens-footnotes {
+ margin-top: 16px;
+ padding-top: 12px;
+ border-top: 1px dashed #e5e7eb;
+ }
+ .footnote {
+ font-size: 11px;
+ color: #9ca3af;
+ line-height: 1.6;
+ margin-bottom: 4px;
+ }
+ .fn-num {
+ font-weight: 700;
+ color: #6b7280;
+ margin-right: 4px;
+ }
+ .footnote a {
+ color: #6b7280;
+ text-decoration: none;
+ border-bottom: 1px dotted #d1d5db;
+ }
+ .footnote a:hover {
+ color: #4F46E5;
+ }
+
+ /* KEEP AN EYE ON */
+ .keep-eye-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .keep-eye-list {
+ list-style: none;
+ }
+
+ .keep-eye-item {
+ padding: 12px 0;
+ padding-left: 25px;
+ position: relative;
+ font-size: 15px;
+ line-height: 1.6;
+ color: #374151;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .keep-eye-item:last-child {
+ border-bottom: none;
+ }
+
+ .keep-eye-item::before {
+ content: '\25B8';
+ position: absolute;
+ left: 0;
+ color: #dc2626;
+ font-size: 14px;
+ }
+
+ .keep-eye-item strong {
+ color: #1c1917;
+ font-weight: 700;
+ }
+
+ /* DATA POINTS GRID */
+ .data-points-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 15px;
+ margin-bottom: 60px;
+ }
+
+ .data-point {
+ border: 1px solid #e5e7eb;
+ padding: 20px;
+ background-color: #ffffff;
+ border-radius: 4px;
+ }
+
+ .data-point-value {
+ font-family: 'Playfair Display', serif;
+ font-size: 24px;
+ font-weight: 700;
+ margin-bottom: 8px;
+ color: #1c1917;
+ }
+
+ .data-point-label {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-bottom: 10px;
+ }
+
+ .confidence-badge {
+ display: inline-block;
+ padding: 3px 8px;
+ background-color: #f3f4f6;
+ color: #6b7280;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.3px;
+ }
+
+ /* TREND RADAR */
+ .trend-radar-section {
+ background-color: #ffffff;
+ border: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-bottom: 60px;
+ }
+
+ .trend-block {
+ margin-top: 24px;
+ padding-top: 16px;
+ border-top: 1px solid #e5e7eb;
+ }
+
+ .trend-block-title {
+ font-family: 'Inter', sans-serif;
+ font-size: 14px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+ color: #374151;
+ margin-bottom: 12px;
+ }
+
+ .trend-item {
+ padding: 20px;
+ border-bottom: 1px solid #f3f4f6;
+ }
+
+ .trend-item:last-child {
+ border-bottom: none;
+ }
+
+ .trend-status {
+ display: inline-block;
+ padding: 3px 10px;
+ background-color: #DCFCE7;
+ color: #166534;
+ border-radius: 3px;
+ font-size: 11px;
+ font-weight: 600;
+ text-transform: uppercase;
+ margin-bottom: 8px;
+ }
+
+ .trend-status.status-unchanged {
+ background-color: #F3F4F6;
+ color: #374151;
+ }
+
+ .trend-status.status-challenged {
+ background-color: #FEF3C7;
+ color: #92400E;
+ }
+
+ .trend-title {
+ font-size: 16px;
+ font-weight: 700;
+ color: #1c1917;
+ margin: 8px 0;
+ font-family: 'Inter', sans-serif;
+ }
+
+ .trend-criteria {
+ font-size: 14px;
+ color: #6b7280;
+ line-height: 1.6;
+ margin-top: 8px;
+ }
+
+ .trend-unchanged-list {
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.7;
+ margin-top: 8px;
+ }
+
+ /* FOOTER */
+ footer {
+ background-color: #f9fafb;
+ border-top: 1px solid #e5e7eb;
+ padding: 40px;
+ margin-top: 60px;
+ font-size: 13px;
+ color: #6b7280;
+ line-height: 1.8;
+ text-align: center;
+ }
+
+ footer p {
+ margin: 8px 0;
+ }
+
+ footer a {
+ color: #4F46E5;
+ text-decoration: none;
+ }
+
+ footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* RESPONSIVE */
+ @media (max-width: 768px) {
+ .data-points-grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
+ .lens-header {
+ flex-direction: column;
+ align-items: flex-start;
+ }
+ .lens-score-badge {
+ margin-left: 0;
+ }
+ header {
+ padding: 24px;
+ }
+ .header-title {
+ font-size: 36px;
+ }
+ main {
+ padding: 24px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .data-points-grid {
+ grid-template-columns: 1fr;
+ }
+ .header-title {
+ font-size: 28px;
+ }
+ .nav-links {
+ flex-direction: column;
+ gap: 12px;
+ }
+ }
+
+ </style>
+</head>
+<body>
+<nav class="nav">
+<div class="nav-inner">
+<a class="logo" href="index.html">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+<div class="nav-links">
+<a href="foresight-engine.html">Foresight Engine</a>
+<a href="disruption-radar.html">Radar</a>
+<a href="search.html">Search</a>
+<a href="spotlights.html">Joining the Dots</a></div>
+<span class="edition">16 November 2026 (Issue #176)</span>
+</div>
+</nav>
+<header>
+<div class="header-date">Monday 16 November 2026</div>
+<h1 class="header-title">Disruption Watch</h1>
+<p class="header-subtitle">Strategic Daily Briefing</p>
+<span class="run-flag">Catch-up Run (3 days), coverage 2026-11-13T09:44:21Z to 2026-11-16T09:34:04Z</span>
+</header>
+<!-- Three Things link convention, changed 5 August 2026 at Issue #110 on
+      operator approval. The href is the DATED file, three-things-[DATE].html,
+      not three-things-latest.html. An archived issue must point at its own
+      Three Things; under the -latest convention, opening an archived issue
+      served whatever Three Things was current that day. Flagged at Issue
+      #109 final verification, where the dated form was used as a deliberate
+      deviation and found to be more correct. The build substitutes [DATE]
+      with the issue date in ISO form. -->
+<div class="three-things-callout">
+<a href="three-things-2026-11-16.html">
+<div class="tt-icon">3</div>
+<div class="tt-text">
+<div class="tt-label">Short of time? Read the three things you need to know today</div>
+<div class="tt-sub">The 60-second version of this briefing</div>
+</div>
+<div class="tt-arrow">→</div>
+</a>
+</div>
+<div class="ticker-container">
+<div class="ticker-wrapper" data-strip-track=""><span class="ticker-item digital-markets">About £46,900 ($62,000) Bitcoin's weekend low, its lowest since July</span><span class="ticker-item digital-markets">£1.53bn ($2.02bn) Crypto positions liquidated in 24 hours to Sunday; £1.27bn ($1.68bn) were long bets</span><span class="ticker-item ai-agents">1.2 billion ChatGPT weekly users, as OpenAI states</span><span class="ticker-item quantum">Up to £75.7m ($100m) Atom Computing's research agreement with America's Department of Commerce</span><span class="ticker-item business-finance">More than 500,000 Extra British workers gaining access to payroll savings schemes</span><span class="ticker-item business-finance">7,561.67 S&amp;P 500 close on Friday, down 0.40 per cent</span><span class="ticker-item geopolitical">£37.5bn (€45bn) Proposed EU loan for Ukraine, raised against the EU budget</span><span class="ticker-item climate">£90.8bn ($120bn) Yearly adaptation finance by 2035 that Africa seeks at COP31</span><span class="ticker-item digital-markets">About £46,900 ($62,000) Bitcoin's weekend low, its lowest since July</span><span class="ticker-item digital-markets">£1.53bn ($2.02bn) Crypto positions liquidated in 24 hours to Sunday; £1.27bn ($1.68bn) were long bets</span><span class="ticker-item ai-agents">1.2 billion ChatGPT weekly users, as OpenAI states</span><span class="ticker-item quantum">Up to £75.7m ($100m) Atom Computing's research agreement with America's Department of Commerce</span><span class="ticker-item business-finance">More than 500,000 Extra British workers gaining access to payroll savings schemes</span><span class="ticker-item business-finance">7,561.67 S&amp;P 500 close on Friday, down 0.40 per cent</span><span class="ticker-item geopolitical">£37.5bn (€45bn) Proposed EU loan for Ukraine, raised against the EU budget</span><span class="ticker-item climate">£90.8bn ($120bn) Yearly adaptation finance by 2035 that Africa seeks at COP31</span></div>
+</div>
+<main>
+<section class="lead-signal" id="lead-signal">
+<div class="lead-kicker">Lead Signal</div>
+<h2 class="lead-headline">Bitcoin Falls to Its Lowest Level Since July</h2>
+<p class="lead-text">Bitcoin dropped to about £46,900 ($62,000) over the weekend, its weakest since July, as £1.53bn ($2.02bn) of crypto bets made with borrowed money were forcibly closed in a day. OpenAI launched ChatGPT Wallet, so its agents can pay with card tokens from Visa, Mastercard and American Express; hours later Google let Gemini read Google Wallet spending. Atom Computing signed up to £75.7m ($100m) of American research money for error-corrected quantum computers. More than half a million British workers gain access to payroll savings. Brussels is reported to be planning a £37.5bn (€45bn) joint loan for Ukraine. Six of twelve areas are heating or hot, led by the crypto sell-off and AI agents that pay.</p>
+</section>
+<section>
+<h2 class="section-title">12 Strategic Lenses</h2>
+<div class="lens-section" id="lens-ai-agents">
+<div class="lens-header">
+<span class="lens-tag ai-agents">AI &amp; Agents</span>
+<span class="cipher-tag"><span class="cipher-icon">I</span> Inflection</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar active" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">7</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Inflection because three card networks and a large American issuer now let an AI assistant's agents spend on a customer's card.</div>
+<h3 class="lens-headline">OpenAI Lets ChatGPT Agents Pay with Network Card Tokens</h3>
+<div class="lens-body"><p>OpenAI launched ChatGPT Wallet. A user adds a card once, and OpenAI's agents (dots, ChatGPT Work and Codex) can then buy things with it. The user approves each order with Face ID or another biometric check. Visa, Mastercard or American Express then issues a payment token with its own number, security code and expiry date, so neither the agent nor the merchant sees the real card.</p><p>The first users are a limited group of American ChatGPT Pro subscribers, aged 18 or over, with American cards. Eligible Chase cards work once the customer approves them in the Chase app. OpenAI is reported to take no cut of purchases for now, and it expects to add preapproved purchases within set limits later. Sardine, a fraud-prevention firm, and VGS, a card-data vault, are named as infrastructure partners. OpenAI says ChatGPT has 1.2 billion weekly users.</p><p>Each purchase leaves the issuer with a biometric approval tied to a merchant, a basket and a total. That record bears on disputes, fraud checks and the question of who pays when an agent buys the wrong thing.</p><p>OpenAI also opened a blog for science. Its first research post sets out a candidate way to define the Standard Model, the theory of particle physics, on a grid of points. OpenAI says its GPT-6 Astra model helped turn the idea into a detailed proof. The article pages could not be read, so the collaborators and any peer review are unconfirmed.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> When an AI agent shops, the card network now holds the credentials and the issuer holds a signed approval for each purchase.</div>
+<div class="also-know" style="border-left-color:#4F46E5;">
+<strong>Also know:</strong>
+<ul><li>Brad Carson, a former Oklahoma congressman who campaigns for AI safety, is likely to run for president, one political publication reports, citing two people familiar with his plans. Public First Action, a network he co-founded, has received £30.3m ($40m) from Anthropic and £757,000 ($1m) from Dario Amodei personally.</li><li>Google let Gemini read Google Wallet spending on the same afternoon (covered in Consumer).</li><li>Issue #175 covered Google's Gemini 4 Hydrogen model for agent work.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> OpenAI, "Introducing ChatGPT Wallet", OpenAI news RSS 13 November 2026 at 15:00:00Z (the product page returned an error; detail from two relays that agree). CONFIRMED (launch, networks, approval flow); the no-cut report and the 1.2 billion users figure are REPORTED. <a href="https://openai.com/index/introducing-chatgpt-wallet">openai.com</a> ; discovered via Connecting the Dots in FinTech (LinkedIn), 16 November 2026 at 07:27:12Z, and Fintech Brainfood, 14 November 2026 at 14:03:34Z.</div><div class="footnote"><span class="fn-num">2.</span> OpenAI, "Our new blog for science" and "A step toward defining the Standard Model on a lattice", OpenAI news RSS 15 November 2026 at 22:00:00Z and 22:00:01Z (article pages did not load; RSS descriptions only). CONFIRMED (publication); the proof claim is OpenAI's own, REPORTED. <a href="https://openai.com/index/step-toward-defining-the-standard-model">openai.com</a></div><div class="footnote"><span class="fn-num">3.</span> Decoded by POLITICO email, 13 November 2026 at 11:55:32Z (exclusive; no final decision has been made). REPORTED. <a href="https://www.politico.com/">www.politico.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-quantum">
+<div class="lens-header">
+<span class="lens-tag quantum">Quantum &amp; Compute</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because Washington is again paying a quantum hardware maker directly to build error-corrected machines, after Rigetti's award.</div>
+<h3 class="lens-headline">Atom Computing Secures Federal Money for Fault-Tolerant Machines</h3>
+<div class="lens-body"><p>Atom Computing, which builds quantum computers from neutral atoms, said it has finalised an agreement with America's Department of Commerce worth up to £75.7m ($100m). The money pays for research towards fault-tolerant machines, which correct their own errors. Atom will spend it on building critical parts in-house, running more engineering work in parallel, adding test facilities and helping suppliers scale up manufacturing. The agreement formalises a letter of intent from earlier this year. The release mentions no government equity stake. Issue #173 covered Rigetti's award, which came with one.</p><p>Nvidia's board is still looking for a chief executive. It has approached Rene Haas, chief executive of Arm, as a potential successor to Jensen Huang, one newspaper reports. The same newspaper reports that Mr Huang has discussed returning to the job with confidants and that allies are lobbying the board to reinstate him. Nvidia has confirmed neither report. Colette Kress, the interim chief executive, presents third-quarter results on Tuesday.</p><p>Nvidia's shares closed on Friday at £123.23 ($162.85), down 2.01 per cent, one markets page reports.</p><p>A federal judge in California refused to dismiss a consumer lawsuit that accuses Samsung Electronics, SK Hynix and Micron of fixing the price of DRAM memory chips. The conspiracy claims can now go ahead.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Washington is paying to speed up error-corrected quantum computers, the kind that could one day break the encryption banks use today.</div>
+<div class="also-know" style="border-left-color:#7C3AED;">
+<strong>Also know:</strong>
+<ul><li>HSBC is reported to have cut Nvidia to Hold and its price target to £128.64 ($170) from £276.20 ($365), citing the succession. No independent confirmation was found.</li><li>Issue #175 covered Mr Huang's resignation and Ms Kress's appointment.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Atom Computing release via The Quantum Insider, 13 November 2026 at 18:36:11Z (listing time; Atom's own release time not recovered; medium confidence on timing). CONFIRMED (agreement); the figure is the award's maximum value. <a href="https://thequantuminsider.com/2026/11/13/atom-computing-finalizes-100-million-u-s-department-of-commerce-rd-award/">thequantuminsider.com</a></div><div class="footnote"><span class="fn-num">2.</span> Financial Times report, relayed by Roula Khalaf, FT Editor's Choice email, 14 November 2026 at 08:00:45Z, which says the paper revealed the approach on 13 November (after 11:55Z on the evidence of an earlier newsletter). REPORTED; single newspaper; medium confidence on timing. <a href="https://www.ft.com/">www.ft.com</a></div><div class="footnote"><span class="fn-num">3.</span> Financial Times exclusive via FirstFT email, 16 November 2026 at 05:30:30Z (article time not recovered; medium confidence on timing). REPORTED; single newspaper. <a href="https://www.ft.com/firstft">www.ft.com</a></div><div class="footnote"><span class="fn-num">4.</span> Yahoo Finance live updates page on Nvidia's leadership, close of 13 November 2026 (full address held in the working files); discovered via AI Valley, 13 November 2026 at 15:02:34Z. REPORTED, single source; the page later showed a different fall, so the close is printed as first reported. The HSBC entry is timestamped after the close, about 21:30Z, and was not corroborated. REPORTED. <a href="https://finance.yahoo.com/">finance.yahoo.com</a></div><div class="footnote"><span class="fn-num">5.</span> litnews.ai, report of the court order in Garciaguirre et al. v. Samsung Electronics et al., 14 November 2026 (date only; found via the Hacker News front page of 15 November; medium confidence on timing). REPORTED. <a href="https://litnews.ai/articles/garciaguirre-samsung-sk-hynix-micron-dram-conspiracy-suit-survives-dismissal">litnews.ai</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section heat-8" id="lens-digital-markets">
+<div class="lens-header">
+<span class="lens-tag digital-markets">Digital Markets &amp; Assets</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-hot">HOT</span>
+<div class="lens-score-badge">
+<div class="signal-bar hot">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar active" style="height:18px"></div>
+<div class="bar active" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">8</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because the price fell to a four-month low while spot funds lost money for a second week, against the thesis that institutional buyers steady the market.</div>
+<h3 class="lens-headline">Bitcoin Falls to Its Lowest Level Since July</h3>
+<div class="lens-body"><p>Bitcoin fell to about £46,900 ($62,000) over the weekend, its lowest price since July, trade press reports. It recovered to about £49,100 ($64,910) by late Sunday, still 14.2 per cent down on the week. Ether, the second-largest cryptocurrency, fell 18.2 per cent on the week to about £1,373 ($1,815).</p><p>Borrowed money made the fall worse. Positions worth £1.53bn ($2.02bn) were liquidated in the 24 hours to Sunday morning, New York time, according to CoinGlass data, and £1.27bn ($1.68bn) of that was bets on rising prices. A liquidation is a forced sale when a trader's collateral falls below what a borrowed position requires.</p><p>American spot bitcoin funds had about £757m ($1bn) of net outflows for the second week running, one trade publication's headline says. Issue #175 covered bitcoin's fall below £52,200 ($69,000).</p><p>Payward, the parent of the Kraken exchange, reported third-quarter adjusted earnings before interest, tax, depreciation and amortisation of £45.4m ($60m), down from £135.1m ($178.6m) a year earlier. Its transaction volume fell 30 per cent to £267bn ($353bn), and it has 7.1 million funded accounts. Payward plans prediction markets for American clients and a personal finance AI agent that would act within limits the customer sets, with each trade approved by the customer.</p><p>Catch-up item, published before this issue's coverage period opened and missed by Issue #175. Three central banks (Bank of England, Monetary Authority of Singapore and Bank of Thailand) published the results of Project Meridian FX APAC. The trial found that both legs of a foreign-exchange trade can settle at the same moment, and that trades can be netted across several banks. It worked even where central banks run different settlement systems, some on distributed ledgers. Partior built the prototype. Britain's central bank plans a live synchronisation service in 2028.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Bitcoin lost a seventh of its value in a week, which matters to any bank that lends against it or holds it for clients.</div>
+<div class="also-know" style="border-left-color:#059669;">
+<strong>Also know:</strong>
+<ul><li>Hyperliquid, an on-chain derivatives exchange, passed Bybit, Kraken and OKX in open interest, one trade publication's headline says. Its positions grew 80 per cent in the third quarter.</li><li>Changpeng Zhao, Binance's founder, denied that the exchange sold crypto after its hack last month.</li><li>Issue #175 covered DTCC's plan to connect its tokenisation service to Solana.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> The Block, 15 November 2026 at 21:56:51Z, citing CoinGlass data (liquidations from 08:00 ET Saturday to 08:00 ET Sunday). REPORTED, single trade source; figures as reported. <a href="https://www.theblock.co/news/markets/2026-11-15-cz-denies-binance-sold-crypto-as-bitcoin-bounces-from-four-month-low-near-62000-440807">www.theblock.co</a></div><div class="footnote"><span class="fn-num">2.</span> The Block, 14 November 2026 at 17:50Z (headline level; fund-flow data not read). REPORTED. <a href="https://www.theblock.co/news/markets/2026-11-14-bitcoin-etfs-lose-1-billion-for-the-second-week-in-a-row-as-crypto-funds-except-one-continue-bleeding-440337">www.theblock.co</a></div><div class="footnote"><span class="fn-num">3.</span> Payward release via The Block, 13 November 2026 at 15:30:18Z (Payward's own document not read first-hand). REPORTED. <a href="https://www.theblock.co/news/business/2026-11-13-kraken-parent-payward-posts-66-drop-in-q3-adjusted-ebitda-plans-us-prediction-markets-and-personal-finance-ai-agent-439721">www.theblock.co</a></div><div class="footnote"><span class="fn-num">4.</span> DECLARED CATCH-UP. Bank of England, Monetary Authority of Singapore and Bank of Thailand media release on Project Meridian FX APAC, published 13 November 2026 at 09:00:00Z (Bank of England RSS), 44 minutes before this issue's coverage opened at 09:44:21Z; Issue #175 did not carry it. Found in the look-back sweep. CONFIRMED. <a href="https://www.bankofengland.co.uk/news/2026/november/the-boe-monetary-authority-of-singapore-and-bank-of-thailand-media-release">www.bankofengland.co.uk</a></div><div class="footnote"><span class="fn-num">5.</span> The Block, 13 November 2026 at 16:37Z (Hyperliquid; headline level). REPORTED. <a href="https://www.theblock.co/news/markets/2026-11-13-hyperliquid-leapfrogs-bybit-kraken-okx-open-interest-q3-positions-grow-440053">www.theblock.co</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-disrupted">Wealth (Disrupted)</span><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-digital-trust">
+<div class="lens-header">
+<span class="lens-tag digital-trust">Digital Trust</span>
+<span class="cipher-tag"><span class="cipher-icon">E</span> Extreme</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Extreme because a nationwide hold on every departing flight is an outlier event for a national control system.</div>
+<h3 class="lens-headline">FAA Halts Departures at Every American Airport</h3>
+<div class="lens-body"><p>The Federal Aviation Administration ordered a national ground stop of departing flights at all American airports on Friday evening, Eastern time, citing "extraordinary circumstances". It lifted the order a little over four hours later. The sources reached do not state a cause.</p><p>Luxor, a bitcoin mining pool, said an attack it describes as AI-enabled redirected its clients' hashrate, the computing power they point at mining. It says the flaw is patched. The material read gives neither losses nor method.</p><p>Kava Lend, a decentralised lending protocol, lost about £2.88m ($3.8m) to a hack, and the KAVA token fell nearly 40 per cent, one trade publication's headline says.</p><p>Microsoft 365's global outage was still disrupting services on Friday morning, American time, a day after it began. It had left congressional offices without email for much of Thursday afternoon, during negotiations in the lame-duck session. Issue #175 carried the outage at headline level.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> One federal order held every departing flight in America for four hours, and nobody has yet said why.</div>
+<div class="also-know" style="border-left-color:#dc2626;">
+<strong>Also know:</strong>
+<ul><li>America's children's online safety bill looks likely to stall before the new Congress sits, one political magazine reports. The House has passed a version without a duty of care; a Senate committee approved one with it, which has had no floor vote. The White House wants age checks on AI platforms.</li><li>Issue #175 covered America's move to seize funds stolen from Binance.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Federal Aviation Administration, ATCSCC advisory: the stop began about 21:00Z on 13 November 2026 and was lifted at 01:19Z on 14 November 2026; NBC News. CONFIRMED. Discovered via Forbes P.M. (LinkedIn), 14 November 2026 at 11:03:32Z. <a href="https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11142026&amp;advn=5">www.fly.faa.gov</a></div><div class="footnote"><span class="fn-num">2.</span> The Block, 16 November 2026 at 04:35Z (Luxor; headline level). REPORTED. <a href="https://www.theblock.co/news/business/2026-11-15-luxor-attack-client-hashrate-440810">www.theblock.co</a> ; The Block, 14 November 2026 at 23:07Z (Kava Lend; headline level). REPORTED. <a href="https://www.theblock.co/news/defi/2026-11-14-kava-lend-loses-roughly-3-8-million-to-hack-sending-kava-token-down-nearly-40-440350">www.theblock.co</a></div><div class="footnote"><span class="fn-num">3.</span> Decoded by POLITICO email, 13 November 2026 at 11:55:32Z (Microsoft 365). REPORTED. <a href="https://www.politico.com/">www.politico.com</a> ; POLITICO Magazine feature via Decoded by POLITICO, 14 November 2026 at 11:56:20Z (children's online safety). COMMENTARY. <a href="https://www.politico.com/">www.politico.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span><span class="archetype-tag impact-watch">Mass Retail (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-interface-spatial">
+<div class="lens-header">
+<span class="lens-tag interface">Interface &amp; Spatial</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-dormant">DORMANT</span>
+<div class="lens-score-badge">
+<div class="signal-bar dormant">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">4</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because Apple's statement pushes against months of reports that its headset work had stopped.</div>
+<h3 class="lens-headline">Apple Says It Remains Committed to visionOS</h3>
+<div class="lens-body"><p>Thin few days for headsets and screens, carried by headline-level reports. Apple says it remains committed to visionOS, the software that runs its Vision Pro headset, one specialist publication reports. The statement follows months of reports that Apple had paused headset development. Apple's own wording was not read, so the scope of the commitment is unclear.</p><p>Xiaomi's 18 Pro phone has a second display on its back that runs Google apps, Spotify and custom generative AI apps, one Android publication reports. A rear screen that runs full apps gives app makers, banks among them, one more surface on which their services may appear.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Apple is keeping its headset software alive, so Vision Pro stays on the list of devices where a banking app may one day run.</div>
+<div class="also-know" style="border-left-color:#0891B2;">
+<strong>Also know:</strong>
+<ul><li>Apple's smart glasses plan rests on Siri and on iPhone apps, according to a report relayed by one Apple publication. Earlier reporting put the glasses in late 2027.</li><li>Blackmagic Design showed an ambisonic microphone for recording immersive audio for Vision Pro, the same headset publication reports.</li><li>Issue #175 covered the pre-order of Google's Android XR glasses.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Road to VR, 13 November 2026 (date only; headline level; Apple's statement not read; medium confidence on timing). REPORTED. <a href="https://www.roadtovr.com/">www.roadtovr.com</a></div><div class="footnote"><span class="fn-num">2.</span> 9to5Google, 13 November 2026 at 16:45Z (headline level). REPORTED. <a href="https://9to5google.com/">9to5google.com</a></div><div class="footnote"><span class="fn-num">3.</span> MacRumors, 15 November 2026 at 17:55Z, relaying a report whose original was not retrieved. COMMENTARY. <a href="https://www.macrumors.com/">www.macrumors.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Mass Retail (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-bio-human">
+<div class="lens-header">
+<span class="lens-tag bio-human">Bio-Human</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because a drug that slowed tumour growth was turned down because it did not help patients live longer.</div>
+<h3 class="lens-headline">FDA Rejects Summit's Lung Cancer Drug Ivonescimab</h3>
+<div class="lens-body"><p>America's Food and Drug Administration declined to approve ivonescimab, Summit Therapeutics' lung cancer drug, given with chemotherapy to patients whose EGFR-mutated tumours had progressed on earlier targeted pills. Summit licensed the drug from Akeso, a Chinese drug maker. It blocks two targets at once, PD-1 and VEGF. Regulators said the drug slowed the disease but showed no overall survival benefit, so its benefits did not outweigh its risks.</p><p>The Clinical Trials on Alzheimer's Disease conference opens in Boston on Monday. AriBio is due to present the first Phase 3 results for AR1001, a pill it tested over 52 weeks; Fosun paid £45.4m ($60m) upfront for an option on it earlier this year. Biogen will show five-year data for Leqembi, and Roche will update data on trontinemab. The results fall after this issue closed.</p><p>Andreessen Horowitz, a venture firm, argues that AI could raise the odds of drug success and cut development time enough for big drug makers to earn software-style valuations. It puts the value of the 30 largest at about £3.78tn ($5tn) and the cost of a new drug at close to £1.51bn ($2bn) over 13 years.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> The FDA still asks for proof that patients live longer, so drugs that only slow a tumour face a harder path in America.</div>
+<div class="also-know" style="border-left-color:#DB2777;">
+<strong>Also know:</strong>
+<ul><li>Eli Lilly's GLP-1 portfolio, its obesity and diabetes drugs, sold close to £12.9bn ($17bn) in the third quarter, the venture firm's essay says.</li><li>Acadia's remlifanserin, which narrowly missed its main goal, and Biogen's tau drug diranersen are due at the conference on Tuesday.</li><li>Issue #175 covered the reported shelving of America's fast-track drug voucher scheme.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> STAT, 15 November 2026 at 15:05:15Z, reporting Summit Therapeutics' announcement (Summit's own release time not recovered; medium confidence on timing). CONFIRMED. <a href="https://www.statnews.com/2026/11/15/fda-rejects-ivonescimab-lung-cancer-treatment-summit-therapeutics/">www.statnews.com</a></div><div class="footnote"><span class="fn-num">2.</span> BioSpace, 16 November 2026 at 05:02Z (conference preview; readouts after the seal). REPORTED. <a href="https://www.biospace.com/drug-development/alzheimers-field-looks-beyond-amyloid-as-biopharma-converges-at-ctad-2026">www.biospace.com</a></div><div class="footnote"><span class="fn-num">3.</span> Andreessen Horowitz newsletter, "Big pharma can rival big software", 13 November 2026 at 15:03:29Z. COMMENTARY; figures as cited by the firm. <a href="https://www.a16z.news/p/big-pharma-can-rival-big-software">www.a16z.news</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Wealth (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-business-finance">
+<div class="lens-header">
+<span class="lens-tag business-finance">Business Finance &amp; Policy</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because large employers are adopting automatic saving from pay, with government backing and the FCA among the publishing bodies.</div>
+<h3 class="lens-headline">Britain Extends Payroll Savings to More Workers</h3>
+<div class="lens-body"><p>More than half a million extra British workers will be able to save straight from their pay, HM Treasury said. Under payroll savings schemes, an employee picks a share of pay that is set aside automatically and can be withdrawn at any time without charge. BT, M&amp;S, Veolia and Home Bargains have joined the government-backed National Coalition of Workplace Savings, and Tesco has launched a scheme with it. The FCA, the Money and Pensions Service and NEST Corporation are listed among the publishing bodies. The government committed to work on a factsheet on how the schemes fit minimum wage rules.</p><p>Britain's ten-year gilt yield ended last week above 5.3 per cent, its highest since late October. Strong growth figures and American inflation data lifted bets on a Bank of England rate rise in December above 80 per cent. The yield stood at 5.338 per cent early on Monday. On Wall Street the S&amp;P 500 closed on Friday down 0.40 per cent at 7,561.67, and the Nasdaq 100 fell 1.22 per cent.</p><p>America's ten largest stock market listings this year are down by more than 20 per cent on average, one newspaper reports, as Anthropic prepares to price its own this week. Nasdaq is fast-tracking Anthropic into the Nasdaq 100, as it did SpaceX, which has since lagged the index by more than 10 per cent. Nvidia has shed about £908bn ($1.2tn) of market value since late October, yet 300 of the S&amp;P 500's members have risen. The equal-weighted index is up 3.9 per cent since the market peaked in early October.</p><p>The fight over prediction markets is widening. Mike Selig, chair of the Commodity Futures Trading Commission, accused American states of trying to "lock up" the founders of prediction-market firms. Louisiana's attorney general replied by calling him an "obsequious standard bearer" for the industry.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Automatic saving from pay moves deposits into employer-chosen schemes before the money reaches a current account.</div>
+<div class="also-know" style="border-left-color:#EA580C;">
+<strong>Also know:</strong>
+<ul><li>Plural, a London venture firm, has raised £834m (€1bn) for European start-ups, one newspaper reports. Its holdings include Helsing, a defence company, and Proxima, a fusion developer.</li><li>The chair of the House Oversight Committee floated a ban on government officials betting on prediction markets, citing insider trading.</li><li>America's ten-year Treasury yield stood at 5.141 per cent early on Monday.</li><li>Issue #175 covered the FCA's proposal on performance fees in workplace pensions.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> HM Treasury press release, "Stronger savings for hundreds of thousands of workers", gov.uk, 14 November 2026 at 11:07:16Z. CONFIRMED. <a href="https://www.gov.uk/government/news/stronger-savings-for-hundreds-of-thousands-of-workers">www.gov.uk</a></div><div class="footnote"><span class="fn-num">2.</span> Trading Economics, 13 November 2026 (gilt yield and rate odds), and Financial Times markets table via FirstFT email, 16 November 2026 at 05:30:30Z (Monday levels and Friday closes). The S&amp;P 500 close is CONFIRMED; the Nasdaq 100, gilt and Treasury yields are REPORTED. <a href="https://tradingeconomics.com/united-kingdom/government-bond-yield/news/599209">tradingeconomics.com</a> <a href="https://markets.ft.com/data">markets.ft.com</a></div><div class="footnote"><span class="fn-num">3.</span> Financial Times via FirstFT email, 16 November 2026 at 05:30:30Z (listings and Nasdaq 100 fast track; article time not recovered; medium confidence on timing). REPORTED. <a href="https://www.ft.com/firstft">www.ft.com</a> ; FT Unhedged emails, 14 November 2026 at 10:30:12Z and 16 November 2026 at 06:30:09Z (market value and index breadth). REPORTED; the reading of it is COMMENTARY. <a href="https://www.ft.com/unhedged">www.ft.com</a></div><div class="footnote"><span class="fn-num">4.</span> The Block, 13 November 2026 at 18:51Z (headline level). REPORTED. <a href="https://www.theblock.co/news/regulation/2026-11-13-cftcs-selig-accuses-states-trying-lock-up-prediction-market-founders-440199">www.theblock.co</a> ; Financial Times exclusive via FirstFT email, 16 November 2026 at 05:30:30Z (Plural; medium confidence on timing). REPORTED. <a href="https://www.ft.com/firstft">www.ft.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-opportunity">Mass Retail (Opportunity)</span><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-consumer">
+<div class="lens-header">
+<span class="lens-tag consumer">Consumer</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because a second AI assistant reached into a payment app on the same afternoon as ChatGPT Wallet.</div>
+<h3 class="lens-headline">Gemini Can Now Read Google Wallet Spending</h3>
+<div class="lens-body"><p>Google made Google Wallet one of the apps Gemini can draw on for personal answers, for all American users of the Gemini app on the web, Android and iOS. Once a user connects it, Gemini answers questions about budgets and spending and draws charts of cash flow, asset allocation and budgets. Users can also link bank and credit card accounts through Plaid, the American firm that connects apps to bank data. Google says access is opt-in and read-only: Gemini cannot move, manage or invest money.</p><p>Google's launch came two hours after OpenAI's ChatGPT Wallet (covered in AI &amp; Agents). Google's version reads a customer's money; OpenAI's spends it.</p><p>Apple's folding iPhone Duo survived 450,000 folds in a durability test, though its hinge weakened, one Apple publication reports.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Google now sees a customer's spending across linked bank accounts, the same view that banks' own budgeting tools are built on.</div>
+<div class="also-know" style="border-left-color:#0D9488;">
+<strong>Also know:</strong>
+<ul><li>Meta is testing a prediction-market app that uses points it calls "cred" in place of cash, one newspaper reported.</li><li>Apple aims to upgrade the Duo in four ways, the same Apple publication reports.</li><li>Issue #175 covered XPENG's retail push in Britain.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Google, The Keyword, "Google Wallet in the Gemini app", blog.google RSS 13 November 2026 at 17:00:00Z. CONFIRMED. <a href="https://blog.google/innovation-and-ai/products/gemini-app/google-wallet-gemini-app/">blog.google</a></div><div class="footnote"><span class="fn-num">2.</span> MacRumors, 13 November 2026 at 18:25Z and 15 November 2026 (headline level). REPORTED. <a href="https://www.macrumors.com/">www.macrumors.com</a></div><div class="footnote"><span class="fn-num">3.</span> The Block, 13 November 2026 at 18:51Z, citing The Wall Street Journal (Meta; headline level). REPORTED. <a href="https://www.theblock.co/news/regulation/2026-11-13-cftcs-selig-accuses-states-trying-lock-up-prediction-market-founders-440199">www.theblock.co</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Mass Retail (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-left-field">
+<div class="lens-header">
+<span class="lens-tag left-field">Left Field</span>
+<span class="cipher-tag"><span class="cipher-icon">R</span> Rarity</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Rarity because the launch tower caught the ship stage for the first time, at the end of the longest Starship flight so far.</div>
+<h3 class="lens-headline">SpaceX Catches a Starship Upper Stage with Its Tower</h3>
+<div class="lens-body"><p>SpaceX caught a Starship upper stage with its launch tower for the first time, after a 22.5-hour flight, the longest Starship mission yet. The Super Heavy booster called off its own catch attempt because of a guidance and navigation fault.</p><p>Foundation Future Industries, a San Francisco maker of humanoid robots marketed for military use, missed its payroll at the end of October. It had still not paid staff, one broadcaster reports, citing people familiar with the matter. Its chief executive, Sankaet Pathak, borrowed £3.48m ($4.6m) from the company last year. The broadcaster's sources say the £18.2m ($24m) of Pentagon contracts the company has cited came with its purchase of Boardwalk Robotics, and that milestones have not been met. Mr Pathak did not respond.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> A defence robot maker that cited Pentagon contracts could not pay its staff, which shows how little a contract list says about cash.</div>
+<div class="also-know" style="border-left-color:#D97706;">
+<strong>Also know:</strong>
+<ul><li>Foundation has sought funding at a valuation of £2.27bn ($3bn) since at least January, the same broadcaster reports.</li><li>SpaceX joined the Nasdaq 100 at a weight of about 1.3 per cent, one newspaper reports.</li><li>Issue #175 covered the Western reworking of Alibaba's open Qwen model.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Next Spaceflight launch record, launch at 22:47:36Z on 13 November 2026; SpaceX. REPORTED. Discovered via The Economist Today email, 15 November 2026 at 21:16:49Z (source of the listing record). <a href="https://nextspaceflight.com/launches/details/8403/">nextspaceflight.com</a></div><div class="footnote"><span class="fn-num">2.</span> CNBC report via Humanoids Daily, 14 November 2026 (date only; medium confidence on timing). REPORTED; the company did not respond. <a href="https://www.humanoidsdaily.com/news/foundation-missed-payroll-pathak-4-6-million-loan">www.humanoidsdaily.com</a></div><div class="footnote"><span class="fn-num">3.</span> FT Unhedged email, 16 November 2026 at 06:30:09Z (Nasdaq 100 weight). REPORTED. <a href="https://www.ft.com/unhedged">www.ft.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-climate">
+<div class="lens-header">
+<span class="lens-tag climate">Climate &amp; Energy Transition</span>
+<span class="cipher-tag"><span class="cipher-icon">C</span> Contradiction</span>
+<span class="zeitgeist-status status-cooling">COOLING</span>
+<div class="lens-score-badge">
+<div class="signal-bar cooling">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">5</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Contradiction because the presidencies' list puts a curb on the EU's carbon border levy beside pledges the EU itself champions.</div>
+<h3 class="lens-headline">Climate Summit Hosts Float Phasing Out Carbon Border Levies</h3>
+<div class="lens-body"><p>Australia and Turkey, co-presidents of the COP31 climate talks in Antalya, published a list of possible elements for the summit's cover decision. It includes phasing out "unilateral climate trade measures", a reference to the EU's carbon border levy. The list carries no consensus. It also names limiting overshoot of 1.5C, the pledge to raise electricity's share of energy use to 35 per cent by 2035, methane, carbon capture and earlier net zero for rich countries. China has ruled itself out of hosting COP33 in 2028, one newspaper reports.</p><p>A draft text on adaptation appeared at the halfway point. Africa's main demand is to triple adaptation finance to at least £90.8bn ($120bn) a year by 2035. Wopke Hoekstra, the EU's negotiator, hinted that the bloc may drop the word "clean" from the electrification pledge to win more backers; at least 15 countries support it.</p><p>A Saudi-led group of Arab states questioned the scientific rigour of a UN report on overshooting 1.5C and tried to keep it out of the cover decision. The EU, Britain, the least developed countries and small island states want overshoot made a priority. The report's 44 authors say it went through IPCC-style review.</p><p>Uniper, the German state-owned utility, is close to its first deal to sell or lease one of ten disused power plant sites in Britain, Germany, Sweden and the Netherlands for data centres, one newspaper reports. Brent crude stood at £72.21 ($95.42) a barrel early on Monday, a live quote.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Importers into the EU build the carbon border levy into their costs, and the summit's hosts have now put its phase-out on the table.</div>
+<div class="also-know" style="border-left-color:#16A34A;">
+<strong>Also know:</strong>
+<ul><li>A COP30 assessment found public climate finance could reach only about £166bn ($220bn) by 2035 on current trends, against a goal of £227bn ($300bn).</li><li>Arab states, Mexico, South Korea and Switzerland proposed holding the climate summits every two years.</li><li>Issue #175 covered Britain's backing for the electrification pledge.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Climate Home News, COP31 bulletin day 5, 13 November 2026 at 10:28:21Z (the China item relays The Guardian). REPORTED. <a href="https://www.climatechangenews.com/2026/11/13/cop31-bulletin-day-5-cover-decision-wishlist-issued-as-china-bows-out-of-cop33/">www.climatechangenews.com</a></div><div class="footnote"><span class="fn-num">2.</span> Climate Home News, COP31 bulletin day 6, 14 November 2026 at 11:21Z. REPORTED. <a href="https://www.climatechangenews.com/2026/11/14/cop31-bulletin-day-6-limited-progress-as-ministers-arrive-in-antalya/">www.climatechangenews.com</a></div><div class="footnote"><span class="fn-num">3.</span> Climate Home News, 14 November 2026 at 17:45Z. REPORTED. <a href="https://www.climatechangenews.com/2026/11/14/scientists-defend-un-overshoot-report-after-saudi-led-push-to-sideline-it-at-cop31/">www.climatechangenews.com</a></div><div class="footnote"><span class="fn-num">4.</span> Financial Times exclusive via FirstFT email, 16 November 2026 at 05:30:30Z (Uniper; article time not recovered; medium confidence on timing). REPORTED. <a href="https://www.ft.com/firstft">www.ft.com</a> ; Financial Times markets table via the same email (Brent at 05:30 GMT; a live quote, not a settlement). REPORTED. <a href="https://markets.ft.com/data">markets.ft.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-geopolitical">
+<div class="lens-header">
+<span class="lens-tag geopolitical">Geopolitical Realignment</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-heating">HEATING</span>
+<div class="lens-score-badge">
+<div class="signal-bar heating">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar active" style="height:14px"></div>
+<div class="bar active" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">6</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because the Commission is reaching again for borrowing against the shared EU budget to fund Ukraine, while four capitals step back.</div>
+<h3 class="lens-headline">Brussels Plans a Joint Loan to Fund Ukraine</h3>
+<div class="lens-body"><p>The European Commission will propose raising a £37.5bn (€45bn) loan against the EU's shared budget to fund Ukraine through the winter, one newspaper reports. The loan needs the backing of all 27 governments. Four have already said they will not take part in future Ukraine financing. EU foreign ministers meet on Monday to discuss Ukraine and the Middle East.</p><p>Two American senators, Lisa Blunt Rochester, a Democrat from Delaware, and John Curtis, a Republican from Utah, wrote to Howard Lutnick, the commerce secretary. They urged him to close loopholes that let Chinese companies obtain controlled American chips through firms in South-East Asia, and they named Megaspeed. The department took no action on Megaspeed even after intelligence agencies raised concerns, they wrote. Separately, one newspaper reports that Mr Lutnick pushed to weaken chip rules that overlap with his family's business.</p><p>EU leaders held their first summit debate on AI, in Dublin. Arthur Mensch, chief executive of Mistral, was due to address them. The prime ministers of Finland and Estonia argued that Europe can compete at the frontier of AI. Uljan Sharka, chief executive of Italy's Domyn, attacked Mistral's push for scale. The outcome was not retrieved.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> A fresh EU-backed loan adds to the supply of high-grade euro bonds that banks hold for liquidity.</div>
+<div class="also-know" style="border-left-color:#7C3AED;">
+<strong>Also know:</strong>
+<ul><li>One economics newsletter argues that moderates won the Democrats' midterm gains, while voters in the same states backed conservative ballot measures on tax caps and voter identification.</li><li>Issue #175 covered Donald Trump's remarks ending JD Vance's Iran talks.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> Financial Times exclusive via FirstFT email, 16 November 2026 at 05:30:30Z (article time not recovered; medium confidence on timing). REPORTED. <a href="https://www.ft.com/firstft">www.ft.com</a></div><div class="footnote"><span class="fn-num">2.</span> Decoded by POLITICO email, 13 November 2026 at 11:55:32Z (exclusive; letter dated 12 November and first public on 13 November), and the Office of Senator Blunt Rochester. CONFIRMED. <a href="https://www.bluntrochester.senate.gov/newsroom/press-releases/">www.bluntrochester.senate.gov</a> ; The New York Times, 15 November 2026, found on the Hacker News front page of that day (publication time and body not read). REPORTED. <a href="https://www.nytimes.com/2026/11/15/us/politics/lutnick-pushed-to-weaken-chip-rules-that-overlap-with-his-family-business.html">www.nytimes.com</a></div><div class="footnote"><span class="fn-num">3.</span> Decoded by POLITICO email, 13 November 2026 at 11:55:32Z (Dublin summit; outcome not retrieved). REPORTED. <a href="https://www.politico.com/">www.politico.com</a> ; Noahpinion, 14 November 2026 at 09:00:45Z (paid post; preview only). COMMENTARY. <a href="https://www.noahpinion.blog/p/im-feeling-more-optimistic-about">www.noahpinion.blog</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span><span class="archetype-tag impact-watch">Wealth (Watch)</span></div>
+</div>
+<div class="lens-section" id="lens-workforce">
+<div class="lens-header">
+<span class="lens-tag workforce">Workforce &amp; Talent</span>
+<span class="cipher-tag"><span class="cipher-icon">P</span> Practice</span>
+<span class="zeitgeist-status status-dormant">DORMANT</span>
+<div class="lens-score-badge">
+<div class="signal-bar dormant">
+<div class="bar active" style="height:6px"></div>
+<div class="bar active" style="height:8px"></div>
+<div class="bar active" style="height:10px"></div>
+<div class="bar active" style="height:12px"></div>
+<div class="bar" style="height:14px"></div>
+<div class="bar" style="height:16px"></div>
+<div class="bar" style="height:18px"></div>
+<div class="bar" style="height:20px"></div>
+<div class="bar" style="height:22px"></div>
+<div class="bar" style="height:24px"></div>
+</div>
+<div class="lens-score-number">4</div>
+<div class="lens-score-label">/ 10</div>
+</div>
+</div>
+<div class="cipher-rationale">Classified Practice because an electronics maker is proving its humanoid on its own factory work before it sells it to anyone else.</div>
+<h3 class="lens-headline">ASUS Puts Its First Humanoid Robot on Its Own Line</h3>
+<div class="lens-body"><p>ASUS showed Gallop, its first humanoid robot, which is already packing motherboard accessories on a line at one of its group's electronics factories. The robot has two arms on a fixed base. It runs on a single Nvidia Jetson AGX Thor computer and learns from head-camera footage of factory workers, from simulation and from remote control in virtual reality. ASUS targets a task success rate of 99.5 per cent but has published neither a measured rate nor a price. Partners get it in the second half of 2027, and commercial sales start in the second half of 2028.</p><p>One technology newsletter compares the time and money it takes to produce a human worker with the cost of an AI system. It concludes that the economy will tilt towards machines for a fixed set of tasks, while the set of tasks keeps growing. A business-school essay argues that big firms lose ground to tiny teams armed with AI through "organisational latency", the gap between deciding and doing.</p></div>
+<div class="lens-so-what"><strong>So what:</strong> Factory owners can now watch a humanoid at work on a real production line, with its price and measured success rate still unknown.</div>
+<div class="also-know" style="border-left-color:#BE185D;">
+<strong>Also know:</strong>
+<ul><li>The robot handles one board about every 20 seconds, with about 15 parts on each.</li><li>A wheeled version is due to be shown at Computex 2027.</li><li>Issue #175 covered GXO's letter of intent with Apptronik for warehouse humanoids.</li></ul>
+</div>
+<div class="lens-footnotes"><div class="footnote"><span class="fn-num">1.</span> ASUS press blog and CNBC interview via Humanoids Daily, 13 November 2026 at 14:38:55Z. REPORTED; the success rate is a target. <a href="https://www.humanoidsdaily.com/news/asus-gallop-humanoid-robot-jetson-thor-2028">www.humanoidsdaily.com</a></div><div class="footnote"><span class="fn-num">2.</span> Exponential View, "What does it cost to make a worker?", 14 November 2026 at 07:27:27Z (charts not available in plain text). COMMENTARY. <a href="https://www.exponentialview.co/p/what-does-it-cost-to-make-a-worker">www.exponentialview.co</a></div><div class="footnote"><span class="fn-num">3.</span> One Inch Ahead via LinkedIn, 13 November 2026 at 20:47:47Z. COMMENTARY. <a href="https://www.linkedin.com/pulse/were-going-recreate-your-business-30-minutes-howard-yu-gxpoe">www.linkedin.com</a></div></div>
+<div class="archetype-tags"><span class="archetype-tag impact-watch">Corporate (Watch)</span><span class="archetype-tag impact-watch">SME (Watch)</span></div>
+</div>
+</section>
+<section>
+<h2 class="section-title">15 Key Data Points</h2>
+<div class="data-points-grid"><div class="data-point"><div class="data-point-value">About £46,900 ($62,000)</div><div class="data-point-label">Bitcoin's weekend low, its lowest since July</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">£1.53bn ($2.02bn)</div><div class="data-point-label">Crypto positions liquidated in 24 hours to Sunday; £1.27bn ($1.68bn) were long bets</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">18.2 per cent</div><div class="data-point-label">Ether's fall on the week, to about £1,373 ($1,815)</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">About £757m ($1bn)</div><div class="data-point-label">Net outflow from American spot bitcoin funds, for a second week</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">£45.4m ($60m)</div><div class="data-point-label">Payward third-quarter adjusted EBITDA, against £135.1m ($178.6m) a year earlier</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">30 per cent</div><div class="data-point-label">Fall in Payward's third-quarter transaction volume, to £267bn ($353bn)</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">1.2 billion</div><div class="data-point-label">ChatGPT weekly users, as OpenAI states</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">Up to £75.7m ($100m)</div><div class="data-point-label">Atom Computing's research agreement with America's Department of Commerce</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">£123.23 ($162.85)</div><div class="data-point-label">Nvidia's Friday close, down 2.01 per cent</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">More than 500,000</div><div class="data-point-label">Extra British workers gaining access to payroll savings schemes</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">5.338 per cent</div><div class="data-point-label">UK ten-year gilt yield early on Monday</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">7,561.67</div><div class="data-point-label">S&amp;P 500 close on Friday, down 0.40 per cent</div><span class="confidence-badge">CONFIRMED</span></div><div class="data-point"><div class="data-point-value">More than 20 per cent</div><div class="data-point-label">Average fall in America's ten largest stock market listings this year</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">£37.5bn (€45bn)</div><div class="data-point-label">Proposed EU loan for Ukraine, raised against the EU budget</div><span class="confidence-badge">REPORTED</span></div><div class="data-point"><div class="data-point-value">£90.8bn ($120bn)</div><div class="data-point-label">Yearly adaptation finance by 2035 that Africa seeks at COP31</div><span class="confidence-badge">REPORTED</span></div></div>
+</section>
+<section class="keep-eye-section">
+<h2 class="section-title">Keep An Eye On</h2>
+<ul class="keep-eye-list"><li class="keep-eye-item">Nvidia's third-quarter results on Tuesday, the first under Colette Kress, and any word from the board on a permanent chief executive.</li><li class="keep-eye-item">Anthropic's listing, set to price this week, and its fast-track entry to the Nasdaq 100.</li><li class="keep-eye-item">The first draft of COP31's cover decision, due early this week, and whether the phase-out of carbon border levies survives it.</li><li class="keep-eye-item">The EU foreign ministers' meeting on Monday and whether all 27 governments back the Ukraine loan.</li><li class="keep-eye-item">A stated cause for the FAA's national ground stop.</li><li class="keep-eye-item">OpenAI's promised preapproved purchases within limits for ChatGPT Wallet, and whether issuers beyond Chase sign up.</li></ul>
+</section>
+<section class="trend-radar-section">
+<h2 class="section-title">Trend Radar</h2>
+<div style="font-size:14px; color:#374151; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid #e5e7eb;"><strong>Active trend impact: 9 Strengthened, 1 Challenged, 0 Weakened, 13 Unchanged among 23 non-retired trends. T-019 is retired. T-005 and T-012 remain Dormant; T-015 and T-023 remain Cooling. Monday catch-up issue covering three days; status, VIM and graduation decisions fall to Friday's weekly review.</strong></div>
+
+
+
+
+
+<div class="trend-block"><div class="trend-block-title">Part A: Strengthened</div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-011: Agentic Commerce Infrastructure (ACT NOW, H2)</h3><div class="trend-criteria"><p>Strong. OpenAI launched ChatGPT Wallet, under which Visa, Mastercard and American Express issue network tokens for purchases by OpenAI's agents after a biometric approval, with Chase cards eligible (CONFIRMED first-party); Google opened Google Wallet and Plaid-linked accounts to Gemini on a read-only basis two hours later (CONFIRMED first-party). Two of the largest AI assistants reaching into card payments on one afternoon is the strongest single-day set this trend has had this month.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-021: AI Supplier Counterparty Risk as Regulated-Firm Concentration Risk (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. Nvidia's board approached Arm's Rene Haas as a potential successor and Jensen Huang is reported to be weighing a return (single-newspaper reports, medium confidence on timing); the shares fell 2.01 per cent on Friday and HSBC is reported to have cut its rating (uncorroborated). Microsoft 365 was still disrupted a day after its outage began. Issue #175 carried the resignation.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-009: AI Capital Reallocation (ACT NOW, H2)</h3><div class="trend-criteria"><p>Incremental. America's ten largest listings this year are down more than 20 per cent on average ahead of Anthropic's pricing; Nvidia has lost about £908bn ($1.2tn) of value while the equal-weighted S&amp;P 500 rose; Uniper is close to leasing a disused power plant site for data centres (all REPORTED). The V-score flag stays open for the weekly review.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-024: Public-DeFi Run Risk for Institutional Rails (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>Incremental. £1.53bn ($2.02bn) of crypto positions were liquidated in a day as bitcoin hit its lowest since July; Kava Lend lost about £2.88m ($3.8m) to a hack; Hyperliquid, an on-chain venue, passed three large centralised exchanges in open interest (all REPORTED, trade press).</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-001: Autonomous AI Agents in Financial Services (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. Payward plans a personal finance AI agent that acts within customer-set limits with each trade approved (REPORTED); Gemini now answers budgeting questions from a customer's linked accounts (CONFIRMED).</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-016: AI Agent Security Attack Surface (ACT NOW, H2)</h3><div class="trend-criteria"><p>Incremental. Luxor says an AI-enabled attack redirected client hashrate before it patched the flaw (REPORTED, headline level; method not read).</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-018: AI-Driven Workforce Restructuring (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>Incremental. ASUS's Gallop humanoid is already packing parts on its own line, with sales from the second half of 2028 (REPORTED). Foundation's missed payroll cuts the other way for humanoid makers.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-003: Post-Quantum Cryptographic Migration (ACT NOW, H3)</h3><div class="trend-criteria"><p>Incremental. Atom Computing finalised up to £75.7m ($100m) of Commerce Department funding for fault-tolerant machines (CONFIRMED; medium confidence on timing). It marks hardware funding and gives no new date for cryptographic risk.</p></div></div><div class="trend-item"><span class="trend-status">STRENGTHENED</span><h3 class="trend-title">T-004: Embedded Finance 2.0 (ACT NOW, H1)</h3><div class="trend-criteria"><p>Incremental. HM Treasury said more than 500,000 extra workers gain access to payroll savings, with BT, M&amp;S, Veolia and Home Bargains joining the coalition and Tesco launching a scheme (CONFIRMED first-party). Saving built into payroll is embedded finance through the employer.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part A: Challenged</div><div class="trend-item"><span class="trend-status status-challenged">CHALLENGED</span><h3 class="trend-title">T-010: Crypto-TradFi Infrastructure Convergence (ACT NOW, H1)</h3><div class="trend-criteria"><p>Bitcoin fell to its lowest since July, American spot bitcoin funds lost about £757m ($1bn) for a second week, and Payward's transaction volume fell 30 per cent on the year (all REPORTED). The trend thesis rests on institutional flows; two weeks of outflows put a question to its pace. Project Meridian FX APAC is a declared catch-up and earns no credit here.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part A: Weakened</div><div class="trend-unchanged-list">None this issue.</div></div><div class="trend-block"><div class="trend-block-title">Part A: Unchanged</div><div class="trend-unchanged-list">Thirteen trends had no qualifying evidence changing their thesis. Their trajectory, priority and horizon remain unchanged.</div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-002: Stablecoin Payment Rails (ACT NOW, H1)</h3><div class="trend-criteria"><p>No stablecoin settlement news inside coverage.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-005: Climate Risk Repricing (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>COP31 drafts on adaptation finance and carbon border levies are negotiation texts with no repricing event. Remains Dormant.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-006: AI-Powered Military Operations (ACT NOW, H1)</h3><div class="trend-criteria"><p>Foundation's missed payroll concerns a defence robot maker's finances, with no operational use reported.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-007: Private Credit Liquidity Crisis (ACT NOW, H1)</h3><div class="trend-criteria"><p>No redemption or valuation news.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-008: AI Ethics as Commercial Differentiator (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>A report that AI safety campaigner Brad Carson is likely to run for president, backed by groups Anthropic funds, is political, with no commercial effect yet.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-012: Materials Bottleneck (Copper/Rare Earth Supply Gap) (WATCH &amp; PREPARE, H2)</h3><div class="trend-criteria"><p>The DRAM price-fixing case concerns memory pricing, with no supply event. Remains Dormant.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-013: AI Coding Tool Vertical Integration (ACT NOW, H2)</h3><div class="trend-criteria"><p>Codex can use ChatGPT Wallet; no coding tool deal.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-014: Enterprise AI Agent Procurement (ACT NOW, H1)</h3><div class="trend-criteria"><p>ChatGPT Work agents can buy through the wallet, but the rollout is to consumer Pro subscribers.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-015: AI-Powered Consumer Health Services (MONITOR, H3)</h3><div class="trend-criteria"><p>No relevant evidence. Remains Cooling.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-017: UK Regulatory Structural Reform (ACT NOW, H1)</h3><div class="trend-criteria"><p>The payroll savings push lists the FCA among its publishing bodies and changes no rule.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-020: AI-Biology Convergence (ACT NOW, H2)</h3><div class="trend-criteria"><p>An essay from Andreessen Horowitz on AI in drug development is commentary; no dated event.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-022: Platform-Native Financial-Services Co-Brands at Scale (ACT NOW, H2)</h3><div class="trend-criteria"><p>No co-brand launch or funding.</p></div></div><div class="trend-item"><span class="trend-status status-unchanged">NEUTRAL</span><h3 class="trend-title">T-023: Bank-Domain Foundation Models as Competitive IP (WATCH &amp; PREPARE, H1)</h3><div class="trend-criteria"><p>No bank-built model news. Remains Cooling.</p></div></div></div><div class="trend-block"><div class="trend-block-title">Part B: Graduation candidates</div><div class="trend-unchanged-list">No candidate meets three or more graduation criteria on today's evidence. The day's items reinforce existing trends and introduce no new pattern.</div><div class="trend-unchanged-list">One item is noted for the weekly review and is not raised as a candidate. Payment wallets inside general AI assistants (ChatGPT Wallet and Google Wallet in Gemini, launched on the same afternoon) is a possible sub-theme of T-011 with institutional traction (three card networks, Chase, Plaid) and structural implication for card credentials and disputes, but it rests on two launches over one day and needs persistence over seven days.</div></div></section>
+</main>
+<footer>
+<p><strong>Disruption Watch</strong> is prepared for internal strategic planning purposes. It does not represent the views of any organisation.</p>
+<p>Data sourced from newsletters, public filings, public web, and verified reporting. All monetary values shown in GBP first with USD equivalent in brackets where applicable.</p>
+<p>FX rate: GBP/USD 1.3215, GBP/EUR 1.1988, Pound Sterling Live FX snapshot dated 16 November 2026, read about 2026-11-16T09:10Z.</p>
+<p style="margin-top:10px;font-size:11px;color:#a8a29e;">Issue #176 (Disruption Watch), 16 November 2026. Run type: CATCH-UP (gap 3 days). Coverage 2026-11-13T09:44:21Z to 2026-11-16T09:34:04Z.</p>
+</footer>
+<script src="share-widget.js"></script>
+</body>
+</html>

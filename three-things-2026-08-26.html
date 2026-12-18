@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Things to Know Today - Disruption Watch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-alt: #f5f5f4;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #a8a29e;
+    --accent: #dc2626;
+    --accent-hover: #b91c1c;
+    --indigo: #4F46E5;
+    --purple: #7C3AED;
+    --green: #059669;
+    --red: #DC2626;
+    --cyan: #0891B2;
+    --pink: #DB2777;
+    --orange: #EA580C;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --climate: #16a34a;
+    --geopolitical: #7c3aed;
+    --workforce: #be185d;
+  }
+
+  /* === NAV === */
+  .nav { border-bottom:3px solid var(--text); }
+  .nav-inner { max-width:1100px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav .logo { font-family:'Playfair Display',Georgia,serif; font-size:1.5rem; font-weight:900; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav .logo span { color:var(--indigo); }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a { color:var(--text-secondary); text-decoration:none; font-size:0.82rem; font-weight:600; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-links a.active { color:var(--accent, #dc2626); }
+  .nav .edition { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--text-muted); }
+  @media (max-width:768px) { .nav-inner { flex-direction:column; gap:12px; } .nav-links { gap:16px; flex-wrap:wrap; } }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* === HEADER === */
+  .page-header {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-header .kicker {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--indigo);
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .page-header .date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .page-header .read-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* === ITEMS === */
+  .items {
+    padding: 40px 0 48px;
+  }
+
+  .item {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item:first-child {
+    padding-top: 0;
+  }
+
+  .item:last-child {
+    border-bottom: none;
+  }
+
+  .item-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--indigo);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .item h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+
+  .item .body-text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .item .why-matters {
+    background: var(--surface-alt);
+    border-left: 3px solid var(--indigo);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .item .why-matters strong {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--indigo);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .item .why-matters p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  /* === FOOTER === */
+  .page-footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .page-footer .full-briefing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--text);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+
+  .page-footer .full-briefing-link:hover {
+    background: var(--indigo);
+  }
+
+  .page-footer .disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .page-header h1 { font-size: 1.6rem; }
+    .item h2 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Disruption <span>Watch</span> <span style="font-size:0.55em;color:#d97706;font-weight:600;letter-spacing:0;">(beta)</span></a>
+    <div class="nav-links">
+      <a href="foresight-engine.html">Foresight Engine</a>
+      <a href="disruption-radar.html">Radar</a>
+      <a href="search.html">Search</a>
+      <span class="edition">Three Things to Know</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="page-header">
+    <div class="kicker">The 60-Second Brief</div>
+    <h1>Three Things to Know Today</h1>
+    <div class="date" id="tt-date">Wednesday 26 August 2026</div>
+    <div class="read-time">1 min read</div>
+  </div>
+
+  <div class="items" id="tt-items">
+
+    <div class="item">
+      <div class="item-number">1</div>
+      <h2>American State Bankers Build a Blockchain of Their Own</h2>
+      <p class="body-text">Thirty-nine US state bankers associations formed the BankChain Alliance, an industry-owned network for stablecoins, tokenised deposits, smart payment tools and automated settlement, with a 2027 launch target. Those associations represent 3,283 banks holding a combined &pound;16.0tn ($21.8tn) in assets. Kathy Kraninger, a former director of the Consumer Financial Protection Bureau, is interim chair. Two things are missing. No technology partner has been selected, so there is no stack and no build schedule behind it. And the &pound;16.0tn is the aggregate balance sheet of the member banks, not capital committed to the venture.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>What has been announced is a governance position, not a system. Renting somebody else's chain would have handed the settlement layer to the firms these associations have spent a year lobbying against. Swift went first, running live tokenised asset transactions with seventeen banks including Citi, BNY and Wells Fargo. This decides who owns the rail for tokenised deposits, and so who an incumbent's settlement counterparty is in 2027.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-number">2</div>
+      <h2>A German Broker Lets ChatGPT, Claude and Grok Into Client Accounts</h2>
+      <p class="body-text">Scalable Capital switched on Agentic Investing. Clients can connect ChatGPT, Claude or Grok to their accounts, let the assistant analyse the portfolio and let it prepare orders. The platform holds more than &pound;51.4bn (&euro;60bn) for over a million clients. Execution stays manual: the assistant drafts, the client approves inside the Scalable Capital app. The shorthand version of this story says agents trade, and they do not.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>A brokerage that spent a decade making its own app the place clients look at their money has accepted that some of them will look at it through OpenAI, Anthropic or xAI instead. The venue keeps the licence, the custody, the execution and the audit trail. It gives up the surface. Any regulated firm with a customer app faces that trade, and the ones that refuse it do not keep the customer, they keep the app.</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-number">3</div>
+      <h2>Waymo Picks Munich for Its First European Union City</h2>
+      <p class="body-text">Waymo will take robotaxis to Munich, its first market inside the European Union and its third international foothold after London and Tokyo. Manual mapping drives start in the coming weeks, then testing with safety drivers, then removal of the drivers. Public commercial service is targeted for the end of 2027, subject to approval. Waymo already runs commercial robotaxi operations in eleven cities. It does not hold German test permits yet.</p>
+      <div class="why-matters">
+        <strong>Why this matters</strong>
+        <p>Motor insurance in a robotaxi city stops being a consumer product priced on driver behaviour and becomes a commercial fleet product priced on software. The vehicle finance book shifts from thousands of individual borrowers to a handful of fleet counterparties. London is the nearer test, where Waymo plans commercial service this year. Munich pushes the same question into the euro area, where road law is national and there is no passporting.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <a href="strategic-daily-briefing-2026-08-26.html" class="full-briefing-link">Read the full Daily Briefing &#8594;</a>
+    <div class="disclaimer">This content is for internal use only.</div>
+  </div>
+
+</div>
+
+<script src="share-widget.js"></script>
+<script>DWShare.init();</script>
+</body>
+</html>
